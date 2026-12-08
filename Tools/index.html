@@ -115,60 +115,60 @@ footer a{margin:0 8px;color:var(--muted)}
 <button class="b" data-do="pb_make">Build prompt</button>
 <textarea id="pb_out" readonly placeholder="Your prompt appears here"></textarea>
 <button class="b alt" data-copy="pb_out">Copy</button>
-<p class="note">Want hundreds of ready-made prompts? Get the free <a href="https://promptbookapp.github.io/">Prompt Book app</a>.</p></article>
+<p class="note">Want hundreds of ready-made prompts? Get the free <a href="https://promptbookapp.github.io/">Prompt Book app</a>.</p><p class="note"><a href="/Tools/ai-video-prompt-builder/">Open full page with guide and FAQ &rarr;</a></p></article>
 <article class="tool" id="word-counter" data-name="word & character counter word counter"><h3>Word & Character Counter</h3><p class="d">Count words, characters, sentences and paragraphs and see the reading time.</p>
 <textarea id="wc_in" placeholder="Type or paste your text"></textarea>
-<div class="res" id="wc_out"></div></article>
+<div class="res" id="wc_out"></div><p class="note"><a href="/Tools/word-counter/">Open full page with guide and FAQ &rarr;</a></p></article>
 <article class="tool" id="case-converter" data-name="text case converter text case converter"><h3>Text Case Converter</h3><p class="d">Change text to UPPER CASE, lower case, Title Case, camelCase, snake_case and more.</p>
 <textarea id="cc_in" placeholder="Type or paste your text"></textarea>
 <div class="chips" id="cc_btns"></div>
 <textarea id="cc_out" readonly placeholder="Result"></textarea>
-<button class="b alt" data-copy="cc_out">Copy</button></article>
+<button class="b alt" data-copy="cc_out">Copy</button><p class="note"><a href="/Tools/text-case-converter/">Open full page with guide and FAQ &rarr;</a></p></article>
 <article class="tool" id="password-generator" data-name="password generator password generator"><h3>Password Generator</h3><p class="d">Create strong random passwords in your browser. Nothing is sent or stored.</p>
 <label>Length: <b id="pg_len_v">16</b></label><input id="pg_len" type="range" min="8" max="64" value="16">
 <div class="chips"><label class="ck"><input id="pg_up" type="checkbox" checked> A-Z</label><label class="ck"><input id="pg_lo" type="checkbox" checked> a-z</label><label class="ck"><input id="pg_nu" type="checkbox" checked> 0-9</label><label class="ck"><input id="pg_sy" type="checkbox" checked> !@#$</label></div>
 <input id="pg_out" type="text" readonly>
-<div class="row"><button class="b" data-do="pg_make">Generate</button><button class="b alt" data-copy="pg_out">Copy</button></div></article>
+<div class="row"><button class="b" data-do="pg_make">Generate</button><button class="b alt" data-copy="pg_out">Copy</button></div><p class="note"><a href="/Tools/password-generator/">Open full page with guide and FAQ &rarr;</a></p></article>
 <article class="tool" id="json-formatter" data-name="json formatter & validator json formatter"><h3>JSON Formatter & Validator</h3><p class="d">Format, minify and check JSON, with a clear error message when it is invalid.</p>
 <textarea id="jf_in" placeholder='{"name":"Prompt Book","free":true}'></textarea>
 <div class="row"><button class="b" data-do="jf_fmt">Format</button><button class="b alt" data-do="jf_min">Minify</button></div>
 <div id="jf_msg" class="msg"></div>
 <textarea id="jf_out" readonly placeholder="Result"></textarea>
-<button class="b alt" data-copy="jf_out">Copy</button></article>
+<button class="b alt" data-copy="jf_out">Copy</button><p class="note"><a href="/Tools/json-formatter/">Open full page with guide and FAQ &rarr;</a></p></article>
 <article class="tool" id="base64" data-name="base64 encoder & decoder base64 encoder"><h3>Base64 Encoder & Decoder</h3><p class="d">Encode text to Base64 or decode Base64 back to text, with full Unicode support.</p>
 <textarea id="b6_in" placeholder="Text or Base64"></textarea>
 <div class="row"><button class="b" data-do="b6_enc">Encode</button><button class="b alt" data-do="b6_dec">Decode</button></div>
 <div id="b6_msg" class="msg"></div>
 <textarea id="b6_out" readonly placeholder="Result"></textarea>
-<button class="b alt" data-copy="b6_out">Copy</button></article>
+<button class="b alt" data-copy="b6_out">Copy</button><p class="note"><a href="/Tools/base64-encoder-decoder/">Open full page with guide and FAQ &rarr;</a></p></article>
 <article class="tool" id="percentage-calculator" data-name="percentage calculator percentage calculator"><h3>Percentage Calculator</h3><p class="d">Find a percentage of a number, what percent one number is of another, or the percent change.</p>
 <div class="calc"><span>What is</span><input id="pc_a" type="number" step="any" value="15"><span>% of</span><input id="pc_b" type="number" step="any" value="200"><b id="pc_r1"></b></div>
 <div class="calc"><input id="pc_c" type="number" step="any" value="30"><span>is what % of</span><input id="pc_d" type="number" step="any" value="200"><b id="pc_r2"></b></div>
-<div class="calc"><span>Change from</span><input id="pc_e" type="number" step="any" value="80"><span>to</span><input id="pc_f" type="number" step="any" value="100"><b id="pc_r3"></b></div></article>
+<div class="calc"><span>Change from</span><input id="pc_e" type="number" step="any" value="80"><span>to</span><input id="pc_f" type="number" step="any" value="100"><b id="pc_r3"></b></div><p class="note"><a href="/Tools/percentage-calculator/">Open full page with guide and FAQ &rarr;</a></p></article>
 <article class="tool" id="age-calculator" data-name="age calculator age calculator"><h3>Age Calculator</h3><p class="d">Calculate exact age in years, months and days, and the days left to the next birthday.</p>
 <label>Date of birth</label><input id="ag_dob" type="date">
-<div class="res" id="ag_out">Pick a date of birth.</div></article>
+<div class="res" id="ag_out">Pick a date of birth.</div><p class="note"><a href="/Tools/age-calculator/">Open full page with guide and FAQ &rarr;</a></p></article>
 <article class="tool" id="unit-converter" data-name="unit converter unit converter"><h3>Unit Converter</h3><p class="d">Convert length, weight, temperature and data size units instantly.</p>
 <div class="two"><div><label>Type</label><select id="uc_type"><option value="length">Length</option><option value="weight">Weight</option><option value="temp">Temperature</option><option value="data">Data size</option></select></div>
 <div><label>Value</label><input id="uc_val" type="number" step="any" value="1"></div></div>
 <div class="two"><div><label>From</label><select id="uc_from"></select></div><div><label>To</label><select id="uc_to"></select></div></div>
-<div class="res big" id="uc_out"></div></article>
+<div class="res big" id="uc_out"></div><p class="note"><a href="/Tools/unit-converter/">Open full page with guide and FAQ &rarr;</a></p></article>
 <article class="tool" id="color-converter" data-name="color converter color converter"><h3>Color Converter</h3><p class="d">Convert colors between HEX, RGB and HSL with a live preview and color picker.</p>
 <div class="two"><div><label>Pick a color</label><input id="cl_pick" type="color" value="#7c3aed" style="height:46px;padding:2px"></div><div><label>HEX</label><input id="cl_hex" type="text" value="#7c3aed"></div></div>
 <div class="swatch" id="cl_sw"></div>
 <div class="res" id="cl_out"></div>
-<button class="b alt" data-copy="cl_out">Copy values</button></article>
+<button class="b alt" data-copy="cl_out">Copy values</button><p class="note"><a href="/Tools/color-converter/">Open full page with guide and FAQ &rarr;</a></p></article>
 <article class="tool" id="hashtag-generator" data-name="hashtag generator hashtag generator"><h3>Hashtag Generator</h3><p class="d">Turn a topic or caption into hashtags for YouTube Shorts, TikTok, Instagram and Facebook.</p>
 <textarea id="hg_in" placeholder="cinematic AI video prompts for travel reels"></textarea>
 <button class="b" data-do="hg_make">Generate hashtags</button>
 <textarea id="hg_out" readonly placeholder="Hashtags"></textarea>
-<button class="b alt" data-copy="hg_out">Copy</button></article>
+<button class="b alt" data-copy="hg_out">Copy</button><p class="note"><a href="/Tools/hashtag-generator/">Open full page with guide and FAQ &rarr;</a></p></article>
 <article class="tool" id="image-compressor" data-name="image compressor & resizer image compressor"><h3>Image Compressor & Resizer</h3><p class="d">Shrink and resize JPG, PNG and WebP images in your browser. Files never leave your device.</p>
 <input id="ic_file" type="file" accept="image/*">
 <div class="two"><div><label>Quality: <b id="ic_q_v">75</b>%</label><input id="ic_q" type="range" min="10" max="100" value="75"></div><div><label>Max width (px)</label><input id="ic_w" type="number" value="1280"></div></div>
 <button class="b" data-do="ic_go">Compress</button>
 <div class="res" id="ic_out"></div>
-<a id="ic_dl" class="b alt" style="display:none" download="compressed.jpg">Download</a></article>
+<a id="ic_dl" class="b alt" style="display:none" download="compressed.jpg">Download</a><p class="note"><a href="/Tools/image-compressor/">Open full page with guide and FAQ &rarr;</a></p></article>
   </div>
   <p id="none" class="note hide" style="text-align:center;margin-top:20px">No tool found. Try another word.</p>
 
