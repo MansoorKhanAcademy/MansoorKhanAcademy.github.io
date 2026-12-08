@@ -1,7 +1,7 @@
 {
  "publisher": "Mansoor Khan Academy",
  "website": "https://mansoorkhanacademy.github.io/",
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "apps": [
   {
    "name": "Invoice Stock Khata",
@@ -26,6 +26,18 @@
    "github": "https://github.com/MansoorKhanAcademy/app-releases/releases/tag/tip-calculator-v1.0.1",
    "privacyPolicy": "https://mansoorkhanacademy.github.io/apps/tip-calculator/privacy-policy/",
    "icon": "https://mansoorkhanacademy.github.io/apps/tip-calculator/icon.png"
+  },
+  {
+   "name": "BikeBazaar PK",
+   "package": "com.bikebazaar.pk",
+   "platform": "Android",
+   "price": "Free",
+   "description": "Browse used bike prices in Pakistan, estimate value, and make a sell ad.",
+   "category": "Auto & Vehicles",
+   "googlePlay": "",
+   "github": "https://github.com/MansoorKhanAcademy/app-releases/releases/tag/used-bikes-in-pakistan-v1.0.0",
+   "privacyPolicy": "https://mansoorkhanacademy.github.io/apps/used-bikes-in-pakistan/privacy-policy/",
+   "icon": "https://mansoorkhanacademy.github.io/apps/used-bikes-in-pakistan/icon.png"
   },
   {
    "name": "Prompt Book: AI Video Prompts",
