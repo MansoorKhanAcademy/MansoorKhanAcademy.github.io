@@ -28,8 +28,8 @@
    "icon": "https://mansoorkhanacademy.github.io/apps/tip-calculator/icon.png"
   },
   {
-   "name": "BikeBazaar PK",
-   "package": "com.bikebazaar.pk",
+   "name": "Used Bikes in Pakistan",
+   "package": "com.mkhanacademy.usedbikesinpakistan",
    "platform": "Android",
    "price": "Free",
    "description": "Browse used bike prices in Pakistan, estimate value, and make a sell ad.",
