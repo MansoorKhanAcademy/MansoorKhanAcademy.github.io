@@ -2,6 +2,8 @@
    One file, loaded on every page. Uses Google's website translator behind
    a custom button; the choice is remembered on all pages. */
 (function () {
+  if (window.__mkaLang) return;
+  window.__mkaLang = 1;
   var COOKIE = "googtrans";
   var maxAge = 60 * 60 * 24 * 365;
 
@@ -55,7 +57,9 @@
 
   function build() {
     protect();
-    var b = document.createElement("button");
+    var hasMenu = !!(window.__mkaNav || document.getElementById("mka-nav"));
+    var b = hasMenu ? null : document.createElement("button");
+    if (b) {
     b.id = "mka-lang";
     b.type = "button";
     b.className = "notranslate";
@@ -67,6 +71,7 @@
       location.reload();
     };
     document.body.appendChild(b);
+    }
 
     if (!urdu) return;
     document.documentElement.setAttribute("lang", "ur");

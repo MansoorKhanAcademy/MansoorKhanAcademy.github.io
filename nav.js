@@ -7,6 +7,13 @@
   var self = document.currentScript;
   var hideHeader = !!(self && self.hasAttribute('data-hide-header'));
   var path = decodeURIComponent(location.pathname).toLowerCase().replace(/index\.html$/, '');
+  var urdu = /(?:^|;\s*)googtrans=(?:%2F|\/)en(?:%2F|\/)ur/.test(document.cookie);
+  var UR = { 'Home': 'ہوم', 'Tools': 'ٹولز', 'All tools': 'تمام ٹولز', 'On this page': 'اس صفحے پر', 'Apps': 'ایپس', 'Blog': 'بلاگ', 'Printables': 'پرنٹ ایبلز', 'Websites': 'ویب سائٹس', 'Contact': 'رابطہ', 'Prompt Book': 'پرامپٹ بک', 'Mansoor Khan Academy': 'منصور خان اکیڈمی' };
+  function tr(s) { return urdu && UR[s] ? UR[s] : s; }
+  function toggleLang() {
+    document.cookie = urdu ? 'googtrans=; path=/; max-age=0' : 'googtrans=/en/ur; path=/; max-age=31536000; SameSite=Lax';
+    location.reload();
+  }
   var FALLBACK = {
     extraLinks: [['Prompt Book', 'https://promptbookapp.github.io/'], ['Contact', 'mailto:mansoorkhan8185@gmail.com']],
     pages: [
@@ -19,7 +26,7 @@
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
   function on(h) { try { return decodeURIComponent(h).toLowerCase() === path; } catch (e) { return false; } }
   function a(label, href) {
-    return '<a ' + (on(href) ? 'class="on" ' : '') + 'href="' + esc(href) + '"' + (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(label) + '</a>';
+    return '<a ' + (on(href) ? 'class="on" ' : '') + 'href="' + esc(href) + '"' + (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(tr(label)) + '</a>';
   }
   var CSS = '<style>' +
     ':host{display:block;position:fixed;top:0;left:0;right:0;width:100%;z-index:2147483000;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
@@ -38,6 +45,10 @@
     '@media(max-width:860px){.burger{display:block}nav{display:none;position:absolute;left:0;right:0;top:52px;max-height:calc(100vh - 52px);overflow:auto;flex-direction:column;align-items:stretch;gap:2px;padding:10px 14px 14px;background:#0a0f20;border-bottom:1px solid rgba(255,255,255,.14)}' +
     '.bar.open nav{display:flex}nav a,.dd>button{padding:12px;text-align:left;width:100%}.dd .menu{display:block;position:static;margin:0 0 0 10px;padding:0;background:none;border:0;box-shadow:none}}' +
     '@media(min-width:861px){.dd>button::after{content:" \\25BE"}}' +
+    '.lg{order:3;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:.85rem;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}.lg:hover{background:rgba(255,255,255,.18)}' +
+    'nav{order:2;margin-inline-start:auto}.burger{order:4}' +
+    '.bar[dir=rtl] .menu{left:auto;right:0}' +
+    '@media(max-width:860px){.lg{margin-inline-start:auto}nav{margin:0}.bar[dir=rtl] nav a,.bar[dir=rtl] .dd>button{text-align:right}.bar[dir=rtl] .dd .menu{margin:0 10px 0 0}}' +
     '</style>';
 
   var host = document.createElement('div');
@@ -52,17 +63,19 @@
     var toolsOn = path.indexOf('/tools/') === 0;
     var secs = hideHeader ? [].slice.call(document.querySelectorAll('body section[id]')).map(function (s) { var h = s.querySelector('h2'); return h ? [h.textContent.trim(), '#' + s.id] : null; }).filter(Boolean) : [];
     root.innerHTML = CSS +
-      '<div class="bar" id="bar"><div class="in">' +
-      '<a class="logo" href="/"><img src="/logo-mansoor.png" alt="" width="30" height="30"><span>Mansoor Khan Academy</span></a>' +
+      '<div class="bar" id="bar"' + (urdu ? ' dir="rtl"' : '') + '><div class="in">' +
+      '<a class="logo" href="/"><img src="/logo-mansoor.png" alt="" width="30" height="30"><span>' + tr('Mansoor Khan Academy') + '</span></a>' +
+      '<button class="lg notranslate" id="lg" translate="no" type="button" aria-label="Language">' + (urdu ? 'English' : 'اردو') + '</button>' +
       '<button class="burger" id="bg" aria-label="Menu" aria-expanded="false">&#9776;</button>' +
       '<nav aria-label="Site menu">' + a('Home', '/') +
-      '<div class="dd" id="dd"><button type="button" id="ddb" class="' + (toolsOn ? 'on' : '') + '" aria-haspopup="true" aria-expanded="false">Tools</button><div class="menu">' +
+      '<div class="dd" id="dd"><button type="button" id="ddb" class="' + (toolsOn ? 'on' : '') + '" aria-haspopup="true" aria-expanded="false">' + tr('Tools') + '</button><div class="menu">' +
       a('All tools', '/Tools/') + tools.map(function (p) { return a(p.label, p.url); }).join('') + '</div></div>' +
-      (secs.length ? '<div class="dd" id="dd2"><button type="button" id="ddb2" aria-haspopup="true" aria-expanded="false">On this page</button><div class="menu">' + secs.map(function (s) { return '<a href="' + esc(s[1]) + '">' + esc(s[0]) + '</a>'; }).join('') + '</div></div>' : '') +
+      (secs.length ? '<div class="dd" id="dd2"><button type="button" id="ddb2" aria-haspopup="true" aria-expanded="false">' + tr('On this page') + '</button><div class="menu">' + secs.map(function (s) { return '<a href="' + esc(s[1]) + '">' + esc(s[0]) + '</a>'; }).join('') + '</div></div>' : '') +
       other.map(function (p) { return a(p.label, p.url); }).join('') +
       (data.extraLinks || []).map(function (l) { return a(l[0], l[1]); }).join('') + '</nav></div></div>';
     var q = function (id) { return root.querySelector('#' + id); };
     var bar = q('bar'), dd = q('dd');
+    q('lg').addEventListener('click', toggleLang);
     q('bg').addEventListener('click', function () { var o = bar.classList.toggle('open'); this.setAttribute('aria-expanded', o); });
     q('ddb').addEventListener('click', function (e) { e.stopPropagation(); var d2 = q('dd2'); if (d2) d2.classList.remove('open'); var o = dd.classList.toggle('open'); this.setAttribute('aria-expanded', o); });
     if (q('ddb2')) q('ddb2').addEventListener('click', function (e) { e.stopPropagation(); dd.classList.remove('open'); var o = q('dd2').classList.toggle('open'); this.setAttribute('aria-expanded', o); });
@@ -89,6 +102,10 @@
         el.style.top = '52px';
       }
     }
+  }
+  if (!window.__mkaLang && !document.querySelector('script[src="/lang.js"]')) {
+    var ls = document.createElement('script'); ls.src = '/lang.js'; ls.defer = true;
+    (document.head || document.documentElement).appendChild(ls);
   }
   render(FALLBACK);
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
