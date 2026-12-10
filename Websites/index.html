@@ -145,4 +145,5 @@ footer{margin-top:54px;border-top:1px solid var(--line);padding:26px 0;color:var
 <script>fetch("/Websites/templates.json").then(r=>r.json()).then(function(d){document.querySelectorAll("[data-tpl]").forEach(function(a){var t=d[a.dataset.tpl];if(t&&t.url){a.href=t.url;a.target="_blank";a.rel="noopener";a.textContent="Buy template"+(t.price?" - "+t.price:"");a.hidden=false}})}).catch(function(){})</script>
 <a class="fwa" href="https://wa.me/923472096833?text=Hello%2C%20I%20need%20a%20website" aria-label="Chat on WhatsApp">WhatsApp</a>
 <script>document.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";window.dataLayer=window.dataLayer||[];if(h.indexOf("wa.me/")>-1)dataLayer.push({event:"whatsapp_click",page:"websites"});else if(h.indexOf("mailto:")===0)dataLayer.push({event:"email_click",page:"websites"});else if(h.indexOf("tel:")===0)dataLayer.push({event:"call_click",page:"websites"})})</script>
+<script src="/lang.js" defer></script>
 </body></html>

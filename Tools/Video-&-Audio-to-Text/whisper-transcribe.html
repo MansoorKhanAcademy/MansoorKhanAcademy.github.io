@@ -140,5 +140,6 @@ $('#srt').onclick=()=>{const ts=s=>{const h=s/3600|0,m=s%3600/60|0,x=Math.floor(
   segs.length&&save(base()+'.srt',segs.map((s,i)=>`${i+1}\n${ts(s.t)} --> ${ts(Math.max(s.end,s.t+1))}\n${s.text}\n`).join('\n'),'application/x-subrip;charset=utf-8')};
 $('#clr').onclick=()=>{segs=[];render()};
 </script>
+<script src="/lang.js" defer></script>
 </body>
 </html>
