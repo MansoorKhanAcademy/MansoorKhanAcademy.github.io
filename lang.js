@@ -23,26 +23,34 @@
   }
   var urdu = cookieVal() === "/en/ur";
 
-  // keep names, code and contact links as they are
+  // keep code, emails and phone numbers as they are (but translate button labels)
   function protect() {
-    var sel = "code,pre,a[href^='mailto:'],a[href^='https://wa.me'],a[href^='tel:'],[data-notranslate]";
-    var list = document.querySelectorAll(sel);
-    for (var i = 0; i < list.length; i++) {
-      list[i].classList.add("notranslate");
-      list[i].setAttribute("translate", "no");
+    var list = document.querySelectorAll("code,pre,[data-notranslate]");
+    var i, el;
+    for (i = 0; i < list.length; i++) mark(list[i]);
+    list = document.querySelectorAll("a[href^='mailto:'],a[href^='https://wa.me'],a[href^='tel:']");
+    for (i = 0; i < list.length; i++) {
+      el = list[i];
+      var tx = el.textContent || "";
+      if (tx.indexOf("@") > -1 || /\d{6,}/.test(tx.replace(/[\s+\-]/g, ""))) mark(el);
     }
+  }
+  function mark(el) {
+    el.classList.add("notranslate");
+    el.setAttribute("translate", "no");
   }
 
   var css = document.createElement("style");
   css.textContent =
-    "#mka-lang{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:2147483000;" +
+    "#mka-lang{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:14px;z-index:2147483000;" +
     "font:600 14px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#111827;color:#fff;" +
     "border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 14px;cursor:pointer;" +
     "box-shadow:0 2px 10px rgba(0,0,0,.25);direction:ltr}" +
     "#mka-lang:hover{background:#1f2937}" +
     ".goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt,.goog-tooltip,.goog-te-balloon-frame{display:none!important}" +
     ".goog-text-highlight{background:none!important;box-shadow:none!important}" +
-    "body{top:0!important}";
+    "body{top:0!important}" +
+    "html{overflow-x:hidden}body{overflow-x:clip}";
   document.head.appendChild(css);
 
   function build() {
@@ -66,7 +74,7 @@
     var holder = document.createElement("div");
     holder.id = "mka-gt";
     holder.className = "notranslate";
-    holder.style.cssText = "position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden";
+    holder.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none";
     document.body.appendChild(holder);
     window.__mkaGtInit = function () {
       new google.translate.TranslateElement(
