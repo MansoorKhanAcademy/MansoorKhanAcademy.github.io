@@ -32,9 +32,9 @@ nav.toc a{display:block;padding:2px 0}
 <main>
 <p><a href="/apps/">&larr; Apps by Mansoor Khan Academy</a></p>
 <h1>Privacy Policy for Invoice Stock Khata</h1>
-<p class="meta">Last updated: November 22, 2026</p>
+<p class="meta">Last updated: December 12, 2026</p>
 
-<div class="box"><strong>In short.</strong> Invoice Stock Khata works offline and has no accounts and no server of its own. You choose what to enter: products, stock, customers, bills and business details are saved only in a database on your phone. Nothing is uploaded by us. Your data leaves the phone only when you choose to export a file or share a bill, statement or backup through another app such as WhatsApp or your email app. The app also includes Unity Ads, which may collect an advertising ID, device information, approximate location and app interaction data. Contact us any time with questions.</div>
+<div class="box"><strong>In short.</strong> Invoice Stock Khata works offline and has no accounts and no server of its own. You choose what to enter: products, stock, customers, bills and business details are saved only in a database on your phone. Nothing is uploaded by us. Your data leaves the phone only when you choose to export a file, share a bill, statement or backup through another app such as WhatsApp or your email app, or turn on the optional Google Sheet sync, which copies your records to a spreadsheet in your own Google account. The app also includes Unity Ads, which may collect an advertising ID, device information, approximate location and app interaction data. Contact us any time with questions.</div>
 
 <nav class="toc" aria-label="Contents">
 <a href="#who">1. Who we are</a>
@@ -64,7 +64,7 @@ nav.toc a{display:block;padding:2px 0}
 <p>This policy applies to the Invoice Stock Khata Android app. It explains what information is involved when you use the app, how it is used, and what choices you have. By using the app you agree to this policy. If you do not agree, please do not use the app.</p>
 
 <h2 id="collect">3. Information we collect</h2>
-<p>We do not run user accounts and we do not ask you to enter personal information. However, when the app is used, some information is handled automatically. The app features a one-time setup flow that creates the first owner user locally on your device. All data entered — products, stock levels, customer records, invoices, payments, and business details — is saved only in a SQLite database on your phone. Nothing is uploaded to our servers by default.</p>
+<p>We do not run user accounts and we do not ask you to enter personal information. However, when the app is used, some information is handled automatically. The app features a one-time setup flow that creates the first owner user locally on your device. All data entered — products, stock levels, customer records, invoices, payments, and business details — is saved only in a SQLite database on your phone. Nothing is uploaded to our servers. If you turn on the optional Google Sheet sync (see 6.1), copies go to your own Google account, not to us.</p>
 <h3>3.1 Technical information sent automatically</h3>
 <ul>
 <li><strong>IP address and basic connection data.</strong> Any app that loads content from the internet reveals the IP address of the device to the server it contacts. This happens when the app downloads settings and content from GitHub Pages.</li>
@@ -102,6 +102,15 @@ nav.toc a{display:block;padding:2px 0}
 <ul>
 <li><strong>GitHub Pages (GitHub, Inc.).</strong> The app downloads settings (such as ad and update settings) from files hosted on GitHub Pages. The app only reads from them. GitHub may log the IP address of the request. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>.</li>
 <li><strong>Unity Ads.</strong> Used to show advertising. <a href="https://unity.com/legal/privacy-policy" rel="noopener">Unity Privacy Policy</a> and <a href="https://docs.unity.com/en-us/grow/ads/privacy/google-data-safety" rel="noopener">Unity's Google Play data disclosure</a>.</li>
+<li><strong>Google Sign-In, Google Sheets and Google Drive (Google LLC), only if you turn on the optional sheet sync.</strong> <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</li>
+</ul>
+<h3 id="sheet">6.1 Optional Google Sheet sync</h3>
+<p>If you choose "Connect Google Sheet" in Settings, the app asks you to sign in with your Google account and creates a spreadsheet in your own Google Drive. After that, your stock quantities, product prices, customer names, phone numbers and balances, bills and stock movements are copied to that spreadsheet a few seconds after they change.</p>
+<ul>
+<li>The app asks only for the "drive.file" permission, so it can access only the spreadsheet it created, not your other Google Drive files. We do not see your Google password.</li>
+<li>The data goes directly from your phone to your own Google account. We do not receive, store or see it on any server of ours, and the app does not read anything back from the sheet.</li>
+<li>The spreadsheet is set so that anyone who has its link can view it, but cannot change it. Keep the link private if you do not want others to see your records.</li>
+<li>You can stop at any time with "Disconnect" in Settings, delete the spreadsheet from your Google Drive, and remove the app's access in your Google Account settings. If you never use this feature, none of this happens and no data leaves your phone.</li>
 </ul>
 
 <h2 id="ads">7. Advertising and consent</h2>
@@ -123,24 +132,26 @@ nav.toc a{display:block;padding:2px 0}
 
 <h2 id="sharing">9. Sharing of information</h2>
 <p>We do not sell your personal information. Information is shared only with the service providers listed in section 6, who process it for the purposes described, and where required by law or to protect our rights, for example to respond to a lawful request.</p>
-<p>Your business and customer records are an exception: we never receive them. They leave your phone only when you deliberately use the app's share or export buttons. For example, you can share a bill image or a text statement to WhatsApp (including to a customer's number), save a bill image to your gallery, or export CSV and JSON backup files with the Android file picker. Those files go to the app you choose and are then under that app's privacy policy.</p>
+<p>Your business and customer records are an exception: we never receive them. They leave your phone only when you deliberately use the app's share or export buttons, or turn on the optional Google Sheet sync described in section 6.1 (in that case they go to your own Google account, not to us). For example, you can share a bill image or a text statement to WhatsApp (including to a customer's number), save a bill image to your gallery, or export CSV and JSON backup files with the Android file picker. Those files go to the app you choose and are then under that app's privacy policy.</p>
 
 <h2 id="retention">10. Data retention</h2>
-<p>We do not keep personal information about you on our own servers. Data held by third-party services is kept under their policies. Data stored on your device remains until you clear it or uninstall the app.</p>
+<p>We do not keep personal information about you on our own servers. Data held by third-party services is kept under their policies. Data stored on your device remains until you clear it or uninstall the app. Data copied to your own Google Sheet stays in your Google Drive until you delete it.</p>
 
 <h2 id="security">11. Security</h2>
-<p>Your business data is stored on the device itself, in app-private storage that other apps cannot read directly. Connections made to download settings or show ads use HTTPS. No method of transmission or storage is completely secure, so we cannot guarantee absolute security. If you share a bill or backup file, protect it as you would any other business document.</p>
+<p>Your business data is stored on the device itself, in app-private storage that other apps cannot read directly. Connections made to download settings or show ads use HTTPS. No method of transmission or storage is completely secure, so we cannot guarantee absolute security. If you share a bill or backup file, protect it as you would any other business document. Anyone who has the link to your Google Sheet can view it, so share that link only with people you trust.</p>
 
 <h2 id="rights">12. Your choices and rights</h2>
 <p>Depending on where you live, you may have the right to access, correct, delete or restrict the use of personal information about you, to object to certain processing, to withdraw consent at any time, and to complain to your local data protection authority. To use these rights, contact us at <a href="mailto:mgraphics059@gmail.com">mgraphics059@gmail.com</a>. You can also:</p>
 <ul>
 <li>reset or opt out of the advertising ID in your Android settings;</li>
+<li>turn off the optional Google Sheet sync with "Disconnect" in Settings, and delete the sheet from your Google Drive;</li>
+<li>remove the app's access to your Google account in your Google Account settings (Security, then Third-party apps and services);</li>
 <li>clear locally stored data in your phone settings;</li>
 <li>uninstall the app at any time.</li>
 </ul>
 
 <h2 id="delete">13. Requesting deletion</h2>
-<p>Because the app has no accounts, we do not hold a user profile that we can look up. If you believe data about you has been collected through the app and want it deleted, email <a href="mailto:mgraphics059@gmail.com">mgraphics059@gmail.com</a> with the subject "Invoice Stock Khata data request". We will reply within 30 days. For data held by Unity, you can also use the privacy request options in <a href="https://unity.com/legal/privacy-policy" rel="noopener">Unity's privacy policy</a>.</p>
+<p>Because the app has no accounts, we do not hold a user profile that we can look up. If you believe data about you has been collected through the app and want it deleted, email <a href="mailto:mgraphics059@gmail.com">mgraphics059@gmail.com</a> with the subject "Invoice Stock Khata data request". We will reply within 30 days. A Google Sheet made by the sync belongs to your Google account, so you delete it yourself in Google Drive. For data held by Unity, you can also use the privacy request options in <a href="https://unity.com/legal/privacy-policy" rel="noopener">Unity's privacy policy</a>.</p>
 
 <h2 id="children">14. Children</h2>
 <p>Invoice Stock Khata is not directed to children under 13, and we do not knowingly collect personal information from children. If you are a parent or guardian and believe a child has provided personal information, contact us and we will help to have it removed.</p>
@@ -154,6 +165,5 @@ nav.toc a{display:block;padding:2px 0}
 <h2 id="contact">17. Contact us</h2>
 <p>Mansoor Khan Academy<br>Dargai, Malakand, Khyber Pakhtunkhwa, Pakistan<br>Email: <a href="mailto:mgraphics059@gmail.com">mgraphics059@gmail.com</a><br>Website: <a href="https://mansoorkhanacademy.github.io">https://mansoorkhanacademy.github.io</a></p>
 </main>
-<script src="/lang.js" defer></script>
 </body>
 </html>
