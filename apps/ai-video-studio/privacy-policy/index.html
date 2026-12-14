@@ -15,34 +15,66 @@
 </head>
 <body>
     <h1>Privacy Policy for AI Video Studio</h1>
-    <p><strong>Effective Date:</strong> February 2025</p>
+    <p><strong>Effective date:</strong> December 14, 2026</p>
 
-    <p>AI Video Studio ("we", "our", or "us") respects your privacy and is dedicated to protecting user data. This Privacy Policy outlines how your information is handled when using the AI Video Studio application.</p>
+    <p>AI Video Studio ("we", "our", "the app") is made by Mansoor Khan Academy. This page explains what stays on your phone and what is sent to other services when you use the app.</p>
 
-    <h2>1. Data Collection & Local Storage</h2>
-    <p>AI Video Studio operates locally on your device. We do not collect, transmit, or store any personal data on external servers.</p>
+    <h2>In short</h2>
     <ul>
-        <li><strong>User Inputs & Projects:</strong> Video topics, prompts, custom settings, and project lists are saved locally on your device using secure Android SharedPreferences.</li>
-        <li><strong>Exported Content:</strong> Any generated short videos or media drafts reside exclusively on your local device storage.</li>
+        <li>There are no accounts and no sign-in. We run no server of our own and we do not receive your videos, topics or keys.</li>
+        <li>To make a video, the app sends your text to the AI services you use (for example Google Gemini). Those services receive that text, as explained in section 2.</li>
+        <li>Your projects, settings, exported videos and API keys stay on your phone.</li>
+        <li>The app shows ads. The ad companies may collect device information, as explained in section 4.</li>
     </ul>
 
-    <h2>2. Third-Party Services & Advertisements</h2>
-    <p>The app integrates third-party advertising networks to display ads. These services may collect non-personal technical identifiers (such as IP address, device ID, and ad performance metrics) in accordance with their own privacy policies:</p>
+    <h2>1. What stays on your phone</h2>
     <ul>
-        <li><strong>Unity Ads:</strong> Provides interstitial, banner, and rewarded advertisements. Privacy compliance dialogs are presented where applicable to manage personalized ad choices.</li>
+        <li><strong>Projects and settings:</strong> your topics, scripts, scenes, pictures, captions, watermark and choices are saved on your phone.</li>
+        <li><strong>Exported videos:</strong> MP4 files are saved to your phone and gallery. They are shared only when you press Share.</li>
+        <li><strong>API keys:</strong> the keys you add in the API Vault are stored on your phone, encrypted with a key held in the Android Keystore. We do not receive them.</li>
+        <li><strong>Energy balance:</strong> the app keeps a small counter on your phone.</li>
     </ul>
 
-    <h2>3. Permissions</h2>
-    <p>The app may request access to device storage to save exported video projects to your gallery. No private media files are accessed or uploaded without your permission.</p>
+    <h2>2. What is sent to other services when you make a video</h2>
+    <p>The app works by calling online services directly from your phone. Depending on your choices, the following is sent:</p>
+    <ul>
+        <li><strong>Google Gemini</strong> (with your own key): your topic, your instructions, your own script if you paste one, and the scene text. It is used to write the script, to make the voice and, when selected, pictures. For the "AI and Tech News (live)" niche, Gemini also uses live web search. Google handles this under its own terms and privacy policy.</li>
+        <li><strong>Picture services:</strong> text descriptions of the pictures you want go to Cloudflare Workers AI (only if you add a Cloudflare key) or to Pollinations. Search words go to Pexels or Pixabay (only if you choose real photos or add their keys).</li>
+        <li>Each service also sees your IP address and the key you gave it, as any website does.</li>
+    </ul>
+    <p>Do not type private or sensitive information into your topic or script. Please read the privacy policies of these services:
+    <a href="https://policies.google.com/privacy" target="_blank">Google</a>,
+    <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">Cloudflare</a>,
+    <a href="https://pollinations.ai" target="_blank">Pollinations</a>,
+    <a href="https://www.pexels.com/privacy-policy/" target="_blank">Pexels</a>,
+    <a href="https://pixabay.com/service/privacy/" target="_blank">Pixabay</a>.</p>
 
-    <h2>4. Children's Privacy</h2>
-    <p>Our application does not knowingly collect personal identifiable information from children under 13 years of age.</p>
+    <h2>3. Voice and microphone</h2>
+    <ul>
+        <li><strong>Speaking your topic:</strong> when you tap the microphone, the app opens Android's speech recognition. Your phone's speech service (usually Google) may process the audio under its own policy. The app only receives the text.</li>
+        <li><strong>Phone voice and the free in-app voice:</strong> these run on your phone. The free in-app voice downloads its model from foodiespromax.com once.</li>
+        <li><strong>Free voice page:</strong> if you choose the option that uses our voice page, the voice is made in your phone's browser at foodiespromax.com/ai-voice and the audio comes back to the app.</li>
+    </ul>
 
-    <h2>5. Updates to This Policy</h2>
-    <p>We may update this Privacy Policy periodically. Any changes will be reflected on this page with an updated effective date.</p>
+    <h2>4. Advertising</h2>
+    <p>The app shows ads using third-party ad networks (Unity Ads, and Google AdMob if it is enabled in your version). These companies may collect device and usage information such as advertising ID, IP address (approximate location) and ad performance data, to show and measure ads and to prevent fraud. In the EEA, UK and Switzerland a consent message is shown first, and you can change ad choices from the app. You can also reset or delete your advertising ID in your Android settings.</p>
 
-    <h2>6. Contact Information</h2>
-    <p>If you have any questions or feedback regarding this Privacy Policy, please contact us at:</p>
+    <h2>5. Permissions</h2>
+    <p>The app uses the internet to make videos. It may ask to save files to your gallery when you export, and to use the microphone when you choose to speak your topic. You can refuse any permission; the related feature will then not work.</p>
+
+    <h2>6. AI-generated content</h2>
+    <p>Scripts, voices and pictures are made by AI and may contain mistakes. You are responsible for checking and for how you publish the videos. The app is not medical, legal or financial advice.</p>
+
+    <h2>7. Children</h2>
+    <p>The app is not meant for children under 13 and we do not knowingly collect their personal information.</p>
+
+    <h2>8. Your choices and deleting data</h2>
+    <p>Because we hold no account data, you can remove everything by deleting projects inside the app or by uninstalling it. To remove data held by a third-party service, contact that service. For any question, email us.</p>
+
+    <h2>9. Changes</h2>
+    <p>If this policy changes, the new version and its date will appear on this page.</p>
+
+    <h2>10. Contact</h2>
     <p>Email: <a href="mailto:mgraphics059@gmail.com">mgraphics059@gmail.com</a><br>
     Website: <a href="https://mansoorkhanacademy.github.io" target="_blank">Mansoor Khan Academy</a></p>
 <script src="/lang.js" defer></script>

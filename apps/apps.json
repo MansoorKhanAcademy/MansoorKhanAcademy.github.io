@@ -1,14 +1,14 @@
 {
  "publisher": "Mansoor Khan Academy",
  "website": "https://mansoorkhanacademy.github.io/",
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "apps": [
   {
    "name": "AI Video Studio",
    "package": "com.mkhanacademy.aivideostudio",
    "platform": "Android",
    "price": "Free",
-   "description": "Turn any topic into a ready-to-post video. AI writes script, voiceover & visuals, adds animated captions and exports MP4.",
+   "description": "Turn any topic into a faceless video. AI writes the script, voice and pictures, adds animated captions and exports an MP4.",
    "category": "Tools",
    "googlePlay": "",
    "github": "https://github.com/MansoorKhanAcademy/app-releases/releases/tag/ai-video-studio-v1.0.1",
