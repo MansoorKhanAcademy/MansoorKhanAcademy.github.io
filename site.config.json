@@ -15,14 +15,18 @@
   "Tools/color-converter/",
   "Tools/hashtag-generator/",
   "Tools/image-compressor/",
-  "Tools/ai-video-prompt-builder/"
+  "Tools/ai-video-prompt-builder/",
+  "contact/",
+  "privacy-policy/",
+  "terms/"
  ],
  "excludeFromSitemap": [],
  "labels": {
   "Tools/video-editor/": "AI Video Editor",
   "personalized-printables/": "Printables",
   "Websites/": "Websites",
-  "apps/": "Apps"
+  "apps/": "Apps",
+  "about/": "About"
  },
  "extraLinks": [
   [

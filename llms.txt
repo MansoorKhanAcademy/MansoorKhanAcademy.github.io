@@ -1,23 +1,26 @@
 # Mansoor Khan Academy
 
-> Mansoor Khan Academy is an independent developer brand from Pakistan, run by Mansoor Khan, that builds free Android apps and tools for content creators.
+> Mansoor Khan Academy is an independent developer brand from Dargai, Pakistan, run by Mansoor Khan. It builds free Android apps and free browser tools, and builds websites, apps and QR codes for clients.
 
 Contact: mansoorkhan8185@gmail.com
 
-## Apps
+## Free Android apps
 
-- [Prompt Book: AI Video Prompts](https://promptbookapp.github.io/): Free Android app with ready-to-use prompts for AI video and image generators. Pick a niche, copy a prompt, paste it into your AI tool. Package: com.mkhanacademy.promptbookapp. Currently in Google Play early access: join https://groups.google.com/g/mansoor-app-testers then open https://play.google.com/store/apps/details?id=com.mkhanacademy.promptbookapp
-- [YouTube channel](https://www.youtube.com/@PromptBookOfficial): Short videos made from Prompt Book prompts.
+- [Invoice Stock Khata](https://mansoorkhanacademy.github.io/apps/invoice-stock-khata/): Invoice, stock and customer khata manager for shops and distributors in Pakistan. Works offline. On Google Play (com.mkhanacademy.invoicestockkhata).
+- [AI Video Studio](https://mansoorkhanacademy.github.io/apps/ai-video-studio/): Turns a topic into a faceless video: AI writes the script, voice and pictures, adds animated captions and exports MP4. Needs the user's own free Gemini API key.
+- [Prompt Book: AI Video Prompts](https://promptbookapp.github.io/): Ready-to-use prompts for AI video and image generators. On Google Play (com.mkhanacademy.promptbookapp).
+- [Tip Calculator](https://mansoorkhanacademy.github.io/apps/tip-calculator/): Tip and bill splitting. Works offline.
+- [Used Bikes in Pakistan](https://mansoorkhanacademy.github.io/apps/used-bikes-in-pakistan/privacy-policy/): Used bike prices, value estimate and sell ad maker.
+- [All apps](https://mansoorkhanacademy.github.io/apps/): Download links and privacy policies.
 
-## Tools
+## Tools and guides
 
-- [Mansoor Khan Academy Tools](https://mansoorkhanacademy.github.io/Tools/): Free online tools that run in the browser, no sign-up.
-- [Video to Audio Converter](https://mansoorkhanacademy.github.io/Tools/Video-to-Audio-Converter/): Extract audio from video as AAC, MP3 or WAV on your device.
-- [Video & Audio to Text](https://mansoorkhanacademy.github.io/Tools/Video-%26-Audio-to-Text/): Transcribe speech to text in 30+ languages including Urdu and Pashto.
-- Also on the Tools page: AI video prompt builder, word counter, text case converter, password generator, JSON formatter, Base64 encoder, percentage and age calculators, unit and color converters, hashtag generator, image compressor.
+- [Free online tools](https://mansoorkhanacademy.github.io/Tools/): Video to audio, video and audio to text (30+ languages incl. Urdu and Pashto), password generator, image compressor and more. Runs in the browser.
+- [Blog](https://mansoorkhanacademy.github.io/blog/): Guides and printable ideas.
 
-## Other
+## About
 
-- [Privacy Policy](https://mansoorkhan8185.github.io/Prompt-BooK-Privacy-Policy/)
-
-Prompt Book is not affiliated with YouTube, Google, TikTok, Meta, Facebook or Instagram.
+- [About](https://mansoorkhanacademy.github.io/about/)
+- [Contact](https://mansoorkhanacademy.github.io/contact/)
+- [Privacy policy](https://mansoorkhanacademy.github.io/privacy-policy/)
+- [Terms](https://mansoorkhanacademy.github.io/terms/)
