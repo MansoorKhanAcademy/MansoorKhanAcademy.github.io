@@ -64,12 +64,13 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--mute);fo
 footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px}
 footer a{color:var(--mute)}footer a:hover{color:var(--acc)}
 footer p{margin:0 0 6px}
-.page{padding:40px 0 56px}
+.page{padding-top:40px;padding-bottom:56px}
 .page h1{font-size:clamp(1.8rem,5vw,2.4rem)}
 .page h2{margin:32px 0 8px;font-size:1.3rem}
 .page ul{padding-left:1.2em;margin:0 0 14px}.page li{margin-bottom:6px}
 .bc{font-size:.9rem;color:var(--mute);margin-bottom:12px}.bc a{color:var(--mute)}
 .meta{color:var(--mute);font-size:.92rem}
+.me{display:flex;gap:20px;align-items:center;margin:0 0 8px}.me img{width:132px;height:132px;border-radius:50%;flex:none;border:3px solid var(--soft);background:var(--soft)}.me p{margin:0}@media(max-width:520px){.me{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -78,23 +79,44 @@ footer p{margin:0 0 6px}
 <main id="main"><div class="w page">
 <nav class="bc" aria-label="Breadcrumb"><a href="/">Home</a> / About</nav>
 <h1>About</h1>
-<p class="lead">Mansoor Khan Academy is an independent developer brand from Dargai, Pakistan, run by Mansoor Khan.</p>
-<h2>What I build</h2>
+<div class="me"><img src="/img/mansoor-khan.webp" alt="Mansoor Khan, founder of Mansoor Khan Academy" width="132" height="132"><p class="lead">Mansoor Khan Academy is an independent developer brand from Dargai, Pakistan, run by Mansoor Khan. I build free Android apps and free online tools, and I build websites, apps and QR codes for clients.</p></div>
+
+<h2>Who I am</h2>
+<p>I am Mansoor Khan, a developer and content creator from Dargai, Pakistan. Mansoor Khan Academy started as a place to share what I learn while building things people actually use: tools for shop owners, creators and everyday users. I write, design, build, test and publish every app myself, and I answer the emails that come in.</p>
+
+<h2>Why I build these apps</h2>
+<p>Many useful apps are paid, in English only, or too complicated for a small shop or a first-time creator. I try to do the opposite: keep each app simple, keep it free, make it work on ordinary phones, and explain clearly what it does with your data.</p>
+
+<h2>My apps</h2>
 <ul>
-<li><b>Free Android apps</b> such as Invoice Stock Khata, AI Video Studio, Prompt Book, Tip Calculator and Used Bikes in Pakistan. See them on the <a href="/apps/">apps page</a>.</li>
-<li><b>Free online tools</b> that run in your browser, on the <a href="/Tools/">tools page</a>.</li>
-<li><b>Websites, apps and QR codes for clients</b>, from small shops to creators.</li>
-<li><b>Guides and printables</b> on the <a href="/blog/">blog</a>.</li>
+<li><b><a href="/apps/invoice-stock-khata/">Invoice Stock Khata</a></b> is a manager for shops and distributors in Pakistan. It handles products, stock, customers, invoices and khata, and works offline. Connecting a Google Sheet is optional. It is on Google Play.</li>
+<li><b><a href="/apps/ai-video-studio/">AI Video Studio</a></b> turns a topic into a faceless video. AI writes the script, voice and pictures, adds animated captions and exports an MP4. Scripts can be written in 14 languages, including Urdu. You use your own free Gemini key, which stays encrypted on your phone.</li>
+<li><b><a href="https://promptbookapp.github.io/" target="_blank" rel="noopener">Prompt Book: AI Video Prompts</a></b> is a library of ready-to-use prompts for AI video and image tools, organised by niche and updated regularly. It is on Google Play.</li>
+<li><b><a href="/apps/tip-calculator/">Tip Calculator</a></b> works out the tip and splits a bill between friends, offline and without sign-up.</li>
+<li><b>Used Bikes in Pakistan</b> shows used bike prices, helps estimate a fair value and helps make a sell ad.</li>
 </ul>
+<p>All apps and their privacy policies are listed on the <a href="/apps/">apps page</a>.</p>
+
+<h2>Free online tools</h2>
+<p>The <a href="/Tools/">tools page</a> has free tools that run in your browser, such as a video to audio converter, a speech to text tool, a word counter, a password generator and an image compressor. Files you choose stay on your device.</p>
+
+<h2>Work for clients</h2>
+<p>I also build websites, Android apps and QR codes for shops, restaurants and creators. You can see sample designs and a real restaurant menu project on the <a href="/Websites/">website examples page</a>. To ask for a quote, <a href="/contact/">contact me</a> with a short description of what you need.</p>
+
+<h2>Guides and printables</h2>
+<p>The <a href="/blog/">blog</a> has practical guides for family games, budgeting, study timetables and travel planning, with printables you can personalise on the <a href="/personalized-printables/">printables page</a>.</p>
+
 <h2>How I work</h2>
 <ul>
-<li>I build for real needs: shop owners who need a simple khata, creators who need ideas fast, people who just want a quick calculator.</li>
-<li>Apps are free to use. Some show ads to cover costs, and the app page says so.</li>
-<li>Every app has its own privacy policy that says what data it uses.</li>
-<li>Some content and tools are made with help from AI. I review them before they are published.</li>
+<li><b>Free to use.</b> Apps and tools are free. Some apps show ads to cover costs, and the app page says so.</li>
+<li><b>Privacy first.</b> Every app has its own privacy policy that says what data it uses and which outside services it talks to. I do not ask you to create an account with me.</li>
+<li><b>Works on ordinary phones.</b> I keep apps light and, where possible, usable offline.</li>
+<li><b>AI is used openly.</b> Some apps use AI services to create text, voice or pictures, and some content on this site is written with AI help. I review it before it is published. AI can make mistakes, so please check important results.</li>
+<li><b>No fake claims.</b> I do not post invented reviews or ratings. If a feature is experimental, I say so.</li>
 </ul>
+
 <h2>Contact</h2>
-<p>Email <a href="mailto:mansoorkhan8185@gmail.com">mansoorkhan8185@gmail.com</a> or visit the <a href="/contact/">contact page</a>.</p>
+<p>Email <a href="mailto:mansoorkhan8185@gmail.com">mansoorkhan8185@gmail.com</a> or use the <a href="/contact/">contact page</a>. You can also watch short videos on the <a href="https://www.youtube.com/@PromptBookOfficial" target="_blank" rel="noopener">YouTube channel</a>. Please never send passwords or API keys by email.</p>
 </div></main>
 <footer><div class="w">
 <nav aria-label="Footer">
