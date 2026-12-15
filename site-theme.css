@@ -1,0 +1,52 @@
+/* Mansoor Khan Academy: shared light theme for Tools and Websites pages.
+   Loaded after each page's own styles, so it only re-colours them. */
+:root{--bg:#fbfaf7;--card:#fff;--line:#e4e1d8;--ink:#172033;--muted:#566178;--v:#0f766e;--p:#14938a;--c:#0f766e;--soft:#e6f4f1;--btn-ink:#fff;--field:#fff;
+--bg2:#eef7f5;--text:#172033;--mute:#566178;--acc:#0f766e;--acc2:#14938a;--panel:#fff;--blue:#0f766e;--mint:#99e0d4;--ok-c:#15803d;--bad-c:#b91c1c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1522;--card:#162033;--line:#26334d;--ink:#eaf0fb;--muted:#a7b3cb;--v:#2dd4bf;--p:#2dd4bf;--c:#2dd4bf;--soft:#12332f;--btn-ink:#04302b;--field:#0e1522;
+--bg2:#101a2c;--text:#eaf0fb;--mute:#a7b3cb;--acc:#2dd4bf;--acc2:#2dd4bf;--panel:#162033;--blue:#2dd4bf;--mint:#2dd4bf;--ok-c:#86efac;--bad-c:#fca5a5;color-scheme:dark}}
+html,body{background:var(--bg)!important;color:var(--ink)}
+body{font-size:17px}
+.glow{display:none!important}
+a{color:var(--v)}
+header{background:var(--bg)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:none!important}
+.logo,nav a:hover,.chipnav a:hover{color:var(--ink)}
+.grad{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--ink)!important}
+h1,h2,h3{color:var(--ink);text-wrap:balance}
+.lead,.sub,.d,.note,.priv,.txt p,details p,.rel a span{color:var(--muted)}
+/* buttons */
+.b,.btn.main,.cta-s,button.b,a.b{background:var(--v)!important;color:var(--btn-ink)!important;border:0;box-shadow:none!important;border-radius:12px}
+.b.alt,.btn:not(.main){background:transparent!important;color:var(--v)!important;border:1.5px solid var(--v)!important;box-shadow:none!important}
+.b:hover,.btn:hover{filter:brightness(1.07);transform:none}
+.links a{background:transparent;color:var(--v);border-color:var(--line)}
+.links a.p{background:var(--v);color:var(--btn-ink)}
+/* cards */
+.card,.tool,details,.rel a,.answer,.chipnav a,.search input,.steps li{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink);box-shadow:none}
+.tool.ext{border-color:var(--v)!important}
+.answer{border-left:4px solid var(--v)!important}
+.cta,.feat,.contact .card{background:var(--soft)!important;border-color:var(--line)!important}
+.chipnav a{color:var(--muted)}
+.chipnav a:hover{border-color:var(--v)!important;color:var(--v)}
+.tag,.sec-label,.pill{background:var(--soft);color:var(--v);border-color:transparent}
+/* forms */
+label{color:var(--muted)}
+input[type=text],input[type=number],input[type=date],input[type=search],input[type=email],input[type=url],input[type=password],select,textarea{background:var(--field)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+input:focus,select:focus,textarea:focus{border-color:var(--v)!important;outline:2px solid var(--soft)}
+select option{color:#111;background:#fff}
+input[type=range]{accent-color:var(--v)}
+.chips button{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.chips button:hover{border-color:var(--v)!important}
+.res,.swatch{background:var(--soft)!important;color:var(--ink);border:1px solid var(--line)}
+.calc b,.ck{color:var(--ink)}
+.msg.ok{color:var(--ok-c)}.msg.bad{color:var(--bad-c)}
+footer,footer a{color:var(--muted)}
+footer{border-top-color:var(--line)}
+:focus-visible{outline:3px solid var(--v);outline-offset:2px}
+.crumb a{margin-left:0;font-size:inherit;color:var(--muted)}
+/* Website template editor */
+.bar,.cmpd,.grid section,#selbar,#dlg{background:var(--card)!important;color:var(--ink);border-color:var(--line)}
+.tip{background:var(--soft)!important;color:var(--ink)!important;border-bottom-color:var(--line)}
+.cmpd summary{color:var(--v)}
+#dlg ol{color:var(--muted)}
+.bar button:not(.alt),#selbar button:not(.alt),#dlg button:not(.alt),.btn.main{background:var(--v)!important;color:var(--btn-ink)!important}
+button.alt{background:transparent!important;color:var(--v)!important;border:1.5px solid var(--v)!important}
+.chip{background:var(--soft)!important;color:var(--muted)!important}

@@ -99,6 +99,10 @@ for (const f of allHtml) {
   if (starts(rel, cfg.noNav)) continue;
   let h = fs.readFileSync(f, "utf8");
   h = headFixes(h, rel === "index.html");
+  // shared light theme for Tools and the Websites gallery/editor
+  if ((rel.startsWith("Tools/") || rel === "Websites/index.html" || rel === "Websites/editor/index.html") && !h.includes("/site-theme.css")) {
+    h = /<\/head>/i.test(h) ? h.replace(/<\/head>/i, '<link rel="stylesheet" href="/site-theme.css?v=1">\n</head>') : h;
+  }
   if (!h.includes("/nav.js")) {
     const attr = starts(rel, cfg.hideOwnHeader) ? " data-hide-header" : "";
     const tag = `<script src="/nav.js" defer${attr}></script>\n`;
