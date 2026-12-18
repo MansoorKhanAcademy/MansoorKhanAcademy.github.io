@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urdu & English Presenter Recorder</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1a2e;--panel:#10243f;--line:#1f3b60;--tx:#e8f0fb;--mut:#9bb3d1;--ac:#00E676}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 "Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif}
+.app{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:18px;padding:18px;max-width:1300px;margin:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+h1{font-size:21px;margin:0 0 4px}
+p,.note{color:var(--mut);font-size:14px;margin:0 0 10px}
+label{display:block;margin:12px 0 4px;color:var(--mut);font-size:14px}
+small{display:block;font-size:12px;color:var(--mut)}
+textarea,select,input[type=text]{width:100%;background:#0b1a2e;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit}
+textarea{min-height:190px;resize:vertical;font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:18px;line-height:2.2}
+input[type=color]{width:100%;height:38px;border:1px solid var(--line);border-radius:8px;background:none;padding:2px}
+input[type=range]{width:100%;accent-color:var(--ac)}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+button{border:0;border-radius:10px;padding:12px 14px;font:inherit;font-weight:700;cursor:pointer;background:#1b3a63;color:var(--tx);flex:1}
+button.go{background:var(--ac);color:#04200f}
+button.big{width:100%;padding:18px;font-size:22px}
+button.stop{background:#ff5252;color:#fff}
+button.lang{flex:0 0 auto;padding:8px 12px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--tx)}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+canvas{max-width:100%;max-height:62vh;width:auto;height:auto;background:#000;border-radius:10px;border:1px solid var(--line)}
+.btns{display:flex;gap:10px;width:100%;flex-wrap:wrap}
+#cnt{color:var(--mut)}
+#rst{margin-top:8px;color:var(--mut);font-size:14px}
+@media(max-width:900px){.app{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+ <section class="panel" id="ctrl">
+  <div class="top"><h1 data-i18n="h1">اردو پریزنٹر اور ریکارڈر</h1><button class="lang" id="lg">English</button></div>
+  <p data-i18n="intro">ہر نکتہ نئی لائن پر لکھیں۔ دوسری طرف اسٹیج پر نکتے خود نہیں آئیں گے، صرف "اگلا نکتہ" بٹن دبانے پر آئیں گے۔</p>
+  <label for="ttl" data-i18n="l_ttl">عنوان</label><input type="text" id="ttl" value="وقت کی قدر">
+  <label for="pts" data-i18n="l_pts">نکات (ہر لائن ایک نکتہ)</label>
+  <textarea id="pts">وقت سب سے قیمتی دولت ہے
+روزانہ کے کاموں کی فہرست بنائیں
+اہم کام پہلے مکمل کریں
+موبائل کا غیر ضروری استعمال کم کریں
+ہر دن کے آخر میں اپنا جائزہ لیں</textarea>
+
+  <div class="row" style="margin-top:12px">
+   <div><small data-i18n="l_bg">پس منظر</small><input type="color" id="bg" value="#0F2B4D"></div>
+   <div><small data-i18n="l_tc">تحریر کا رنگ</small><input type="color" id="tc" value="#ffffff"></div>
+   <div><small data-i18n="l_ac">نمایاں رنگ</small><input type="color" id="ac" value="#00E676"></div>
+  </div>
+  <div class="row">
+   <div><label for="font" data-i18n="l_font">فونٹ</label><select id="font"><option value="nast" data-i18n="o_nast">نستعلیق</option><option value="naskh" data-i18n="o_naskh">نسخ</option><option value="sans" data-i18n="o_sans">سادہ (انگریزی)</option></select></div>
+   <div><label for="dir" data-i18n="l_dir">متن کی سمت</label><select id="dir"><option value="rtl" data-i18n="o_rtl">دائیں سے بائیں (اردو)</option><option value="ltr" data-i18n="o_ltr">بائیں سے دائیں (English)</option></select></div>
+  </div>
+  <div class="row">
+   <div><label for="asp" data-i18n="l_asp">اسٹیج کی شکل</label><select id="asp"><option value="l" data-i18n="o_land">افقی 16:9</option><option value="p" data-i18n="o_port">عمودی 9:16</option></select></div>
+  </div>
+  <label for="sz" data-i18n="l_sz">تحریر کا سائز</label><input type="range" id="sz" min="30" max="90" value="54">
+
+  <label for="rm" data-i18n="l_rm">ریکارڈنگ کا طریقہ</label>
+  <select id="rm"><option value="stage" data-i18n="o_stage">صرف اسٹیج (موبائل اور کمپیوٹر)</option><option value="screen" data-i18n="o_screen">پوری اسکرین (صرف کمپیوٹر)</option></select>
+  <label class="chk"><input type="checkbox" id="mic" checked> <span data-i18n="l_mic">وائس اوور (مائیک سے آواز ریکارڈ کریں)</span></label>
+  <label for="fmt" data-i18n="l_fmt">فائل کی قسم</label>
+  <select id="fmt"><option value="mp4">MP4</option><option value="webm">WebM</option></select>
+  <div class="btns" style="margin-top:12px"><button class="go" id="rb" data-i18n="b_start">● ریکارڈنگ شروع کریں</button></div>
+  <div id="rst"></div>
+  <div class="note" id="fnote"></div>
+ </section>
+
+ <section class="panel stage">
+  <canvas id="cv" width="1920" height="1080"></canvas>
+  <div id="cnt"></div>
+  <button class="go big" id="nx" data-i18n="b_next">◀ اگلا نکتہ</button>
+  <div class="btns"><button id="pv" data-i18n="b_prev">پچھلا نکتہ ▶</button><button id="rs" data-i18n="b_restart">دوبارہ شروع</button></div>
+  <div class="note" data-i18n="keys">کی بورڈ: Space یا Enter = اگلا نکتہ، Backspace = پچھلا نکتہ۔ ریکارڈنگ کے دوران بٹن اسٹیج سے باہر ہیں، اس لیے ویڈیو میں نظر نہیں آئیں گے۔</div>
+ </section>
+</div>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d');
+const T={
+ ur:{h1:'اردو پریزنٹر اور ریکارڈر',intro:'ہر نکتہ نئی لائن پر لکھیں۔ دوسری طرف اسٹیج پر نکتے خود نہیں آئیں گے، صرف "اگلا نکتہ" بٹن دبانے پر آئیں گے۔',
+  l_ttl:'عنوان',l_pts:'نکات (ہر لائن ایک نکتہ)',l_bg:'پس منظر',l_tc:'تحریر کا رنگ',l_ac:'نمایاں رنگ',l_font:'فونٹ',l_dir:'متن کی سمت',
+  o_nast:'نستعلیق',o_naskh:'نسخ',o_sans:'سادہ (انگریزی)',o_rtl:'دائیں سے بائیں (اردو)',o_ltr:'بائیں سے دائیں (English)',
+  l_asp:'اسٹیج کی شکل',o_land:'افقی 16:9',o_port:'عمودی 9:16',l_sz:'تحریر کا سائز',l_rm:'ریکارڈنگ کا طریقہ',
+  o_stage:'صرف اسٹیج (موبائل اور کمپیوٹر)',o_screen:'پوری اسکرین (صرف کمپیوٹر)',l_mic:'وائس اوور (مائیک سے آواز ریکارڈ کریں)',l_fmt:'فائل کی قسم',
+  b_start:'● ریکارڈنگ شروع کریں',b_stop:'■ ریکارڈنگ بند کریں',b_next:'◀ اگلا نکتہ',b_prev:'پچھلا نکتہ ▶',b_restart:'دوبارہ شروع',
+  keys:'کی بورڈ: Space یا Enter = اگلا نکتہ، Backspace = پچھلا نکتہ۔ ریکارڈنگ کے دوران بٹن اسٹیج سے باہر ہیں، اس لیے ویڈیو میں نظر نہیں آئیں گے۔',
+  pt:'نکتہ',of:'/',rec:'● ریکارڈنگ جاری ہے',done:'ریکارڈنگ مکمل، فائل ڈاؤن لوڈ ہو گئی',
+  noRec:'یہ براؤزر ریکارڈنگ سپورٹ نہیں کرتا۔ کروم استعمال کریں۔',noMic:'مائیک کی اجازت نہیں ملی۔ ریکارڈنگ بغیر آواز کے ہوگی۔',
+  noScreen:'پوری اسکرین (اس ڈیوائس پر دستیاب نہیں)',noMp4:'MP4 (اس براؤزر میں دستیاب نہیں)',
+  fWebm:'یہ براؤزر MP4 براہِ راست ریکارڈ نہیں کر سکتا، اس لیے WebM بنے گا۔ MP4 چاہیے تو cloudconvert.com سے تبدیل کر لیں۔',
+  fOk:'آواز کے ساتھ ریکارڈنگ کے لیے ہیڈفون لگائیں تاکہ اسپیکر کی آواز دوبارہ ریکارڈ نہ ہو۔',
+  sample:'وقت سب سے قیمتی دولت ہے\nروزانہ کے کاموں کی فہرست بنائیں\nاہم کام پہلے مکمل کریں\nموبائل کا غیر ضروری استعمال کم کریں\nہر دن کے آخر میں اپنا جائزہ لیں',
+  ttl:'وقت کی قدر'},
+ en:{h1:'Urdu & English Presenter Recorder',intro:'Write one point per line. The points do not appear on the stage by themselves: each one shows when you press "Next point".',
+  l_ttl:'Title',l_pts:'Points (one per line)',l_bg:'Background',l_tc:'Text colour',l_ac:'Accent colour',l_font:'Font',l_dir:'Text direction',
+  o_nast:'Nastaliq (Urdu)',o_naskh:'Naskh (Arabic)',o_sans:'Sans (English)',o_rtl:'Right to left (Urdu)',o_ltr:'Left to right (English)',
+  l_asp:'Stage shape',o_land:'Landscape 16:9',o_port:'Portrait 9:16',l_sz:'Text size',l_rm:'Recording mode',
+  o_stage:'Stage only (phone and computer)',o_screen:'Full screen (computer only)',l_mic:'Voice-over (record from microphone)',l_fmt:'File type',
+  b_start:'● Start recording',b_stop:'■ Stop recording',b_next:'Next point ▶',b_prev:'◀ Previous point',b_restart:'Restart',
+  keys:'Keyboard: Space or Enter = next point, Backspace = previous point. Buttons are outside the stage while recording, so they will not appear in the video.',
+  pt:'Point',of:'of',rec:'● Recording',done:'Recording finished, file downloaded',
+  noRec:'This browser does not support recording. Use Chrome.',noMic:'Microphone permission was not given. The recording will have no voice.',
+  noScreen:'Full screen (not available on this device)',noMp4:'MP4 (not available in this browser)',
+  fWebm:'This browser cannot record MP4 directly, so a WebM file will be made. For MP4, convert it at cloudconvert.com.',
+  fOk:'For recording with sound, use headphones so the speaker sound is not recorded again.',
+  sample:'Time is the most valuable wealth\nMake a list of daily tasks\nFinish the important tasks first\nReduce unnecessary phone use\nReview your day at the end',
+  ttl:'The value of time'}
+};
+let lang=localStorage.getItem('prlang')||'ur';
+const t=k=>T[lang][k]||T.ur[k];
+const FAM={nast:['"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif',1.95],naskh:['"Noto Naskh Arabic","Segoe UI",Tahoma,serif',1.5],sans:['"Segoe UI",Roboto,Arial,sans-serif',1.4]};
+const MT={mp4:['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4'],webm:['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm']};
+const pick=k=>window.MediaRecorder&&MT[k].find(m=>MediaRecorder.isTypeSupported(m));
+let pts=[],rt=[],shown=0,scr=0,mr=null,tm=0;
+
+function applyLang(){
+ const other=lang==='ur'?'en':'ur';
+ document.documentElement.lang=lang; document.documentElement.dir=lang==='ur'?'rtl':'ltr';
+ document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
+ $('lg').textContent=lang==='ur'?'English':'اردو';
+ document.title=lang==='ur'?'اردو پریزنٹر اور ریکارڈر':'Urdu & English Presenter Recorder';
+ // swap the sample text only if the person has not written their own
+ if($('pts').value.trim()===T[other].sample.trim()) $('pts').value=T[lang].sample;
+ if($('ttl').value.trim()===T[other].ttl) $('ttl').value=T[lang].ttl;
+ $('dir').value=lang==='ur'?'rtl':'ltr';
+ if(lang==='en'&&$('font').value==='nast')$('font').value='sans';
+ if(lang==='ur'&&$('font').value==='sans')$('font').value='nast';
+ refreshOptions(); parse(); save();
+}
+function refreshOptions(){
+ if(!pick('mp4')){$('fmt').value='webm';$('fmt').options[0].disabled=true;$('fmt').options[0].text=t('noMp4');$('fnote').textContent=t('fWebm')}
+ else $('fnote').textContent=t('fOk');
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){$('rm').value='stage';$('rm').options[1].disabled=true;$('rm').options[1].text=t('noScreen')}
+}
+function parse(){
+ pts=$('pts').value.split(/\n|\|/).map(x=>x.trim()).filter(Boolean);
+ shown=Math.min(shown,pts.length);while(rt.length<pts.length)rt.push(0);upd();
+}
+function upd(){$('cnt').textContent=t('pt')+' '+shown+' '+t('of')+' '+pts.length;$('nx').disabled=shown>=pts.length;$('pv').disabled=shown<=0}
+function next(){if(shown<pts.length){rt[shown]=performance.now();shown++;upd()}}
+function prev(){if(shown>0){shown--;upd()}}
+function wrap(s,max){const out=[];let line='';s.split(/\s+/).forEach(w=>{const tl=line?line+' '+w:w;if(ctx.measureText(tl).width>max&&line){out.push(line);line=w}else line=tl});if(line)out.push(line);return out}
+
+function render(now){
+ const[w,h]=$('asp').value==='p'?[1080,1920]:[1920,1080];if(cv.width!==w){cv.width=w;cv.height=h}
+ const W=w,H=h,bg=$('bg').value,tc=$('tc').value,ac=$('ac').value,sz=+$('sz').value,[ff,k]=FAM[$('font').value],lh=sz*k;
+ const rtl=$('dir').value==='rtl';
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.shadowColor='transparent';
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ ctx.direction=rtl?'rtl':'ltr';ctx.textAlign=rtl?'right':'left';ctx.textBaseline='middle';
+ const mx=Math.round(W*.07),R=W-mx,L0=mx;let y=Math.round(H*.07);
+ const edge=rtl?R:L0, side=rtl?-1:1;   // where text starts, and which way it grows
+ const title=$('ttl').value.trim();
+ if(title){const ts=sz*1.2,tl=ts*k;ctx.font=`700 ${ts}px ${ff}`;ctx.fillStyle=tc;const Lt=wrap(title,W-2*mx);Lt.forEach((l,j)=>ctx.fillText(l,edge,y+tl*(j+.5)));y+=tl*Lt.length+10;ctx.fillStyle=ac;ctx.fillRect(rtl?R-160:L0,y,160,6);y+=sz*.9}
+ const top=y;ctx.save();ctx.beginPath();ctx.rect(0,top-8,W,H-top+8);ctx.clip();
+ ctx.font=`400 ${sz}px ${ff}`;
+ let yy=top;const items=[];
+ for(let i=0;i<shown;i++){const Lp=wrap(pts[i],W-2*mx-sz*1.1);items.push({L:Lp,y:yy});yy+=Lp.length*lh+sz*.5}
+ scr+=(Math.max(0,yy-(H-mx))-scr)*.15;
+ items.forEach((it,i)=>{
+  const p=Math.min(1,(now-rt[i])/450),e=1-Math.pow(1-p,3);
+  ctx.save();ctx.globalAlpha=p;ctx.translate(side*60*(1-e),-scr);
+  ctx.fillStyle=ac;ctx.beginPath();ctx.arc(rtl?R-sz*.2:L0+sz*.2,it.y+lh/2,sz*.15,0,Math.PI*2);ctx.fill();
+  ctx.font=`400 ${sz}px ${ff}`;ctx.fillStyle=tc;const tx=rtl?R-sz*.75:L0+sz*.75;it.L.forEach((l,j)=>ctx.fillText(l,tx,it.y+lh*(j+.5)));
+  ctx.restore();
+ });
+ ctx.restore();
+}
+function loop(now){render(now);requestAnimationFrame(loop)}
+
+function dl(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000)}
+function lock(x){['asp','rm','fmt','mic'].forEach(i=>$(i).disabled=x);$('rb').textContent=x?t('b_stop'):t('b_start');$('rb').className=x?'stop':'go'}
+async function rec(){
+ if(mr){mr.stop();return}
+ if(!window.MediaRecorder){alert(t('noRec'));return}
+ const ac=new AudioContext(),dest=ac.createMediaStreamDestination();ac.resume();
+ let vs,mic=null,any=false;
+ try{
+  if($('rm').value==='screen')vs=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true});
+  else vs=cv.captureStream(30);
+ }catch(e){ac.close();return}
+ if($('mic').checked){
+  try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});ac.createMediaStreamSource(mic).connect(dest);any=true}
+  catch(e){alert(t('noMic'))}
+ }
+ if(vs.getAudioTracks().length){ac.createMediaStreamSource(new MediaStream([vs.getAudioTracks()[0]])).connect(dest);any=true}
+ const stream=new MediaStream([...vs.getVideoTracks(),...(any?dest.stream.getAudioTracks():[])]);
+ const kind=pick($('fmt').value)?$('fmt').value:'webm',mime=pick(kind)||'',opt={videoBitsPerSecond:8e6,audioBitsPerSecond:128000};if(mime)opt.mimeType=mime;
+ const ch=[];mr=new MediaRecorder(stream,opt);
+ mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+ mr.onstop=()=>{
+  const type=(mr.mimeType||'video/webm').split(';')[0],ext=type.includes('mp4')?'mp4':'webm';
+  dl(new Blob(ch,{type}),'presenter-video-'+Date.now()+'.'+ext);
+  vs.getTracks().forEach(tr=>tr.stop());if(mic)mic.getTracks().forEach(tr=>tr.stop());ac.close();
+  mr=null;clearInterval(tm);lock(false);$('rst').textContent=t('done')+' (.'+ext+')';
+ };
+ vs.getVideoTracks()[0].onended=()=>{if(mr&&mr.state!=='inactive')mr.stop()};
+ mr.start(500);lock(true);const t0=Date.now();
+ tm=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('rst').textContent=t('rec')+' '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
+}
+
+const ids=['ttl','pts','bg','tc','ac','sz','font','dir','asp','rm','fmt','mic'];
+const save=()=>{try{localStorage.setItem('prset',JSON.stringify(ids.map(i=>$(i).type==='checkbox'?$(i).checked:$(i).value)));localStorage.setItem('prlang',lang)}catch(e){}};
+try{JSON.parse(localStorage.getItem('prset')).forEach((v,k)=>{const e=$(ids[k]);if(e.type==='checkbox')e.checked=v;else e.value=v})}catch(e){}
+$('lg').onclick=()=>{lang=lang==='ur'?'en':'ur';applyLang()};
+document.querySelectorAll('#ctrl input,#ctrl select,#ctrl textarea').forEach(e=>e.addEventListener('input',()=>{parse();save()}));
+document.querySelectorAll('#ctrl select').forEach(e=>e.addEventListener('change',()=>{parse();save()}));
+$('nx').onclick=next;$('pv').onclick=prev;$('rs').onclick=()=>{shown=0;scr=0;upd()};$('rb').onclick=rec;
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName))return;
+ if(e.code==='Space'||e.code==='Enter'||e.code==='ArrowLeft'){e.preventDefault();next()}else if(e.code==='Backspace'||e.code==='ArrowRight'){e.preventDefault();prev()}});
+applyLang();
+requestAnimationFrame(loop);
+if(document.fonts)document.fonts.load('400 40px "Noto Nastaliq Urdu"','اردو');
+</script>
+</body>
+</html>
