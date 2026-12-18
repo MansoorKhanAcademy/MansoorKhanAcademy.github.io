@@ -68,7 +68,7 @@ canvas{max-width:100%;max-height:62vh;width:auto;height:auto;background:#000;bor
   <select id="rm"><option value="stage" data-i18n="o_stage">صرف اسٹیج (موبائل اور کمپیوٹر)</option><option value="screen" data-i18n="o_screen">پوری اسکرین (صرف کمپیوٹر)</option></select>
   <label class="chk"><input type="checkbox" id="mic" checked> <span data-i18n="l_mic">وائس اوور (مائیک سے آواز ریکارڈ کریں)</span></label>
   <label for="fmt" data-i18n="l_fmt">فائل کی قسم</label>
-  <select id="fmt"><option value="mp4">MP4</option><option value="webm">WebM</option></select>
+  <select id="fmt"><option value="mp4">MP4 (فیس بک، یوٹیوب / Facebook, YouTube)</option><option value="webm">WebM</option></select>
   <div class="btns" style="margin-top:12px"><button class="go" id="rb" data-i18n="b_start">● ریکارڈنگ شروع کریں</button></div>
   <div id="rst"></div>
   <div class="note" id="fnote"></div>
@@ -92,7 +92,7 @@ const T={
   o_stage:'صرف اسٹیج (موبائل اور کمپیوٹر)',o_screen:'پوری اسکرین (صرف کمپیوٹر)',l_mic:'وائس اوور (مائیک سے آواز ریکارڈ کریں)',l_fmt:'فائل کی قسم',
   b_start:'● ریکارڈنگ شروع کریں',b_stop:'■ ریکارڈنگ بند کریں',b_next:'◀ اگلا نکتہ',b_prev:'پچھلا نکتہ ▶',b_restart:'دوبارہ شروع',
   keys:'کی بورڈ: Space یا Enter = اگلا نکتہ، Backspace = پچھلا نکتہ۔ ریکارڈنگ کے دوران بٹن اسٹیج سے باہر ہیں، اس لیے ویڈیو میں نظر نہیں آئیں گے۔',
-  pt:'نکتہ',of:'/',rec:'● ریکارڈنگ جاری ہے',done:'ریکارڈنگ مکمل، فائل ڈاؤن لوڈ ہو گئی',
+  pt:'نکتہ',of:'/',rec:'● ریکارڈنگ جاری ہے',done:'ریکارڈنگ مکمل، فائل ڈاؤن لوڈ ہو گئی',empty:'ریکارڈنگ خالی ہے۔ کم از کم 3 سیکنڈ ریکارڈ کریں اور دوبارہ کوشش کریں۔',proc:'فیس بک کے لیے MP4 تیار ہو رہی ہے… (پہلی بار تقریباً 30 MB اترے گا)',procfail:'MP4 تیار نہ ہو سکی، اصل فائل ڈاؤن لوڈ ہو گئی',
   noRec:'یہ براؤزر ریکارڈنگ سپورٹ نہیں کرتا۔ کروم استعمال کریں۔',noMic:'مائیک کی اجازت نہیں ملی۔ ریکارڈنگ بغیر آواز کے ہوگی۔',
   noScreen:'پوری اسکرین (اس ڈیوائس پر دستیاب نہیں)',noMp4:'MP4 (اس براؤزر میں دستیاب نہیں)',
   fWebm:'یہ براؤزر MP4 براہِ راست ریکارڈ نہیں کر سکتا، اس لیے WebM بنے گا۔ MP4 چاہیے تو cloudconvert.com سے تبدیل کر لیں۔',
@@ -106,7 +106,7 @@ const T={
   o_stage:'Stage only (phone and computer)',o_screen:'Full screen (computer only)',l_mic:'Voice-over (record from microphone)',l_fmt:'File type',
   b_start:'● Start recording',b_stop:'■ Stop recording',b_next:'Next point ▶',b_prev:'◀ Previous point',b_restart:'Restart',
   keys:'Keyboard: Space or Enter = next point, Backspace = previous point. Buttons are outside the stage while recording, so they will not appear in the video.',
-  pt:'Point',of:'of',rec:'● Recording',done:'Recording finished, file downloaded',
+  pt:'Point',of:'of',rec:'● Recording',done:'Recording finished, file downloaded',empty:'The recording is empty. Record at least 3 seconds and try again.',proc:'Preparing an MP4 for Facebook… (the first time about 30 MB is downloaded)',procfail:'Could not prepare the MP4; the original file was downloaded',
   noRec:'This browser does not support recording. Use Chrome.',noMic:'Microphone permission was not given. The recording will have no voice.',
   noScreen:'Full screen (not available on this device)',noMp4:'MP4 (not available in this browser)',
   fWebm:'This browser cannot record MP4 directly, so a WebM file will be made. For MP4, convert it at cloudconvert.com.',
@@ -177,9 +177,35 @@ function render(now){
 function loop(now){render(now);requestAnimationFrame(loop)}
 
 function dl(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000)}
+
+const FF_BASE='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
+let ffPromise=null;
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('load '+src));document.head.appendChild(s)})}
+function loadFF(){
+ if(ffPromise) return ffPromise;
+ ffPromise=(async()=>{
+  await loadScript('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js');
+  await loadScript('https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/umd/index.js');
+  const ff=new FFmpegWASM.FFmpeg();
+  await ff.load({coreURL:await FFmpegUtil.toBlobURL(FF_BASE+'/ffmpeg-core.js','text/javascript'),wasmURL:await FFmpegUtil.toBlobURL(FF_BASE+'/ffmpeg-core.wasm','application/wasm')});
+  return ff;
+ })().catch(e=>{ffPromise=null;throw e});
+ return ffPromise;
+}
+// Browser recordings are fragmented MP4 (or WebM) with no proper length: rewrite them as a normal H.264/AAC MP4.
+async function makeMp4(blob,ext){
+ const ff=await loadFF(), inN='in.'+ext, outN='out.mp4';
+ await ff.writeFile(inN,await FFmpegUtil.fetchFile(blob));
+ const code=await ff.exec(['-i',inN,'-c','copy','-movflags','+faststart',outN]);
+ if(code!==0) throw new Error('remux failed');
+ const data=await ff.readFile(outN);
+ try{ await ff.deleteFile(inN); await ff.deleteFile(outN) }catch(_){}
+ if(!data || data.length<20000) throw new Error('empty');
+ return new Blob([data],{type:'video/mp4'});
+}
 function lock(x){['asp','rm','fmt','mic'].forEach(i=>$(i).disabled=x);$('rb').textContent=x?t('b_stop'):t('b_start');$('rb').className=x?'stop':'go'}
 async function rec(){
- if(mr){mr.stop();return}
+ if(mr){ if(mr.state==='recording'){ try{mr.requestData()}catch(_){} } mr.stop(); return }
  if(!window.MediaRecorder){alert(t('noRec'));return}
  const ac=new AudioContext(),dest=ac.createMediaStreamDestination();ac.resume();
  let vs,mic=null,any=false;
@@ -193,14 +219,25 @@ async function rec(){
  }
  if(vs.getAudioTracks().length){ac.createMediaStreamSource(new MediaStream([vs.getAudioTracks()[0]])).connect(dest);any=true}
  const stream=new MediaStream([...vs.getVideoTracks(),...(any?dest.stream.getAudioTracks():[])]);
- const kind=pick($('fmt').value)?$('fmt').value:'webm',mime=pick(kind)||'',opt={videoBitsPerSecond:8e6,audioBitsPerSecond:128000};if(mime)opt.mimeType=mime;
+ const kind=pick($('fmt').value)?$('fmt').value:'webm',mime=pick(kind)||'',opt={videoBitsPerSecond:4e6,audioBitsPerSecond:128000};if(mime)opt.mimeType=mime;
  const ch=[];mr=new MediaRecorder(stream,opt);
  mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
- mr.onstop=()=>{
+ mr.onstop=async()=>{
   const type=(mr.mimeType||'video/webm').split(';')[0],ext=type.includes('mp4')?'mp4':'webm';
-  dl(new Blob(ch,{type}),'presenter-video-'+Date.now()+'.'+ext);
+  const blob=new Blob(ch,{type});
   vs.getTracks().forEach(tr=>tr.stop());if(mic)mic.getTracks().forEach(tr=>tr.stop());ac.close();
-  mr=null;clearInterval(tm);lock(false);$('rst').textContent=t('done')+' (.'+ext+')';
+  mr=null;clearInterval(tm);lock(false);
+  if(blob.size<20000){$('rst').textContent=t('empty');return}
+  $('rb').disabled=true;$('rst').textContent=t('proc');
+  try{
+   const out=await makeMp4(blob,ext);
+   dl(out,'presenter-video-'+Date.now()+'.mp4');
+   $('rst').textContent=t('done')+' ('+(out.size/1048576).toFixed(2)+' MB, .mp4)';
+  }catch(e){
+   dl(blob,'presenter-video-'+Date.now()+'.'+ext);
+   $('rst').textContent=t('procfail');
+  }
+  $('rb').disabled=false;
  };
  vs.getVideoTracks()[0].onended=()=>{if(mr&&mr.state!=='inactive')mr.stop()};
  mr.start(500);lock(true);const t0=Date.now();
