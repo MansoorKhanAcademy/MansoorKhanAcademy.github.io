@@ -130,6 +130,9 @@
   .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+#tabs .tab[data-pg="2"],#tabs .tab[data-pg="3"],#tabs .tab[data-pg="4"]{display:none !important}
+</style>
 </head>
 <body>
 <div class="wrap" id="app">
@@ -149,7 +152,7 @@
       <label>Music (optional) <input type="file" id="musicFile" accept="audio/*"></label>
       <label>Reading speed <input type="number" id="wpm" value="150" min="80" max="260" step="10"> words/min</label>
     </div>
-    <div class="row" style="margin-top:8px">
+    <div class="row" style="margin-top:8px;display:none">
       <button id="btnTx" class="alt">Get text from video</button>
       <label>Model <select id="txModel"><option value="Xenova/whisper-tiny">Fast (small download)</option><option value="Xenova/whisper-base">Balanced</option><option value="Xenova/whisper-small" selected>Best for Urdu (large download)</option><option value="Xenova/whisper-medium">Maximum accuracy (very large, strong PC only)</option></select></label>
       <label>Language <select id="txLang"><option value="">Auto</option><option value="urdu">اردو</option><option value="english">English</option><option value="hindi">Hindi</option><option value="arabic">Arabic</option></select></label>
@@ -161,8 +164,8 @@
       <div id="txLive" class="hint"></div>
       <button id="btnTxCancel" class="alt" type="button">Cancel</button>
     </div>
-    <div class="hint" style="margin-top:6px">Works inside your browser: the speech model downloads once (about 40 to 250 MB) and is then kept for next time. The text appears in the script box, one sentence per line. For Urdu, pick the language and the Best model.</div>
-    <div class="hint" style="margin-top:6px">With a voiceover, each line is timed to your speech. Without one, lines are timed by reading speed (and the video is silent apart from sound effects and music).</div>
+    <div class="hint" style="display:none" style="margin-top:6px">Works inside your browser: the speech model downloads once (about 40 to 250 MB) and is then kept for next time. The text appears in the script box, one sentence per line. For Urdu, pick the language and the Best model.</div>
+    <div class="hint" style="display:none" style="margin-top:6px">With a voiceover, each line is timed to your speech. Without one, lines are timed by reading speed (and the video is silent apart from sound effects and music).</div>
   </div>
 
   </section>

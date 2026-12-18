@@ -130,6 +130,9 @@
   .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+#tabs .tab[data-pg="2"],#tabs .tab[data-pg="3"],#tabs .tab[data-pg="4"]{display:none !important}
+</style>
 </head>
 <body>
 <div class="wrap" id="app">
@@ -140,6 +143,14 @@
   <section class="pg" id="pg1">
   <div class="panel">
     <h2>1. Your script</h2>
+    <div class="row" style="margin-top:8px"><label>Talking-head video <input type="file" id="thFile" accept="video/*"></label><label><input type="checkbox" id="thGfx" checked> Pro gold graphics</label></div>
+    <div id="thInfo" class="txprog" hidden>
+      <div class="txtop"><b id="thName"></b><span id="thMeta" class="hint"></span></div>
+      <div id="thMsg" class="hint"></div>
+      <button id="btnThClear" class="alt" type="button">Remove talking-head video</button>
+    </div>
+    <div class="hint" style="margin-top:6px">Upload your talking video: its sound becomes the voiceover, every line is timed to your speech, and black-and-gold glass graphics are added on top (title cards, bar and line charts, big counters). Write one sentence per line. Add [bar: Q1=50, Q2=74, Q3=120], [line: ...] or [count: 1500000 | RIGHT] to a line for a chart or a counter.</div>
+
     <div class="hint">One line per scene. The tool plans B-roll, emojis, motion graphics and sound effects for every line (2&ndash;3 per line, matched to the words).<br><b>Charts:</b> add a tag at the end of any line: <code>[bar: GTA 5=200, Red Dead 2=60, FIFA=25]</code>, <code>[line: 2021=10, 2022=25, 2023=60]</code>, <code>[pie: Mobile=60, PC=25, Console=15]</code> or an animated counter <code>[count: $8,000,000,000 | lifetime revenue]</code>.</div>
     <div class="hint urOnly">ہر لائن ایک منظر ہے۔ اردو لکھ سکتے ہیں؛ ایموجی اور ساؤنڈ اردو الفاظ سے خود منتخب ہوں گے۔ بی رول کی تلاش انگریزی میں بہتر چلتی ہے، اس لیے اردو لائن کے لیے انگریزی کلیدی لفظ خود بھر دیے جاتے ہیں، چاہیں تو اسٹوری بورڈ میں بدل لیں۔</div>
     <textarea id="script" placeholder="GTA 6 trailer is finally here&#10;Fans cannot believe the graphics&#10;Millions of players are waiting for the release date&#10;Rockstar just confirmed it is coming next year"></textarea>
@@ -149,13 +160,6 @@
       <label>Music (optional) <input type="file" id="musicFile" accept="audio/*"></label>
       <label>Reading speed <input type="number" id="wpm" value="150" min="80" max="260" step="10"> words/min</label>
     </div>
-    <div class="row" style="margin-top:8px"><label>Talking-head video <input type="file" id="thFile" accept="video/*"></label><label><input type="checkbox" id="thGfx" checked> Pro gold graphics</label></div>
-    <div id="thInfo" class="txprog" hidden>
-      <div class="txtop"><b id="thName"></b><span id="thMeta" class="hint"></span></div>
-      <div id="thMsg" class="hint"></div>
-      <button id="btnThClear" class="alt" type="button">Remove talking-head video</button>
-    </div>
-    <div class="hint" style="margin-top:6px">Upload your talking video: its sound becomes the voiceover, every line is timed to your speech, and black-and-gold glass graphics are added on top (title cards, bar and line charts, big counters). Write one sentence per line. Add [bar: Q1=50, Q2=74, Q3=120], [line: ...] or [count: 1500000 | RIGHT] to a line for a chart or a counter.</div>
     <div class="row" style="margin-top:8px">
       <button id="btnTx" class="alt">Get text from video</button>
       <label>Model <select id="txModel"><option value="Xenova/whisper-tiny">Fast (small download)</option><option value="Xenova/whisper-base">Balanced</option><option value="Xenova/whisper-small" selected>Best for Urdu (large download)</option><option value="Xenova/whisper-medium">Maximum accuracy (very large, strong PC only)</option></select></label>
@@ -1298,6 +1302,7 @@ $('thFile').onchange = e => {
     $('thMeta').textContent = thEl.videoWidth + '×' + thEl.videoHeight + (d > 0 && isFinite(d) ? ' · ' + d.toFixed(1) + 's' : '') + ' · ' + mb;
     $('thMsg').textContent = '✓ ' + tr('Video loaded. Its sound is the voiceover.');
     thSync(); refreshStage(); setStatus('Talking-head video loaded. Its sound is the voiceover. Write one sentence per line, then press Build.');
+    setTimeout(() => { try { $('btnTx').click(); } catch (_) {} }, 400);
   };
   thEl.onloadeddata = ready; thEl.oncanplay = ready;
   thEl.onerror = () => {
@@ -1811,6 +1816,14 @@ const endDrag = () => { dragMode = null; };
 stage.addEventListener('pointerup', endDrag);
 stage.addEventListener('pointercancel', endDrag);
 syncLayUI();
+
+/* talking-head flow: 1 video + text, then 5 preview. Pages 2-4 are hidden. */
+const _showPgTH = showPg;
+showPg = (n) => {
+  const cur = (document.querySelector('.pg:not([hidden])') || {}).id;
+  if (n >= 2 && n <= 4) n = cur === 'pg1' ? 5 : 1;
+  _showPgTH(n);
+};
 </script>
 </body>
 </html>
