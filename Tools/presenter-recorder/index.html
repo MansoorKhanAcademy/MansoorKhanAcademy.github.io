@@ -84,6 +84,8 @@ canvas{max-width:100%;max-height:62vh;width:auto;height:auto;background:#000;bor
    <label for="fvPos" data-i18n="fvPos">اوپر / نیچے کی جگہ</label><input type="range" id="fvPos" min="0" max="1" step="0.01" value="0">
    <label class="chk"><input type="checkbox" id="fvMirror" checked> <span data-i18n="fvMirror">آئینہ (سیلفی جیسا)</span></label>
    <label class="chk"><input type="checkbox" id="fvShadow" checked> <span data-i18n="fvShadow">سایہ</span></label>
+   <div class="note" data-i18n="dragHint">اسٹیج پر ویڈیو کو گھسیٹ کر، یا لکھائی کو اوپر نیچے گھسیٹ کر جگہ بدلیں۔</div>
+   <div class="btns"><button class="alt" id="posReset" data-i18n="posReset">پوزیشن ری سیٹ کریں</button></div>
   </div>
   <video id="fvSrc" muted playsinline autoplay loop style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none"></video>
   <div class="btns" style="margin-top:12px"><button class="go" id="rb" data-i18n="b_start">● ریکارڈنگ شروع کریں</button></div>
@@ -110,6 +112,7 @@ const T={
   b_start:'● ریکارڈنگ شروع کریں',b_stop:'■ ریکارڈنگ بند کریں',b_next:'◀ اگلا نکتہ',b_prev:'پچھلا نکتہ ▶',b_restart:'دوبارہ شروع',
   keys:'کی بورڈ: Space یا Enter = اگلا نکتہ، Backspace = پچھلا نکتہ۔ ریکارڈنگ کے دوران بٹن اسٹیج سے باہر ہیں، اس لیے ویڈیو میں نظر نہیں آئیں گے۔',
   pt:'نکتہ',of:'/',rec:'● ریکارڈنگ جاری ہے',done:'ریکارڈنگ مکمل، فائل ڈاؤن لوڈ ہو گئی',empty:'ریکارڈنگ خالی ہے۔ کم از کم 3 سیکنڈ ریکارڈ کریں اور دوبارہ کوشش کریں۔',fvH:'میری ویڈیو (چہرہ)',fvUp:'ویڈیو اپلوڈ کریں',fvCam:'کیمرہ کھولیں',fvCamOff:'کیمرہ بند کریں',fvClear:'ویڈیو ہٹائیں',fvOn:'ویڈیو دکھائیں',fvShape:'شکل',s_circle:'گول',s_round:'گول کونوں والا چوکور',s_square:'چوکور',fvZoom:'زوم',fvX:'بائیں / دائیں',fvY:'اوپر / نیچے',fvMirror:'آئینہ (سیلفی جیسا)',fvBorder:'بارڈر',fvBc:'بارڈر کا رنگ',fvShadow:'سایہ',fvSize:'سائز',fvSide:'طرف',fvSideR:'دائیں',fvSideL:'بائیں',fvPos:'اوپر / نیچے کی جگہ',camFail:'کیمرے کی اجازت نہیں ملی۔',
+  posReset:'پوزیشن ری سیٹ کریں',dragHint:'اسٹیج پر ویڈیو کو گھسیٹ کر، یا لکھائی کو اوپر نیچے گھسیٹ کر جگہ بدلیں۔',
   proc:'فیس بک کے لیے MP4 تیار ہو رہی ہے… (پہلی بار تقریباً 30 MB اترے گا)',procfail:'MP4 تیار نہ ہو سکی، اصل فائل ڈاؤن لوڈ ہو گئی',
   noRec:'یہ براؤزر ریکارڈنگ سپورٹ نہیں کرتا۔ کروم استعمال کریں۔',noMic:'مائیک کی اجازت نہیں ملی۔ ریکارڈنگ بغیر آواز کے ہوگی۔',
   noScreen:'پوری اسکرین (اس ڈیوائس پر دستیاب نہیں)',noMp4:'MP4 (اس براؤزر میں دستیاب نہیں)',
@@ -125,6 +128,7 @@ const T={
   b_start:'● Start recording',b_stop:'■ Stop recording',b_next:'Next point ▶',b_prev:'◀ Previous point',b_restart:'Restart',
   keys:'Keyboard: Space or Enter = next point, Backspace = previous point. Buttons are outside the stage while recording, so they will not appear in the video.',
   pt:'Point',of:'of',rec:'● Recording',done:'Recording finished, file downloaded',empty:'The recording is empty. Record at least 3 seconds and try again.',fvH:'My video (face)',fvUp:'Upload a video',fvCam:'Open camera',fvCamOff:'Close camera',fvClear:'Remove video',fvOn:'Show video',fvShape:'Shape',s_circle:'Circle',s_round:'Rounded square',s_square:'Square',fvZoom:'Zoom',fvX:'Left / right',fvY:'Up / down',fvMirror:'Mirror (selfie look)',fvBorder:'Border',fvBc:'Border colour',fvShadow:'Shadow',fvSize:'Size',fvSide:'Side',fvSideR:'Right',fvSideL:'Left',fvPos:'Up / down position',camFail:'Camera permission was not given.',
+  posReset:'Reset positions',dragHint:'Drag the video on the preview to move it, or drag the text up and down.',
   proc:'Preparing an MP4 for Facebook… (the first time about 30 MB is downloaded)',procfail:'Could not prepare the MP4; the original file was downloaded',
   noRec:'This browser does not support recording. Use Chrome.',noMic:'Microphone permission was not given. The recording will have no voice.',
   noScreen:'Full screen (not available on this device)',noMp4:'MP4 (not available in this browser)',
@@ -176,7 +180,7 @@ function render(now){
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.shadowColor='transparent';
  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
  ctx.direction=rtl?'rtl':'ltr';ctx.textAlign=rtl?'right':'left';ctx.textBaseline='middle';
- const mx=Math.round(W*.07),R=W-mx,L0=mx;let y=Math.round(H*.07);
+ const mx=Math.round(W*.07),R=W-mx,L0=mx;let y=Math.round(H*.07)+TEXT_OFF;
  const edge=rtl?R:L0, side=rtl?-1:1;   // where text starts, and which way it grows
  const title=$('ttl').value.trim();
  if(title){const ts=sz*1.2,tl=ts*k;ctx.font=`700 ${ts}px ${ff}`;ctx.fillStyle=tc;const Lt=wrap(title,W-2*mx);Lt.forEach((l,j)=>ctx.fillText(l,edge,y+tl*(j+.5)));y+=tl*Lt.length+10;ctx.fillStyle=ac;ctx.fillRect(rtl?R-160:L0,y,160,6);y+=sz*.9}
@@ -279,9 +283,7 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.t
 function facePath(shape,x,y,w){ ctx.beginPath(); if(shape==='circle') ctx.arc(x+w/2,y+w/2,w/2,0,Math.PI*2); else if(shape==='round') ctx.roundRect(x,y,w,w,w*.18); else ctx.rect(x,y,w,w); }
 function drawFace(W,H){
  const v=$('fvSrc'); if(!$('fvOn').checked||v.readyState<2||!v.videoWidth) return;
- const size=Math.min(W,H)*+$('fvSize').value, shape=$('fvShape').value, m=W*.025, u=W/1920;
- const x0=$('fvSide').value==='right'? W-size-m : m;
- const y0=H-m-size-(+$('fvPos').value)*Math.max(0,H-size-2*m);
+ const fb=faceBox(W,H), size=fb.s, shape=$('fvShape').value, u=W/1920, x0=fb.x, y0=fb.y;
  const sw=Math.min(v.videoWidth,v.videoHeight), cw=sw/(+$('fvZoom').value);
  const sx=(v.videoWidth-cw)/2+(+$('fvX').value)*(v.videoWidth-cw)/2, sy=(v.videoHeight-cw)/2+(+$('fvY').value)*(v.videoHeight-cw)/2;
  const mirror=$('fvMirror').checked, bw=+$('fvBorder').value*u;
@@ -317,6 +319,38 @@ $('fvFile').onchange=e=>{
  $('fvMirror').checked=false; e.target.value='';
 };
 $('fvClear').onclick=()=>{ stopCam(); $('fvSrc').removeAttribute('src'); $('fvSrc').load(); $('fvFile').value=''; };
+
+/* ===== touch: move the video and the text on the preview ===== */
+let TEXT_OFF=0, FACE_POS=null, dragKind=null, lastP=null;
+const clampP=(v,a,b)=>Math.min(b,Math.max(a,v));
+function faceBox(W,H){
+ const size=Math.min(W,H)*+$('fvSize').value, m=W*.025;
+ const x=FACE_POS? FACE_POS.x*W-size/2 : ($('fvSide').value==='right'? W-size-m : m);
+ const y=FACE_POS? FACE_POS.y*H-size/2 : H-m-size-(+$('fvPos').value)*Math.max(0,H-size-2*m);
+ return {x,y,s:size};
+}
+const cvXY=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*cv.width,y:(e.clientY-r.top)/r.height*cv.height}};
+cv.style.touchAction='none';
+cv.addEventListener('pointerdown',e=>{
+ const p=cvXY(e), fb=(!$('fvOn').checked||!$('fvSrc').videoWidth)?null:faceBox(cv.width,cv.height);
+ dragKind=(fb && p.x>=fb.x && p.x<=fb.x+fb.s && p.y>=fb.y && p.y<=fb.y+fb.s)?'face':'text';
+ lastP=p; cv.setPointerCapture(e.pointerId); e.preventDefault();
+});
+cv.addEventListener('pointermove',e=>{
+ if(!dragKind) return;
+ const p=cvXY(e), dx=p.x-lastP.x, dy=p.y-lastP.y; lastP=p;
+ if(dragKind==='face'){
+  const fb=faceBox(cv.width,cv.height);
+  const cx=FACE_POS? FACE_POS.x : (fb.x+fb.s/2)/cv.width, cy=FACE_POS? FACE_POS.y : (fb.y+fb.s/2)/cv.height;
+  FACE_POS={x:clampP(cx+dx/cv.width,.02,.98), y:clampP(cy+dy/cv.height,.02,.98)};
+ }else{
+  TEXT_OFF=clampP(TEXT_OFF+dy, -cv.height*.07, cv.height*.5);
+ }
+ if(!playing) {}  // the loop redraws every frame
+});
+const endP=()=>{dragKind=null};
+cv.addEventListener('pointerup',endP); cv.addEventListener('pointercancel',endP);
+$('posReset').onclick=()=>{TEXT_OFF=0; FACE_POS=null};
 applyLang();
 requestAnimationFrame(loop);
 if(document.fonts)document.fonts.load('400 40px "Noto Nastaliq Urdu"','اردو');
