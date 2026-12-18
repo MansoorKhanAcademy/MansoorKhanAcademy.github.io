@@ -90,9 +90,6 @@ canvas{max-width:100%;max-height:62vh;width:auto;height:auto;background:#000;bor
    <div class="btns"><button class="alt" id="posReset" data-i18n="posReset">پوزیشن ری سیٹ کریں</button></div>
   </div>
   <video id="fvSrc" playsinline autoplay loop style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none"></video>
-  <div class="btns" style="margin-top:12px"><button class="go" id="rb" data-i18n="b_start">● ریکارڈنگ شروع کریں</button></div>
-  <div id="rst"></div>
-  <div class="btns" style="margin-top:8px"><button class="go" id="shareBtn" hidden data-i18n="shareBtn">فیس بک / ٹک ٹاک پر شیئر کریں</button></div>
   <div class="note" id="fnote"></div>
  </section>
 
@@ -100,7 +97,9 @@ canvas{max-width:100%;max-height:62vh;width:auto;height:auto;background:#000;bor
   <canvas id="cv" width="1920" height="1080"></canvas>
   <div id="cnt"></div>
   <button class="go big" id="nx" data-i18n="b_next">◀ اگلا نکتہ</button>
-  <div class="btns"><button id="pv" data-i18n="b_prev">پچھلا نکتہ ▶</button><button id="rs" data-i18n="b_restart">دوبارہ شروع</button></div>
+  <div class="btns"><button id="pv" data-i18n="b_prev">پچھلا نکتہ ▶</button><button id="rs" data-i18n="b_restart">دوبارہ شروع</button><button class="go" id="rb" data-i18n="b_start">● ریکارڈنگ شروع کریں</button></div>
+  <div id="rst"></div>
+  <div class="btns"><button class="go" id="shareBtn" hidden data-i18n="shareBtn">فیس بک / ٹک ٹاک پر شیئر کریں</button></div>
   <div class="note" data-i18n="keys">کی بورڈ: Space یا Enter = اگلا نکتہ، Backspace = پچھلا نکتہ۔ ریکارڈنگ کے دوران بٹن اسٹیج سے باہر ہیں، اس لیے ویڈیو میں نظر نہیں آئیں گے۔</div>
  </section>
 </div>
