@@ -1338,24 +1338,76 @@ function spaced(txt, x, y, px, col, align) {
 }
 function fitText(txt, wt, px, maxW) { tf(wt, px, txt); while (ctx.measureText(txt).width > maxW && px > 8) { px *= .92; tf(wt, px, txt); } return px; }
 const fmtN = v => v >= 1000 ? Math.round(v).toLocaleString('en-US') : String(Math.round(v * 10) / 10);
+
+/* ===== glass gold graphics (like the sample): title card, side stat, kicker title, bottom stats ===== */
+const GLASS_GOLD='#d9b36a', GLASS_GOLD2='#f3dc9c';
+function glassFit(txt,size,weight,family,maxW){
+  let s=size; for(let n=0;n<14;n++){ ctx.font=`${weight} ${s}px ${family}`; if(ctx.measureText(txt).width<=maxW) break; s*=.92; } return s;
+}
+function glassPanel(x,y,w,h,r){
+  ctx.beginPath(); ctx.roundRect(x,y,w,h,r); ctx.fillStyle='rgba(10,10,12,.74)'; ctx.fill();
+  const g=ctx.createLinearGradient(x,y,x+w,y+h); g.addColorStop(0,GLASS_GOLD2); g.addColorStop(1,'#8a6d2f');
+  ctx.lineWidth=Math.max(2,W*.002); ctx.strokeStyle=g; ctx.stroke();
+}
+function glassCorners(x,y,w,h,s){
+  ctx.strokeStyle=GLASS_GOLD; ctx.lineWidth=Math.max(2,W*.0025);
+  [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]].forEach(([cx,cy,dx,dy])=>{ ctx.beginPath(); ctx.moveTo(cx,cy+dy*s); ctx.lineTo(cx,cy); ctx.lineTo(cx+dx*s,cy); ctx.stroke(); });
+}
+function glassInfo(l){
+  const raw=l.text.replace(/[\[\]]/g,'').trim(), m=raw.match(/[+\-]?\$?\d[\d.,]*\s?[%KkMmBb]?/);
+  const num=m? m[0].trim() : ((l.hits[0] && l.hits[0].word) || '');
+  const words=raw.split(/\s+/).filter(Boolean);
+  const title=words.slice(0,6).join(' ').toUpperCase();
+  const label=words.filter(w=>!(m && m[0].includes(w))).slice(0,6).join(' ');
+  return {num, title, label, words};
+}
+function drawGlassCard(i, lt, dur, l){
+  const p=backOut(clamp(lt/.45)), ao=clamp(lt/.3)*clamp((dur-lt)/.35);
+  if(ao<=0) return;
+  const info=glassInfo(l), style=i%4, u=W/1920, sc=.92+.08*p;
+  ctx.save(); ctx.globalAlpha=ao;
+  if(style===0){                       // title card, top centre
+    const w=W*.84, h=H*.13, x=(W-w)/2, y=H*.07;
+    ctx.translate(W/2,y+h/2); ctx.scale(sc,sc); ctx.translate(-W/2,-(y+h/2));
+    glassPanel(x,y,w,h,h*.14); glassCorners(x,y,w,h,h*.22);
+    const fs=glassFit(info.title,h*.34,600,SERIF,w*.86);
+    glassText(info.title,W/2,y+h*.42,`600 ${fs}px ${SERIF}`,GLASS_GOLD2,'center');
+    ctx.fillStyle=GLASS_GOLD; ctx.fillRect(W/2-W*.12*p,y+h*.78,W*.24*p,Math.max(2,H*.003));
+  } else if(style===1){                // stat card, left or right of the speaker
+    const w=W*.36, h=H*.2, left=(i%2)===0, x=left? W*.05 : W-w-W*.05, y=H*.5;
+    ctx.translate(x+w/2,y+h/2); ctx.scale(sc,sc); ctx.translate(-(x+w/2),-(y+h/2));
+    glassPanel(x,y,w,h,h*.1); glassCorners(x,y,w,h,h*.16);
+    const num=info.num||info.title, fs=glassFit(num,h*.42,700,SERIF,w*.8);
+    glassText(num,x+w*.08,y+h*.42,`700 ${fs}px ${SERIF}`,GLASS_GOLD2,'left');
+    const ls=glassFit(info.label||' ',h*.13,400,'"Inter",system-ui,sans-serif',w*.84);
+    glassText(info.label,x+w*.08,y+h*.74,`400 ${ls}px "Inter",system-ui,sans-serif`,'rgba(255,255,255,.88)','left');
+    ctx.fillStyle=GLASS_GOLD; ctx.fillRect(x+w*.08,y+h*.9,(w*.84)*clamp(lt/dur),Math.max(2,H*.003));
+  } else if(style===2){                // kicker and big title, top left
+    const kick=info.words.slice(0,3).join(' ').toUpperCase(), big=info.words.slice(0,4).join(' ');
+    ctx.translate(W*.06,H*.08); ctx.scale(sc,sc); ctx.translate(-W*.06,-H*.08);
+    const ks=glassFit(kick,W*.024,600,'"Inter",system-ui,sans-serif',W*.8);
+    glassText(kick,W*.06,H*.08,`600 ${ks}px "Inter",system-ui,sans-serif`,GLASS_GOLD,'left');
+    const bs=glassFit(big,W*.058,600,SERIF,W*.86);
+    glassText(big,W*.06,H*.08+bs*1.5,`600 ${bs}px ${SERIF}`,'#ffffff','left');
+    ctx.fillStyle=GLASS_GOLD; ctx.fillRect(W*.06,H*.08+bs*2.2,W*.22*p,Math.max(2,H*.003));
+  } else {                             // two stat boxes along the bottom
+    const bw=W*.43, bh=H*.13, y=H-H*.06-bh, xa=W*.05, xb=W-W*.05-bw;
+    ctx.translate(W/2,y+bh/2); ctx.scale(sc,sc); ctx.translate(-W/2,-(y+bh/2));
+    glassPanel(xa,y,bw,bh,bh*.14); glassPanel(xb,y,bw,bh,bh*.14);
+    const num=info.num||info.title.split(' ')[0], fs=glassFit(num,bh*.5,700,SERIF,bw*.84);
+    glassText(num,xa+bw*.08,y+bh*.5,`700 ${fs}px ${SERIF}`,GLASS_GOLD2,'left');
+    const ls=glassFit(info.label||' ',bh*.2,400,'"Inter",system-ui,sans-serif',bw*.84);
+    glassText(info.label,xb+bw*.08,y+bh*.5,`400 ${ls}px "Inter",system-ui,sans-serif`,'rgba(255,255,255,.9)','left');
+  }
+  ctx.restore();
+}
 function drawPro(i, t, lt) {
   const l = lines[i], c = l.chart, dur = durOf(i), port = H > W; lt = q12(lt); if (lt < 0) return false;
   if (c && c.type === 'count') { proCount(l, lt, dur, port); return true; }
   if (c && (c.type === 'bar' || c.type === 'line')) { proChart(l, lt, dur, port); return true; }
   if (c) { drawChart(i, lt); return true; }
   if (!(l.hits.length || i % 3 !== 2)) return false;
-  const cw = W * (port ? .88 : .46), ch = H * (port ? .2 : .3), x0 = port ? (W - cw) / 2 : W * .05, y0 = H * (port ? .6 : .6), pad = ch * .1;
-  const p = backOut(clamp(lt / .5)), ao = clamp(lt / .25) * clamp((dur - lt) / .3); if (ao <= 0) return true;
-  const words = l.text.replace(/[\[\]]/g, '').split(/\s+/).filter(Boolean), hw = l.hits[0] && l.hits[0].word, main = (hw && hw.length > 2 ? hw : words.slice(0, 3).join(' ')).toUpperCase();
-  const rest = words.join(' ').toLowerCase().replace(main.toLowerCase(), '').trim();
-  ctx.save(); ctx.globalAlpha = ao; ctx.translate(0, (1 - p) * H * .05); glass(x0, y0, cw, ch, ch * .12);
-  ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(x0 + pad * 1.6, y0 + ch * .17, ch * .03, 0, 6.283); ctx.fill(); spaced(KICK[i % KICK.length], x0 + pad * 2.6, y0 + ch * .17, ch * .085, GOLD2);
-  for (let k = 0; k < 4; k++) { const hgt = ch * .12 * (.35 + .65 * Math.abs(Math.sin(t * 2.2 + k * 1.3))); ctx.fillStyle = GOLD; ctx.fillRect(x0 + cw - pad * 1.8 - k * ch * .06, y0 + ch * .17 + ch * .06 - hgt, ch * .035, hgt); }
-  const n = Math.max(1, Math.floor(clamp(lt / .9) * main.length)), txt = main.slice(0, n), px = fitText(main, 800, ch * .27, cw - pad * 3);
-  tf(800, px, txt); ctx.fillStyle = '#f6ecd2'; ctx.shadowColor = 'rgba(243,220,156,.5)'; ctx.shadowBlur = px * .3; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, x0 + pad * 1.6, y0 + ch * .46); ctx.shadowColor = 'transparent';
-  ctx.fillStyle = 'rgba(217,179,106,.8)'; ctx.fillRect(x0 + pad * 1.6, y0 + ch * .62, cw * .3 * easeOut(clamp(lt / .8)), Math.max(2, ch * .012));
-  if (rest) { const sp = fitText(rest, 600, ch * .14, cw - pad * 4.5); ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(x0 + pad * 1.9, y0 + ch * .82, ch * .02, 0, 6.283); ctx.fill(); tf(600, sp, rest); ctx.fillStyle = 'rgba(246,236,210,.85)'; ctx.fillText(rest, x0 + pad * 2.6, y0 + ch * .82); }
-  ctx.restore(); return true;
+  drawGlassCard(i, lt, dur, l); return true;
 }
 function proChart(l, lt, dur, port) {
   const c = l.chart, n = c.values.length, cw = W * (port ? .88 : .46), ch = H * (port ? .3 : .44), x0 = port ? (W - cw) / 2 : W * .05, y0 = H * (port ? .56 : .5), pad = ch * .08, ao = clamp(lt / .25) * clamp((dur - lt) / .3), p = backOut(clamp(lt / .5));
