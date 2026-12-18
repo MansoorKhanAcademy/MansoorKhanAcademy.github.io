@@ -201,6 +201,33 @@
   </div>
   </section>
   <section class="pg" id="pg3">
+  <div class="panel" id="layPanel">
+    <h2>Layout: video, text and graphics position</h2>
+    <div class="hint">Drag the video or the caption text on the preview to move it, or use the sliders. Presets: full screen, top or bottom half, centre box.</div>
+    <div class="row">
+      <button type="button" class="alt" data-preset="full">Full screen</button>
+      <button type="button" class="alt" data-preset="top">Top half</button>
+      <button type="button" class="alt" data-preset="bottom">Bottom half</button>
+      <button type="button" class="alt" data-preset="centre">Centre box</button>
+      <button type="button" class="alt" id="layReset">Reset</button>
+    </div>
+    <div class="row">
+      <label>Video X <input type="range" id="vX" min="0" max="100" value="0"></label>
+      <label>Video Y <input type="range" id="vY" min="0" max="100" value="0"></label>
+      <label>Video width <input type="range" id="vW" min="10" max="100" value="100"></label>
+      <label>Video height <input type="range" id="vH" min="10" max="100" value="100"></label>
+      <label>Video fit <select id="vFit"><option value="cover">Fill (crop edges)</option><option value="contain">Fit inside (no crop)</option></select></label>
+    </div>
+    <div class="row">
+      <label>Caption X <input type="range" id="cX" min="0" max="100" value="50"></label>
+      <label>Caption Y <input type="range" id="cY" min="0" max="100" value="70"></label>
+      <label><input type="checkbox" id="cAuto" checked> Automatic caption place</label>
+    </div>
+    <div class="row">
+      <label>Graphics X <input type="range" id="gX" min="-50" max="50" value="0"></label>
+      <label>Graphics Y <input type="range" id="gY" min="-50" max="50" value="0"></label>
+    </div>
+  </div>
   <div class="panel" id="thNote" hidden>
     <h2>Talking-head video is on</h2>
     <div class="hint">Your talking-head video from step 1 is used for the whole video, so there is nothing to set up on this page. Expression faces and the face video are switched off. You can skip this step.</div>
@@ -304,6 +331,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
 <script>
+/* ===== layout state: video box, caption and graphics positions (percent of the frame) ===== */
+const LAY = { vx: 0, vy: 0, vw: 100, vh: 100, fit: 'cover', cx: null, cy: null, gx: 0, gy: 0 };
 /* ================== HELPERS ================== */
 const $ = id => document.getElementById(id);
 const stage = $('stage'), ctx = stage.getContext('2d');
@@ -512,7 +541,7 @@ function drawChart(i, lt) {
   if (c.type === 'count') {
     const fs = W * (port ? .2 : .12), dec = (c.raw.match(/\.(\d+)/) || [, ''])[1].length, pre = (c.raw.match(/^[^\d\-.]*/) || [''])[0].trim(), suf = (c.raw.match(/[^\d.,]*$/) || [''])[0].replace(/\s+$/, '');
     const txt = pre + (c.value * p).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf, sc = .8 + .2 * backOut(clamp(lt / .5));
-    ctx.save(); ctx.globalAlpha = a; ctx.translate(capX(), H * (port ? .28 : .3)); ctx.scale(sc, sc); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(capXAuto(), H * (port ? .28 : .3)); ctx.scale(sc, sc); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     ctx.font = '800 ' + fs + 'px ' + FONT; ctx.lineWidth = fs * .12; ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.strokeText(txt, 0, 0); ctx.fillStyle = T.hi; ctx.fillText(txt, 0, 0);
     if (c.label) { tf(700, fs * .28, c.label); ctx.lineWidth = fs * .05; ctx.strokeText(c.label, 0, fs * .7); ctx.fillStyle = '#fff'; ctx.fillText(c.label, 0, fs * .7); }
     ctx.restore(); return;
@@ -521,7 +550,7 @@ function drawChart(i, lt) {
   const bw = Math.round(W * (port ? .88 : charOn() ? .52 : .6)), bh = Math.round(H * (port ? .36 : .5)), key = W + 'x' + H + T.n + c.type + charOn();
   let o = l._ch; if (!o || o.key !== key) { if (o) o.chart.destroy(); o = l._ch = makeChart(l, bw, bh, key); }
   if (o.p !== p) { if (o.pie) o.chart.options.circumference = 360 * p; else o.chart.data.datasets[0].data = c.values.map(v => v * p); o.chart.update('none'); o.p = p; }
-  ctx.save(); ctx.globalAlpha = a; ctx.translate(capX(), H * (port ? .08 : .07) + bh / 2); const s2 = .9 + .1 * p; ctx.scale(s2, s2);
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(capXAuto(), H * (port ? .08 : .07) + bh / 2); const s2 = .9 + .1 * p; ctx.scale(s2, s2);
   ctx.fillStyle = 'rgba(10,10,20,.72)'; ctx.beginPath(); ctx.roundRect(-bw / 2, -bh / 2, bw, bh, bw * .03); ctx.fill(); ctx.drawImage(o.cv, -bw / 2, -bh / 2); ctx.restore();
 }
 
@@ -748,7 +777,7 @@ function applyOrientation() {
 }
 $('orient').onchange = $('quality').onchange = applyOrientation;
 $('capScale').oninput = () => { lines.forEach(l => l._lay = null); if (!playing) renderFrame(clock, false); };
-const capY = () => H * (H > W ? .66 : .74);
+const capYAuto = () => H * (H > W ? .66 : .74);
 
 function layoutCaption(l) {
   const key = W + 'x' + H + '|' + $('capScale').value + '|' + charOn() + '|' + $('urFont').value + '|' + l.text;
@@ -775,16 +804,18 @@ function drawBg(i, lt, a, ox, extra, t) {
   const l = lines[i], dur = durOf(i), kb = 1 + .07 * clamp(q12(lt) / dur), el = (l.useClip && l.clip && l.clip.ok && $('optBroll').checked && !(l.clip.tainted && recorder)) ? l.clip.el : null;
   ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(ox, 0);
   if (el && el.readyState >= 2 && el.videoWidth) {
-    const vw = el.videoWidth, vh = el.videoHeight, k = Math.max(W / vw, H / vh) * kb * extra * (SM() ? 1.015 : 1);
-    ctx.drawImage(smFrame(el, t), (W - vw * k) / 2 + jt(t, 400, W * .004), (H - vh * k) / 2 + jt(t, 401, W * .004), vw * k, vh * k);
-    ctx.fillStyle = 'rgba(0,0,0,' + (+$('dark').value) + ')'; ctx.fillRect(0, 0, W, H);
+    const vw = el.videoWidth, vh = el.videoHeight, bx = boxOf(), k = fitK(vw, vh, bx) * kb * extra * (SM() ? 1.015 : 1);
+    ctx.save(); ctx.beginPath(); ctx.rect(bx.x, bx.y, bx.w, bx.h); ctx.clip();
+    ctx.drawImage(smFrame(el, t), bx.x + (bx.w - vw * k) / 2 + jt(t, 400, W * .004), bx.y + (bx.h - vh * k) / 2 + jt(t, 401, W * .004), vw * k, vh * k);
+    ctx.fillStyle = 'rgba(0,0,0,' + (+$('dark').value) + ')'; ctx.fillRect(bx.x, bx.y, bx.w, bx.h); ctx.restore();
   } else { drawFallbackBg(t); ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(0, 0, W, H); }
   ctx.restore();
 }
 function star(x, y, r, rot) { ctx.beginPath(); for (let k = 0; k < 8; k++) { const a = rot + k * Math.PI / 4, rr = k % 2 ? r * .28 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); }
 function hitPos(i, k, v) {
   const r = rng(i * 131 + k * 17 + v * 7 + 3), side = ((i + k + v) % 2) ? 1 : -1, port = H > W;
-  return { x: W / 2 + side * W * (port ? .12 + .2 * r() : .2 + .2 * r()), y: H * (port ? .2 + .14 * r() : .2 + .12 * r()) };
+  const x = W / 2 + side * W * (port ? .12 + .2 * r() : .2 + .2 * r()), y = H * (port ? .2 + .14 * r() : .2 + .12 * r());
+  return { x: Math.min(W * .97, Math.max(W * .03, x + LAY.gx / 100 * W)), y: Math.min(H * .97, Math.max(H * .03, y + LAY.gy / 100 * H)) };
 }
 function drawHits(i, t) {
   t = q12(t);
@@ -828,7 +859,7 @@ function drawCaption(i, lt) {
   const l = lines[i], lay = layoutCaption(l), T = th(), fr = wordFr(l), dur = durOf(i); lt = q12(lt); let active = -1;
   fr.forEach((f, k) => { if (f * dur <= lt) active = k; });
   const ar = active < 0 ? 0 : (lay.words[active] ? lay.words[active].r : 0), rw = lay.rows[ar];
-  ctx.save(); ctx.translate(capX(), capY()); tf(800, lay.fs, l.text); ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.lineJoin = 'round';
+  const cp = capPos(lay); ctx.save(); ctx.translate(cp.x, cp.y); tf(800, lay.fs, l.text); ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.lineJoin = 'round';
   if (rw && active >= 0 && $('optGfx').checked) {   // animated caption bar behind the current line
     const age = lt - fr[rw.first] * dur, p = easeOut(clamp(age / .25)), bw = rw.w + lay.fs * 1.4, bh = lay.fs * (lay.nas ? 1.9 : 1.5);
     ctx.save(); ctx.globalAlpha = .9 * clamp(age / .1); ctx.scale(p, 1); ctx.fillStyle = 'rgba(8,8,20,.55)'; ctx.beginPath(); ctx.roundRect(-bw / 2, -bh / 2, bw, bh, bh * .28); ctx.fill();
@@ -1058,7 +1089,7 @@ $('myBg').onchange = () => { mine.forEach(m => m.cv = myCanvas(m.img, $('myBg').
 $('myOnly').onchange = () => { if (!playing) renderFrame(clock, false); };
 function charOn() { return thPro() ? false : charMode() === 'face' ? faceActive() : $('optChar').checked && (sprites.length > 0 || mine.length > 0); }
 const charRight = () => (charMode() === 'face' ? $('fvSide') : $('charSide')).value === 'right';
-const capX = () => (H > W || !charOn()) ? W / 2 : (charRight() ? W * .37 : W * .63);
+const capXAuto = () => (H > W || !charOn()) ? W / 2 : (charRight() ? W * .37 : W * .63);
 const DEFS = [30, 0, 31, 8];
 function drawCharacter(i, t) {
   if (!charOn()) return; if (charMode() === 'face') return drawFaceVideo(i, t); t = q12(t);
@@ -1281,8 +1312,9 @@ $('thFile').onchange = e => {
 };
 thSync();
 function drawTH(i, a, ox, extra) {
-  const vw = thEl.videoWidth, vh = thEl.videoHeight, k = Math.max(W / vw, H / vh) * (1 + .06 * (i % 2)) * extra;   // alternate punch-in on every line
-  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(ox, 0); ctx.drawImage(thEl, (W - vw * k) / 2, (H - vh * k) / 2, vw * k, vh * k); ctx.restore();
+  const vw = thEl.videoWidth, vh = thEl.videoHeight, bx = boxOf(), k = fitK(vw, vh, bx) * (1 + .06 * (i % 2)) * extra;   // alternate punch-in on every line
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.beginPath(); ctx.rect(bx.x, bx.y, bx.w, bx.h); ctx.clip(); ctx.translate(ox, 0);
+  ctx.drawImage(thEl, bx.x + (bx.w - vw * k) / 2, bx.y + (bx.h - vh * k) / 2, vw * k, vh * k); ctx.restore();
 }
 function syncTH(live, t) {
   if (!thOn()) return;
@@ -1706,6 +1738,79 @@ for (let n = 1; n <= 5; n++) {
 }
 showPg(1);
 applyLang(); applyOrientation(); setButtons(); requestAnimationFrame(rafLoop);
+
+/* ===== layout helpers ===== */
+const clampN = (v, a, b) => Math.min(b, Math.max(a, v));
+function capX() { return LAY.cx != null ? clampN(LAY.cx, 0, 100) / 100 * W : capXAuto(); }
+function capY() { return LAY.cy != null ? clampN(LAY.cy, 0, 100) / 100 * H : capYAuto(); }
+function boxOf() {
+  const w = clampN(LAY.vw, 10, 100), h = clampN(LAY.vh, 10, 100), x = clampN(LAY.vx, 0, 100 - w), y = clampN(LAY.vy, 0, 100 - h);
+  return { x: x / 100 * W, y: y / 100 * H, w: w / 100 * W, h: h / 100 * H };
+}
+function fitK(vw, vh, bx) { return LAY.fit === 'contain' ? Math.min(bx.w / vw, bx.h / vh) : Math.max(bx.w / vw, bx.h / vh); }
+// caption centre, pulled inside the frame so no word is ever cut off
+function capPos(lay) {
+  const hw = Math.max(0, ...lay.rows.map((r) => r.w)) / 2 + lay.fs * .5, hh = lay.rows.length * lay.fs * 1.3 / 2 + lay.fs * .4;
+  return { x: Math.min(W - hw, Math.max(hw, capX())), y: Math.min(H - hh, Math.max(hh, capY())), hw, hh };
+}
+function capBounds() {
+  const l = lines[Math.max(0, findLine(clock))];
+  return l ? capPos(layoutCaption(l)) : { x: -1e9, y: -1e9, hw: 0, hh: 0 };
+}
+function syncLayUI() {
+  $('vX').value = Math.round(LAY.vx); $('vY').value = Math.round(LAY.vy);
+  $('vW').value = Math.round(LAY.vw); $('vH').value = Math.round(LAY.vh);
+  $('vFit').value = LAY.fit;
+  $('cX').value = LAY.cx != null ? Math.round(LAY.cx) : 50; $('cY').value = LAY.cy != null ? Math.round(LAY.cy) : 70;
+  $('cAuto').checked = LAY.cx == null && LAY.cy == null;
+  $('gX').value = Math.round(LAY.gx); $('gY').value = Math.round(LAY.gy);
+}
+function setLay(patch) {
+  Object.assign(LAY, patch); syncLayUI();
+  if (!playing) renderFrame(clock, false);
+}
+const LAY_PRESETS = {
+  full:   { vx: 0,  vy: 0,  vw: 100, vh: 100, cx: null, cy: null },
+  top:    { vx: 0,  vy: 0,  vw: 100, vh: 50,  cx: null, cy: null },
+  bottom: { vx: 0,  vy: 50, vw: 100, vh: 50,  cx: 50,   cy: 22 },
+  centre: { vx: 15, vy: 10, vw: 70,  vh: 72,  cx: 50,   cy: 90 },
+};
+document.querySelectorAll('[data-preset]').forEach((b) => { b.onclick = () => setLay(LAY_PRESETS[b.dataset.preset]); });
+$('layReset').onclick = () => setLay({ vx: 0, vy: 0, vw: 100, vh: 100, fit: 'cover', cx: null, cy: null, gx: 0, gy: 0 });
+$('vX').oninput = () => setLay({ vx: +$('vX').value });
+$('vY').oninput = () => setLay({ vy: +$('vY').value });
+$('vW').oninput = () => setLay({ vw: +$('vW').value });
+$('vH').oninput = () => setLay({ vh: +$('vH').value });
+$('vFit').onchange = () => setLay({ fit: $('vFit').value });
+$('cX').oninput = () => setLay({ cx: +$('cX').value, cy: +$('cY').value });
+$('cY').oninput = () => setLay({ cx: +$('cX').value, cy: +$('cY').value });
+$('cAuto').onchange = () => { if ($('cAuto').checked) setLay({ cx: null, cy: null }); else setLay({ cx: +$('cX').value, cy: +$('cY').value }); };
+$('gX').oninput = () => setLay({ gx: +$('gX').value });
+$('gY').oninput = () => setLay({ gy: +$('gY').value });
+
+// drag on the preview: pull the caption text or the video box to a new place
+let dragMode = null, dragLast = null;
+const stagePt = (e) => { const r = stage.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; };
+stage.style.touchAction = 'none';
+stage.addEventListener('pointerdown', (e) => {
+  if (!W || !H) return;
+  const p = stagePt(e), cb = capBounds(), b = boxOf();
+  if (lines.length && Math.abs(p.x - cb.x) <= cb.hw && Math.abs(p.y - cb.y) <= cb.hh) dragMode = 'cap';
+  else if (p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h) dragMode = 'vid';
+  else return;
+  dragLast = p; stage.setPointerCapture(e.pointerId); e.preventDefault();
+});
+stage.addEventListener('pointermove', (e) => {
+  if (!dragMode) return;
+  const p = stagePt(e);
+  if (dragMode === 'cap') setLay({ cx: clampN(p.x / W * 100, 0, 100), cy: clampN(p.y / H * 100, 0, 100) });
+  else setLay({ vx: LAY.vx + (p.x - dragLast.x) / W * 100, vy: LAY.vy + (p.y - dragLast.y) / H * 100 });
+  dragLast = p;
+});
+const endDrag = () => { dragMode = null; };
+stage.addEventListener('pointerup', endDrag);
+stage.addEventListener('pointercancel', endDrag);
+syncLayUI();
 </script>
 </body>
 </html>
