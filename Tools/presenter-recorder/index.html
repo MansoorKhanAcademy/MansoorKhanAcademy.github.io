@@ -372,13 +372,15 @@ const cvXY=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r
 cv.style.touchAction='none';
 cv.addEventListener('pointerdown',e=>{
  const p=cvXY(e), fb=(!$('fvOn').checked||!$('fvSrc').videoWidth)?null:faceBox(cv.width,cv.height);
- dragKind=(fb && p.x>=fb.x && p.x<=fb.x+fb.s && p.y>=fb.y && p.y<=fb.y+fb.s)?'face':'text';
+ const bb=brBox, inB=!!bb && p.x>=bb.x && p.x<=bb.x+bb.w && p.y>=bb.y && p.y<=bb.y+bb.h;
+ dragKind=inB?'brand':((fb && p.x>=fb.x && p.x<=fb.x+fb.s && p.y>=fb.y && p.y<=fb.y+fb.s)?'face':'text');
  lastP=p; cv.setPointerCapture(e.pointerId); e.preventDefault();
 });
 cv.addEventListener('pointermove',e=>{
  if(!dragKind) return;
  const p=cvXY(e), dx=p.x-lastP.x, dy=p.y-lastP.y; lastP=p;
- if(dragKind==='face'){
+ if(dragKind==='brand'){ const bb=brBox; if(bb){ const x=BR_POS? BR_POS.x*cv.width : bb.x, y=BR_POS? BR_POS.y*cv.height : bb.y; BR_POS={x:clampP((x+dx)/cv.width,0,1), y:clampP((y+dy)/cv.height,0,1)}; } }
+  else if(dragKind==='face'){
   const fb=faceBox(cv.width,cv.height);
   const cx=FACE_POS? FACE_POS.x : (fb.x+fb.s/2)/cv.width, cy=FACE_POS? FACE_POS.y : (fb.y+fb.s/2)/cv.height;
   FACE_POS={x:clampP(cx+dx/cv.width,.02,.98), y:clampP(cy+dy/cv.height,.02,.98)};
@@ -389,19 +391,20 @@ cv.addEventListener('pointermove',e=>{
 });
 const endP=()=>{dragKind=null};
 cv.addEventListener('pointerup',endP); cv.addEventListener('pointercancel',endP);
-$('posReset').onclick=()=>{TEXT_OFF=0; FACE_POS=null};
+$('posReset').onclick=()=>{TEXT_OFF=0; FACE_POS=null; BR_POS=null};
 
 /* ===== branding: name, one line and logo, drawn on the frame ===== */
-let brImg=null;
+let brImg=null, brBox=null, BR_POS=null;
 $('brLogo').onchange=e=>{
  const f=e.target.files[0]; if(!f) return;
  const im=new Image(); im.onload=()=>{ brImg=im; }; im.src=URL.createObjectURL(f); e.target.value='';
 };
 function drawBrand(W,H){
  const name=$('brName').value.trim(), line=$('brLine').value.trim();
+ brBox=null;
  if(!name && !line && !brImg) return;
  const ff=FAM[$('font').value][0], rtl=$('dir').value==='rtl';
- const pad=W*.03, size=H*.042, lsize=H*.027, gap=H*.012, pos=$('brPos').value;
+ const pad=Math.round(Math.min(W,H)*.05), size=H*.042, lsize=H*.027, lgap=H*.03, pos=$('brPos').value;
  const left=pos[1]==='l', top=pos[0]==='t';
  const logoH=brImg? H*.09 : 0, logoW=brImg? brImg.width*(logoH/brImg.height) : 0;
  ctx.save();
@@ -410,13 +413,15 @@ function drawBrand(W,H){
  ctx.font=`700 ${size}px ${ff}`; const nw=name? ctx.measureText(name).width : 0;
  ctx.font=`400 ${lsize}px ${ff}`; const lw=line? ctx.measureText(line).width : 0;
  const bw=Math.max(nw,lw,logoW);
- const bh=logoH + (logoH&&(name||line)? gap:0) + (name? size*1.2:0) + (line? lsize*1.4:0);
- const x0=left? pad : W-pad-bw, y0=top? pad : H-pad-bh;
+ const bh=logoH + (logoH&&(name||line)? lgap:0) + (name? size*1.2:0) + (line? lsize*1.4:0);
+ let x0=left? pad : W-pad-bw, y0=top? pad : H-pad-bh;
+ if(BR_POS){ x0=BR_POS.x*W; y0=BR_POS.y*H; }
+ x0=clampP(x0,0,W-bw); y0=clampP(y0,0,H-bh); brBox={x:x0,y:y0,w:bw,h:bh};
  const ax=left? x0 : x0+bw;
  ctx.textAlign=left?'left':'right';
  ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=size*.25; ctx.shadowOffsetY=size*.05;
  let y=y0;
- if(brImg){ ctx.drawImage(brImg, left? x0 : x0+bw-logoW, y, logoW, logoH); y+=logoH+(name||line? gap:0); }
+ if(brImg){ ctx.drawImage(brImg, left? x0 : x0+bw-logoW, y, logoW, logoH); y+=logoH+(name||line? lgap:0); }
  if(name){ ctx.fillStyle=$('tc').value; ctx.font=`700 ${size}px ${ff}`; ctx.fillText(name,ax,y); y+=size*1.2; }
  if(line){ ctx.fillStyle=$('ac').value; ctx.font=`400 ${lsize}px ${ff}`; ctx.fillText(line,ax,y); }
  ctx.restore();
