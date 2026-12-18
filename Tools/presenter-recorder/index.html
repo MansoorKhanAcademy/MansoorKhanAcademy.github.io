@@ -222,13 +222,24 @@ function loadFF(){
 // Browser recordings are fragmented MP4 (or WebM) with no proper length: rewrite them as a normal H.264/AAC MP4.
 async function makeMp4(blob,ext){
  const ff=await loadFF(), inN='in.'+ext, outN='out.mp4';
- await ff.writeFile(inN,await FFmpegUtil.fetchFile(blob));
- const code=await ff.exec(['-i',inN,'-c','copy','-movflags','+faststart',outN]);
- if(code!==0) throw new Error('remux failed');
- const data=await ff.readFile(outN);
- try{ await ff.deleteFile(inN); await ff.deleteFile(outN) }catch(_){}
- if(!data || data.length<20000) throw new Error('empty');
- return new Blob([data],{type:'video/mp4'});
+ const onp=({progress})=>{ $('rst').textContent=t('proc')+' '+Math.round(Math.min(1,Math.max(0,progress||0))*100)+'%'; };
+ ff.on('progress',onp);
+ try{
+  await ff.writeFile(inN,await FFmpegUtil.fetchFile(blob));
+  // rebuild the file the way upload sites and video editors expect it:
+  // constant 30 fps, clean timestamps starting at 0, H.264 Main + AAC stereo 44.1 kHz, fast-start header
+  const code=await ff.exec(['-fflags','+genpts','-i',inN,
+    '-vf','fps=30,format=yuv420p','-c:v','libx264','-preset','ultrafast','-crf','26','-profile:v','main',
+    '-c:a','aac','-b:a','128k','-ar','44100','-ac','2',
+    '-avoid_negative_ts','make_zero','-movflags','+faststart',outN]);
+  if(code!==0) throw new Error('encode failed');
+  const data=await ff.readFile(outN);
+  if(!data || data.length<20000) throw new Error('empty');
+  return new Blob([data],{type:'video/mp4'});
+ } finally{
+  try{ ff.off('progress',onp) }catch(_){}
+  try{ await ff.deleteFile(inN); await ff.deleteFile(outN) }catch(_){}
+ }
 }
 function lock(x){['asp','rm','fmt','mic'].forEach(i=>$(i).disabled=x);$('rb').textContent=x?t('b_stop'):t('b_start');$('rb').className=x?'stop':'go'}
 async function rec(){
