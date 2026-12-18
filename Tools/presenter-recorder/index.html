@@ -70,6 +70,13 @@ canvas{max-width:100%;max-height:62vh;width:auto;height:auto;background:#000;bor
   <label for="fmt" data-i18n="l_fmt">فائل کی قسم</label>
   <select id="fmt"><option value="mp4">MP4 (فیس بک، یوٹیوب / Facebook, YouTube)</option><option value="webm">WebM</option></select>
   <div class="panel" style="margin-top:12px">
+   <label data-i18n="brH" style="margin-top:0">برانڈنگ</label>
+   <label for="brName" data-i18n="brName">نام</label><input type="text" id="brName" placeholder="">
+   <label for="brLine" data-i18n="brLine">ایک لائن (ٹیگ لائن)</label><input type="text" id="brLine" placeholder="">
+   <label for="brLogo" data-i18n="brLogo">لوگو اپلوڈ کریں</label><input type="file" id="brLogo" accept="image/*">
+   <label for="brPos" data-i18n="brPos">جگہ</label><select id="brPos"><option value="tl" data-i18n="p_tl">اوپر بائیں</option><option value="tr" data-i18n="p_tr">اوپر دائیں</option><option value="bl" data-i18n="p_bl">نیچے بائیں</option><option value="br" data-i18n="p_br" selected>نیچے دائیں</option></select>
+  </div>
+  <div class="panel" style="margin-top:12px">
    <label data-i18n="fvH" style="margin-top:0">میری ویڈیو (چہرہ)</label>
    <label for="fvFile" data-i18n="fvUp">ویڈیو اپلوڈ کریں</label><input type="file" id="fvFile" accept="video/*">
    <div class="btns" style="margin-top:8px"><button class="alt" id="fvCam" data-i18n="fvCam">کیمرہ کھولیں</button><button class="alt" id="fvClear" data-i18n="fvClear">ویڈیو ہٹائیں</button></div>
@@ -114,7 +121,7 @@ const T={
   b_start:'● ریکارڈنگ شروع کریں',b_stop:'■ ریکارڈنگ بند کریں',b_next:'◀ اگلا نکتہ',b_prev:'پچھلا نکتہ ▶',b_restart:'دوبارہ شروع',
   keys:'کی بورڈ: Space یا Enter = اگلا نکتہ، Backspace = پچھلا نکتہ۔ ریکارڈنگ کے دوران بٹن اسٹیج سے باہر ہیں، اس لیے ویڈیو میں نظر نہیں آئیں گے۔',
   pt:'نکتہ',of:'/',rec:'● ریکارڈنگ جاری ہے',done:'ریکارڈنگ مکمل، فائل ڈاؤن لوڈ ہو گئی',empty:'ریکارڈنگ خالی ہے۔ کم از کم 3 سیکنڈ ریکارڈ کریں اور دوبارہ کوشش کریں۔',fvH:'میری ویڈیو (چہرہ)',fvUp:'ویڈیو اپلوڈ کریں',fvCam:'کیمرہ کھولیں',fvCamOff:'کیمرہ بند کریں',fvClear:'ویڈیو ہٹائیں',fvOn:'ویڈیو دکھائیں',fvShape:'شکل',s_circle:'گول',s_round:'گول کونوں والا چوکور',s_square:'چوکور',fvZoom:'زوم',fvX:'بائیں / دائیں',fvY:'اوپر / نیچے',fvMirror:'آئینہ (سیلفی جیسا)',fvBorder:'بارڈر',fvBc:'بارڈر کا رنگ',fvShadow:'سایہ',fvSize:'سائز',fvSide:'طرف',fvSideR:'دائیں',fvSideL:'بائیں',fvPos:'اوپر / نیچے کی جگہ',camFail:'کیمرے کی اجازت نہیں ملی۔',
-  posReset:'پوزیشن ری سیٹ کریں',shareBtn:'فیس بک / ٹک ٹاک پر شیئر کریں',shareFail:'یہ براؤزر شیئر سپورٹ نہیں کرتا۔ ڈاؤن لوڈ شدہ فائل اپلوڈ کریں۔',fvVol:'ویڈیو کی آواز',fvVolNote:'یہی آواز ریکارڈنگ میں بھی جائے گی۔',dragHint:'اسٹیج پر ویڈیو کو گھسیٹ کر، یا لکھائی کو اوپر نیچے گھسیٹ کر جگہ بدلیں۔',
+  posReset:'پوزیشن ری سیٹ کریں',brH:'برانڈنگ',brName:'نام',brLine:'ایک لائن (ٹیگ لائن)',brLogo:'لوگو اپلوڈ کریں',brPos:'جگہ',p_tl:'اوپر بائیں',p_tr:'اوپر دائیں',p_bl:'نیچے بائیں',p_br:'نیچے دائیں',shareBtn:'فیس بک / ٹک ٹاک پر شیئر کریں',shareFail:'یہ براؤزر شیئر سپورٹ نہیں کرتا۔ ڈاؤن لوڈ شدہ فائل اپلوڈ کریں۔',fvVol:'ویڈیو کی آواز',fvVolNote:'یہی آواز ریکارڈنگ میں بھی جائے گی۔',dragHint:'اسٹیج پر ویڈیو کو گھسیٹ کر، یا لکھائی کو اوپر نیچے گھسیٹ کر جگہ بدلیں۔',
   proc:'فیس بک کے لیے MP4 تیار ہو رہی ہے… (پہلی بار تقریباً 30 MB اترے گا)',procfail:'MP4 تیار نہ ہو سکی، اصل فائل ڈاؤن لوڈ ہو گئی',
   noRec:'یہ براؤزر ریکارڈنگ سپورٹ نہیں کرتا۔ کروم استعمال کریں۔',noMic:'مائیک کی اجازت نہیں ملی۔ ریکارڈنگ بغیر آواز کے ہوگی۔',
   noScreen:'پوری اسکرین (اس ڈیوائس پر دستیاب نہیں)',noMp4:'MP4 (اس براؤزر میں دستیاب نہیں)',
@@ -130,7 +137,7 @@ const T={
   b_start:'● Start recording',b_stop:'■ Stop recording',b_next:'Next point ▶',b_prev:'◀ Previous point',b_restart:'Restart',
   keys:'Keyboard: Space or Enter = next point, Backspace = previous point. Buttons are outside the stage while recording, so they will not appear in the video.',
   pt:'Point',of:'of',rec:'● Recording',done:'Recording finished, file downloaded',empty:'The recording is empty. Record at least 3 seconds and try again.',fvH:'My video (face)',fvUp:'Upload a video',fvCam:'Open camera',fvCamOff:'Close camera',fvClear:'Remove video',fvOn:'Show video',fvShape:'Shape',s_circle:'Circle',s_round:'Rounded square',s_square:'Square',fvZoom:'Zoom',fvX:'Left / right',fvY:'Up / down',fvMirror:'Mirror (selfie look)',fvBorder:'Border',fvBc:'Border colour',fvShadow:'Shadow',fvSize:'Size',fvSide:'Side',fvSideR:'Right',fvSideL:'Left',fvPos:'Up / down position',camFail:'Camera permission was not given.',
-  posReset:'Reset positions',shareBtn:'Share to Facebook / TikTok',shareFail:'This browser cannot share. Upload the downloaded file instead.',fvVol:'Video sound',fvVolNote:'This sound is also recorded.',dragHint:'Drag the video on the preview to move it, or drag the text up and down.',
+  posReset:'Reset positions',brH:'Branding',brName:'Name',brLine:'One line (tagline)',brLogo:'Upload logo',brPos:'Position',p_tl:'Top left',p_tr:'Top right',p_bl:'Bottom left',p_br:'Bottom right',shareBtn:'Share to Facebook / TikTok',shareFail:'This browser cannot share. Upload the downloaded file instead.',fvVol:'Video sound',fvVolNote:'This sound is also recorded.',dragHint:'Drag the video on the preview to move it, or drag the text up and down.',
   proc:'Preparing an MP4 for Facebook… (the first time about 30 MB is downloaded)',procfail:'Could not prepare the MP4; the original file was downloaded',
   noRec:'This browser does not support recording. Use Chrome.',noMic:'Microphone permission was not given. The recording will have no voice.',
   noScreen:'Full screen (not available on this device)',noMp4:'MP4 (not available in this browser)',
@@ -199,6 +206,7 @@ function render(now){
   ctx.restore();
  });
  ctx.restore();
+ drawBrand(W,H);
  drawFace(W,H);
 }
 function loop(now){render(now);requestAnimationFrame(loop)}
@@ -382,6 +390,37 @@ cv.addEventListener('pointermove',e=>{
 const endP=()=>{dragKind=null};
 cv.addEventListener('pointerup',endP); cv.addEventListener('pointercancel',endP);
 $('posReset').onclick=()=>{TEXT_OFF=0; FACE_POS=null};
+
+/* ===== branding: name, one line and logo, drawn on the frame ===== */
+let brImg=null;
+$('brLogo').onchange=e=>{
+ const f=e.target.files[0]; if(!f) return;
+ const im=new Image(); im.onload=()=>{ brImg=im; }; im.src=URL.createObjectURL(f); e.target.value='';
+};
+function drawBrand(W,H){
+ const name=$('brName').value.trim(), line=$('brLine').value.trim();
+ if(!name && !line && !brImg) return;
+ const ff=FAM[$('font').value][0], rtl=$('dir').value==='rtl';
+ const pad=W*.03, size=H*.042, lsize=H*.027, gap=H*.012, pos=$('brPos').value;
+ const left=pos[1]==='l', top=pos[0]==='t';
+ const logoH=brImg? H*.09 : 0, logoW=brImg? brImg.width*(logoH/brImg.height) : 0;
+ ctx.save();
+ ctx.direction=rtl?'rtl':'ltr';
+ ctx.textBaseline='top';
+ ctx.font=`700 ${size}px ${ff}`; const nw=name? ctx.measureText(name).width : 0;
+ ctx.font=`400 ${lsize}px ${ff}`; const lw=line? ctx.measureText(line).width : 0;
+ const bw=Math.max(nw,lw,logoW);
+ const bh=logoH + (logoH&&(name||line)? gap:0) + (name? size*1.2:0) + (line? lsize*1.4:0);
+ const x0=left? pad : W-pad-bw, y0=top? pad : H-pad-bh;
+ const ax=left? x0 : x0+bw;
+ ctx.textAlign=left?'left':'right';
+ ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=size*.25; ctx.shadowOffsetY=size*.05;
+ let y=y0;
+ if(brImg){ ctx.drawImage(brImg, left? x0 : x0+bw-logoW, y, logoW, logoH); y+=logoH+(name||line? gap:0); }
+ if(name){ ctx.fillStyle=$('tc').value; ctx.font=`700 ${size}px ${ff}`; ctx.fillText(name,ax,y); y+=size*1.2; }
+ if(line){ ctx.fillStyle=$('ac').value; ctx.font=`400 ${lsize}px ${ff}`; ctx.fillText(line,ax,y); }
+ ctx.restore();
+}
 applyLang();
 requestAnimationFrame(loop);
 if(document.fonts)document.fonts.load('400 40px "Noto Nastaliq Urdu"','اردو');
