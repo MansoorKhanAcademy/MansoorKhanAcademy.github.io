@@ -92,6 +92,7 @@ canvas{max-width:100%;max-height:62vh;width:auto;height:auto;background:#000;bor
   <video id="fvSrc" playsinline autoplay loop style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none"></video>
   <div class="btns" style="margin-top:12px"><button class="go" id="rb" data-i18n="b_start">● ریکارڈنگ شروع کریں</button></div>
   <div id="rst"></div>
+  <div class="btns" style="margin-top:8px"><button class="go" id="shareBtn" hidden data-i18n="shareBtn">فیس بک / ٹک ٹاک پر شیئر کریں</button></div>
   <div class="note" id="fnote"></div>
  </section>
 
@@ -114,7 +115,7 @@ const T={
   b_start:'● ریکارڈنگ شروع کریں',b_stop:'■ ریکارڈنگ بند کریں',b_next:'◀ اگلا نکتہ',b_prev:'پچھلا نکتہ ▶',b_restart:'دوبارہ شروع',
   keys:'کی بورڈ: Space یا Enter = اگلا نکتہ، Backspace = پچھلا نکتہ۔ ریکارڈنگ کے دوران بٹن اسٹیج سے باہر ہیں، اس لیے ویڈیو میں نظر نہیں آئیں گے۔',
   pt:'نکتہ',of:'/',rec:'● ریکارڈنگ جاری ہے',done:'ریکارڈنگ مکمل، فائل ڈاؤن لوڈ ہو گئی',empty:'ریکارڈنگ خالی ہے۔ کم از کم 3 سیکنڈ ریکارڈ کریں اور دوبارہ کوشش کریں۔',fvH:'میری ویڈیو (چہرہ)',fvUp:'ویڈیو اپلوڈ کریں',fvCam:'کیمرہ کھولیں',fvCamOff:'کیمرہ بند کریں',fvClear:'ویڈیو ہٹائیں',fvOn:'ویڈیو دکھائیں',fvShape:'شکل',s_circle:'گول',s_round:'گول کونوں والا چوکور',s_square:'چوکور',fvZoom:'زوم',fvX:'بائیں / دائیں',fvY:'اوپر / نیچے',fvMirror:'آئینہ (سیلفی جیسا)',fvBorder:'بارڈر',fvBc:'بارڈر کا رنگ',fvShadow:'سایہ',fvSize:'سائز',fvSide:'طرف',fvSideR:'دائیں',fvSideL:'بائیں',fvPos:'اوپر / نیچے کی جگہ',camFail:'کیمرے کی اجازت نہیں ملی۔',
-  posReset:'پوزیشن ری سیٹ کریں',fvVol:'ویڈیو کی آواز',fvVolNote:'یہی آواز ریکارڈنگ میں بھی جائے گی۔',dragHint:'اسٹیج پر ویڈیو کو گھسیٹ کر، یا لکھائی کو اوپر نیچے گھسیٹ کر جگہ بدلیں۔',
+  posReset:'پوزیشن ری سیٹ کریں',shareBtn:'فیس بک / ٹک ٹاک پر شیئر کریں',shareFail:'یہ براؤزر شیئر سپورٹ نہیں کرتا۔ ڈاؤن لوڈ شدہ فائل اپلوڈ کریں۔',fvVol:'ویڈیو کی آواز',fvVolNote:'یہی آواز ریکارڈنگ میں بھی جائے گی۔',dragHint:'اسٹیج پر ویڈیو کو گھسیٹ کر، یا لکھائی کو اوپر نیچے گھسیٹ کر جگہ بدلیں۔',
   proc:'فیس بک کے لیے MP4 تیار ہو رہی ہے… (پہلی بار تقریباً 30 MB اترے گا)',procfail:'MP4 تیار نہ ہو سکی، اصل فائل ڈاؤن لوڈ ہو گئی',
   noRec:'یہ براؤزر ریکارڈنگ سپورٹ نہیں کرتا۔ کروم استعمال کریں۔',noMic:'مائیک کی اجازت نہیں ملی۔ ریکارڈنگ بغیر آواز کے ہوگی۔',
   noScreen:'پوری اسکرین (اس ڈیوائس پر دستیاب نہیں)',noMp4:'MP4 (اس براؤزر میں دستیاب نہیں)',
@@ -130,7 +131,7 @@ const T={
   b_start:'● Start recording',b_stop:'■ Stop recording',b_next:'Next point ▶',b_prev:'◀ Previous point',b_restart:'Restart',
   keys:'Keyboard: Space or Enter = next point, Backspace = previous point. Buttons are outside the stage while recording, so they will not appear in the video.',
   pt:'Point',of:'of',rec:'● Recording',done:'Recording finished, file downloaded',empty:'The recording is empty. Record at least 3 seconds and try again.',fvH:'My video (face)',fvUp:'Upload a video',fvCam:'Open camera',fvCamOff:'Close camera',fvClear:'Remove video',fvOn:'Show video',fvShape:'Shape',s_circle:'Circle',s_round:'Rounded square',s_square:'Square',fvZoom:'Zoom',fvX:'Left / right',fvY:'Up / down',fvMirror:'Mirror (selfie look)',fvBorder:'Border',fvBc:'Border colour',fvShadow:'Shadow',fvSize:'Size',fvSide:'Side',fvSideR:'Right',fvSideL:'Left',fvPos:'Up / down position',camFail:'Camera permission was not given.',
-  posReset:'Reset positions',fvVol:'Video sound',fvVolNote:'This sound is also recorded.',dragHint:'Drag the video on the preview to move it, or drag the text up and down.',
+  posReset:'Reset positions',shareBtn:'Share to Facebook / TikTok',shareFail:'This browser cannot share. Upload the downloaded file instead.',fvVol:'Video sound',fvVolNote:'This sound is also recorded.',dragHint:'Drag the video on the preview to move it, or drag the text up and down.',
   proc:'Preparing an MP4 for Facebook… (the first time about 30 MB is downloaded)',procfail:'Could not prepare the MP4; the original file was downloaded',
   noRec:'This browser does not support recording. Use Chrome.',noMic:'Microphone permission was not given. The recording will have no voice.',
   noScreen:'Full screen (not available on this device)',noMp4:'MP4 (not available in this browser)',
@@ -203,7 +204,7 @@ function render(now){
 }
 function loop(now){render(now);requestAnimationFrame(loop)}
 
-function dl(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000)}
+function dl(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),120000)}
 
 const FF_BASE='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
 let ffPromise=null;
@@ -232,6 +233,7 @@ async function makeMp4(blob,ext){
 }
 function lock(x){['asp','rm','fmt','mic'].forEach(i=>$(i).disabled=x);$('rb').textContent=x?t('b_stop'):t('b_start');$('rb').className=x?'stop':'go'}
 async function rec(){
+ $('shareBtn').hidden=true;
  if(mr){ if(mr.state==='recording'){ try{mr.requestData()}catch(_){} } mr.stop(); return }
  if(!window.MediaRecorder){alert(t('noRec'));return}
  const ac=getAC(),dest=ac.createMediaStreamDestination();ensureVidAudio();try{vidGain.connect(dest)}catch(_){}
@@ -258,7 +260,10 @@ async function rec(){
   $('rb').disabled=true;$('rst').textContent=t('proc');
   try{
    const out=await makeMp4(blob,ext);
-   dl(out,'presenter-video-'+Date.now()+'.mp4');
+   const fname='presenter-video-'+Date.now()+'.mp4';
+   dl(out,fname);
+   lastOut=new File([out],fname,{type:'video/mp4'});
+   if(navigator.canShare&&navigator.canShare({files:[lastOut]})) $('shareBtn').hidden=false;
    $('rst').textContent=t('done')+' ('+(out.size/1048576).toFixed(2)+' MB, .mp4)';
   }catch(e){
    dl(blob,'presenter-video-'+Date.now()+'.'+ext);
@@ -301,7 +306,12 @@ function drawFace(W,H){
  ctx.restore();
 }
 let camStream=null;
-let AC=null, vidGain=null;
+let AC=null, vidGain=null, lastOut=null;
+$('shareBtn').onclick=async()=>{
+ if(!lastOut) return;
+ try{ await navigator.share({files:[lastOut],title:'Presenter video'}); }
+ catch(e){ if(e.name!=='AbortError') alert(t('shareFail')); }
+};
 function getAC(){ if(!AC) AC=new AudioContext(); if(AC.state==='suspended') AC.resume(); return AC; }
 function ensureVidAudio(){
  if(vidGain) return;
