@@ -27,6 +27,7 @@ button{background:var(--accent);color:var(--bg)}button:disabled{opacity:.4}
 <p>۳۔ استاد کو بھیجیں</p>
 <button id="send" disabled>واٹس ایپ پر بھیجیں</button>
 <p id="status"></p>
+<p><small>ورژن 4</small></p>
 <script>
 const AYAT=["بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ","الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","الرَّحْمَنِ الرَّحِيمِ","مَالِكِ يَوْمِ الدِّينِ","إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"];
 const $=id=>document.getElementById(id), say=t=>$("status").textContent=t;
@@ -58,6 +59,24 @@ function draw(label,text){
   lines.push(line);
   lines.forEach((l,i)=>g.fillText(l,360,360+(i-(lines.length-1)/2)*110));
 }
+// صرف شروع اور آخر کی خاموشی کاٹیں، تلاوت کے اندر کے وقفے برقرار رہیں
+function trim(ctx,buf){
+  const d=buf.getChannelData(0), R=buf.sampleRate, w=Math.round(R*0.02), e=[];
+  for(let i=0;i+w<=d.length;i+=w){let s=0;for(let j=i;j<i+w;j++)s+=d[j]*d[j];e.push(Math.sqrt(s/w));}
+  const thr=Math.max(0.004,e.reduce((m,x)=>Math.max(m,x),0)*0.08);
+  // آواز کے ٹکڑے ڈھونڈیں؛ 0.3 سیکنڈ سے چھوٹے (بٹن کی ٹک وغیرہ) نظرانداز کریں
+  const seg=[];
+  e.forEach((x,i)=>{
+    if(x<=thr) return;
+    const l=seg[seg.length-1];
+    if(l&&i-l[1]<=10) l[1]=i; else seg.push([i,i]);
+  });
+  const real=seg.filter(g=>g[1]-g[0]+1>=15);
+  if(!real.length) return buf;
+  const from=Math.max(0,real[0][0]*w-Math.round(R*0.15)), to=Math.min(d.length,(real[real.length-1][1]+1)*w+Math.round(R*0.25));
+  const out=ctx.createBuffer(1,to-from,R); out.copyToChannel(d.slice(from,to),0);
+  return out;
+}
 async function makeVideo(blob,who){
   if(!window.VideoEncoder||!window.AudioEncoder||!window.Mp4Muxer) throw Error("Chrome اپڈیٹ کریں اور انٹرنیٹ چیک کریں");
   const text=AYAT[+$("sel").value], R=48000;
@@ -65,9 +84,9 @@ async function makeVideo(blob,who){
   const res=await fetch($("qari").src);
   if(!res.ok) throw Error("قاری کی آڈیو نہیں ملی");
   const dec=new OfflineAudioContext(1,1,R);
-  const q=await dec.decodeAudioData(await res.arrayBuffer());
-  const me=await dec.decodeAudioData(await blob.arrayBuffer());
-  const t1=q.duration+1, total=t1+me.duration+0.5;
+  const q=trim(dec,await dec.decodeAudioData(await res.arrayBuffer()));
+  const me=trim(dec,await dec.decodeAudioData(await blob.arrayBuffer()));
+  const t1=q.duration+0.1, total=t1+me.duration+0.5;
   const mix=new OfflineAudioContext(1,Math.ceil(total*R),R);
   for(const [buf,at] of [[q,0],[me,t1]]){
     const n=mix.createBufferSource();n.buffer=buf;n.connect(mix.destination);n.start(at);
@@ -92,7 +111,7 @@ async function makeVideo(blob,who){
   }
   const frames=Math.ceil(total*10);
   for(let i=0;i<frames&&!failed;i++){
-    draw(i/10<t1-0.5?"قاری کی تلاوت":"طالب علم: "+who,text);
+    draw(i/10<t1?"قاری کی تلاوت":"طالب علم: "+who,text);
     const f=new VideoFrame($("cv"),{timestamp:i*100000,duration:100000});
     venc.encode(f,{keyFrame:i%20===0});f.close();
     if(venc.encodeQueueSize>10) await new Promise(r=>setTimeout(r,20));
