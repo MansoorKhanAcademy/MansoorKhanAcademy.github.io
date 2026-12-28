@@ -2,7 +2,7 @@
    The menu is built from /pages.json, which is generated automatically on every publish,
    so a new page shows up here by itself. The list below is only a fallback. */
 (function () {
-  if (window.__mkaNav || document.getElementById('mka-nav')) return;
+  if (window.__mkaNav || document.getElementById('mka-nav') || window.parent !== window) return;
   window.__mkaNav = 1;
   var self = document.currentScript;
   var hideHeader = !!(self && self.hasAttribute('data-hide-header'));
