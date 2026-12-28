@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ur" dir="rtl" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں</title><meta name="description" content="Quran recitation practice: listen to the reciter, record your own recitation, and send the video to your teacher. قرآن تلاوت کی مشق۔"><link rel="canonical" href="https://mansoorkhanacademy.github.io/tilawat/"><script>var LANG=(function(){var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ur")return q;try{return localStorage.getItem("lang")==="en"?"en":"ur"}catch(e){return "ur"}})();if(LANG==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}</script>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.js"></script>
@@ -13,7 +13,7 @@ input,select,button,audio{font:inherit;box-sizing:border-box;width:100%;margin:.
 audio{padding:0;border:0}
 video{width:100%}
 button{background:var(--accent);color:var(--bg)}button:disabled{opacity:.4}
-html[lang=en] body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.7}html[lang=en] .q{direction:rtl}.tabs{display:flex;gap:.4rem}.tabs button{opacity:.55;margin:.4rem 0}.tabs button.on{opacity:1}input[type=checkbox]{width:auto;margin:0 .5rem}.row{display:flex;align-items:center}.hint{font-size:.95rem;opacity:.9}
+html[lang=en] body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.7}html[lang=en] .q{direction:rtl}ol.steps{padding-inline-start:1.4rem;margin:.4rem 0}.tabs{display:flex;gap:.4rem}.tabs button{opacity:.55;margin:.4rem 0}.tabs button.on{opacity:1}input[type=checkbox]{width:auto;margin:0 .5rem}.row{display:flex;align-items:center}.hint{font-size:.95rem;opacity:.9}
 </style></head><body>
 <p id="lsw" style="text-align:end;margin:0"><a href="#" id="lswa" style="display:inline-block;border:1px solid var(--accent);border-radius:999px;padding:0 .9rem;text-decoration:none;color:var(--accent);font-family:system-ui,sans-serif;line-height:1.9"></a></p><h1 id="h1">قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں</h1>
 <input id="name" placeholder="آپ کا نام">
@@ -52,17 +52,17 @@ let file=null, mr;
 const BRAND_URL="https://mansoorkhanacademy.github.io/courses/"+(LANG==="en"?"en/":"")+"tajweed/";
 const T=({
 ur:{title:"قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں",h1:"قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں",name:"آپ کا نام",sur:"سورت",sel:"آیت",
-t1:"۱۔ سنیں اور بار بار دہرائیں",t2:"۲۔ تیار ہوں تو ریکارڈ کریں",t3:"۳۔ استاد کو بھیجیں",rec:"ریکارڈ شروع کریں",rec2:"دوبارہ ریکارڈ کریں",stop:"ریکارڈ روکیں",
-send:"واٹس ایپ پر بھیجیں",next:"اگلی آیت",cr:"متن: Tanzil، بذریعہ alquran.cloud۔ تلاوت: قاری حصری، بذریعہ everyayah.com",ver:"ورژن 8",
-ayah:"آیت",tabP:"مشق کریں",tabR:"ریکارڈ کر کے بھیجیں",pinfo:"یہاں مشق کریں: قاری کی آواز سنیں اور بار بار اسی طرح پڑھنے کی کوشش کریں۔ جلدی نہ کریں، جتنی بار چاہیں دہرائیں۔ جب آپ کو لگے کہ آپ نے آیت بالکل ویسے ہی پڑھی ہے جیسے استاد پڑھ رہے ہیں، تب 'ریکارڈ کر کے بھیجیں' والے حصے میں جا کر ویڈیو ریکارڈ کریں اور اپنے استاد کو بھیجیں۔",rinfo:"جب آپ کو یقین ہو کہ آپ آیت بالکل ٹھیک پڑھ رہے ہیں، تب ریکارڈ کریں۔ ابھی کچھ کمی لگے تو 'مشق کریں' والے حصے میں واپس جائیں۔",goRec:"میں تیار ہوں، ریکارڈ کرنے جاؤں",rep:"خود بخود دہراتے رہیں",slow:"آہستہ آواز (0.75)",normal:"عام رفتار",heard:n=>`آپ نے ${n} بار سنا`,brand:"یہ ویڈیو منصور خان اکیڈمی کے تجوید کورس سے بنائی گئی ہے",loadS:"سورت لوڈ ہو رہی ہے…",errS:"سورت لوڈ نہیں ہوئی۔ انٹرنیٹ چیک کر کے صفحہ reload کریں۔",errL:"سورتوں کی فہرست لوڈ نہیں ہوئی۔ صفحہ reload کریں۔",
+t1:"۱۔ سنیں اور مشق کریں",t2:"۲۔ تیار ہوں تو ریکارڈ کریں",t3:"۳۔ استاد کو بھیجیں",rec:"ریکارڈ شروع کریں",rec2:"دوبارہ ریکارڈ کریں",stop:"ریکارڈ روکیں",
+send:"واٹس ایپ پر بھیجیں",next:"اگلی آیت",cr:"متن: Tanzil، بذریعہ alquran.cloud۔ تلاوت: قاری حصری، بذریعہ everyayah.com",ver:"ورژن 9",
+ayah:"آیت",tabP:"سنیں اور مشق کریں",tabR:"ریکارڈ کریں اور بھیجیں",pinfo:"<ol class=\"steps\"><li>قاری کی تلاوت سنیں۔</li><li>اسی انداز میں خود پڑھنے کی کوشش کریں۔ «خود بخود دہرانا» آن ہو تو آیت بار بار چلتی رہے گی۔</li><li>مشکل لفظ ہو تو آہستہ رفتار سے سنیں۔</li><li>جب آپ کو لگے کہ آپ استاد کی طرح بالکل ٹھیک پڑھ رہے ہیں، تو «ریکارڈ کریں اور بھیجیں» میں جا کر ویڈیو بنائیں۔</li></ol>",rinfo:"ریکارڈ کرنے سے پہلے آیت کی چند بار مشق کر لیں۔ ویڈیو میں پہلے قاری کی تلاوت اور پھر آپ کی تلاوت آئے گی، تاکہ استاد دونوں کا فرق سن سکیں۔ ابھی مشق باقی ہو تو «سنیں اور مشق کریں» میں واپس جائیں۔",goRec:"ریکارڈنگ پر جائیں",rep:"آیت بار بار چلتی رہے",slow:"آہستہ رفتار (0.75)",normal:"عام رفتار",heard:n=>`آپ یہ آیت ${n} بار سن چکے ہیں`,brand:"یہ ویڈیو منصور خان اکیڈمی کے تجوید کورس سے بنائی گئی ہے",loadS:"سورت لوڈ ہو رہی ہے…",errS:"سورت لوڈ نہیں ہوئی۔ انٹرنیٹ چیک کر کے صفحہ reload کریں۔",errL:"سورتوں کی فہرست لوڈ نہیں ہوئی۔ صفحہ reload کریں۔",
 errA:"قاری کی آڈیو نہیں چلی۔ انٹرنیٹ چیک کریں۔",errChrome:"Chrome اپڈیٹ کریں اور انٹرنیٹ چیک کریں",errQ:"قاری کی آڈیو نہیں ملی",
 reciter:"قاری کی تلاوت",student:"طالب علم: ",who:"طالب",making:"ویڈیو بن رہی ہے، یہ صفحہ کھلا رکھیں…",ready:"ویڈیو دیکھ لیں، پھر بھیجیں۔",failV:"ویڈیو نہیں بنی: ",
 recording:"ریکارڈ ہو رہا ہے…",mic:"مائیک کی اجازت دیں۔",failS:"بھیجا نہیں جا سکا: ",dl:"فائل ڈاؤن لوڈ ہو گئی، واٹس ایپ میں استاد کو attach کریں۔",
 msg:(s,n,t)=>`السلام علیکم استاد صاحب، ${s}، آیت ${n}:\n${t}\n براہِ کرم تلاوت چیک کر دیں۔\n${BRAND_URL}`},
 en:{title:"Quran Recitation Practice: Listen, Recite, Send to Your Teacher",h1:"Quran recitation practice: listen, recite, send to your teacher",name:"Your name",sur:"Surah",sel:"Verse",
-t1:"1. Listen and repeat",t2:"2. Record when you are ready",t3:"3. Send it to your teacher",rec:"Start recording",rec2:"Record again",stop:"Stop recording",
-send:"Send on WhatsApp",next:"Next verse",cr:"Text: Tanzil, via alquran.cloud. Recitation: Qari Husary, via everyayah.com",ver:"Version 8",
-ayah:"Verse",tabP:"Practise",tabR:"Record and send",pinfo:"Practise here: listen to the reciter and keep trying to recite it the same way. Take your time and repeat as many times as you like. When you feel you are reciting the verse exactly as your teacher does, go to the 'Record and send' section, record a video and send it to your teacher.",rinfo:"Record when you are sure you are reciting the verse correctly. If something still feels off, go back to the 'Practise' section.",goRec:"I am ready to record",rep:"Repeat automatically",slow:"Slow (0.75)",normal:"Normal speed",heard:n=>`You have listened ${n} time${n==1?"":"s"}`,brand:"This video was made with the Tajweed course of Mansoor Khan Academy",loadS:"Loading the surah…",errS:"The surah did not load. Check your internet and reload the page.",errL:"The list of surahs did not load. Reload the page.",
+t1:"1. Listen and practise",t2:"2. Record when you are ready",t3:"3. Send it to your teacher",rec:"Start recording",rec2:"Record again",stop:"Stop recording",
+send:"Send on WhatsApp",next:"Next verse",cr:"Text: Tanzil, via alquran.cloud. Recitation: Qari Husary, via everyayah.com",ver:"Version 9",
+ayah:"Verse",tabP:"Listen and practise",tabR:"Record and send",pinfo:"<ol class=\"steps\"><li>Listen to the reciter.</li><li>Try to recite it the same way yourself. With \"Repeat automatically\" on, the verse keeps playing again and again.</li><li>For a difficult word, listen at the slow speed.</li><li>When you feel you are reciting exactly as your teacher would, go to \"Record and send\" and make your video.</li></ol>",rinfo:"Practise the verse a few times before you record. The video plays the reciter first and then your recitation, so your teacher can hear the difference. If you still need practice, go back to \"Listen and practise\".",goRec:"Go to recording",rep:"Repeat automatically",slow:"Slow (0.75)",normal:"Normal speed",heard:n=>`You have listened to this verse ${n} time${n==1?"":"s"}`,brand:"This video was made with the Tajweed course of Mansoor Khan Academy",loadS:"Loading the surah…",errS:"The surah did not load. Check your internet and reload the page.",errL:"The list of surahs did not load. Reload the page.",
 errA:"The reciter's audio did not play. Check your internet.",errChrome:"Update Chrome and check your internet",errQ:"The reciter's audio was not found",
 reciter:"Reciter",student:"Student: ",who:"student",making:"Making the video. Keep this page open…",ready:"Watch the video, then send it.",failV:"The video could not be made: ",
 recording:"Recording…",mic:"Please allow the microphone.",failS:"Could not send: ",dl:"The file was downloaded. Attach it for your teacher in WhatsApp.",
@@ -73,7 +73,7 @@ let rc=0;
 function updc(){$("repc").textContent=rc?T.heard(rc):""}
 {
   const L=[["tabP","tabP"],["tabR","tabR"],["pinfo","pinfo"],["rinfo","rinfo"],["goRec","goRec"],["replbl","rep"]];
-  L.forEach(([id,k])=>{$(id).textContent=T[k]});
+  L.forEach(([id,k])=>{$(id).innerHTML=T[k]});
   $("spd").options[0].text=T.slow;$("spd").options[1].text=T.normal;
   const tab=p=>{$("panP").hidden=!p;$("panR").hidden=p;$("tabP").classList.toggle("on",p);$("tabR").classList.toggle("on",!p);if(!p)$("qari").pause()};
   $("tabP").onclick=()=>tab(true);$("tabR").onclick=()=>tab(false);$("goRec").onclick=()=>tab(false);
