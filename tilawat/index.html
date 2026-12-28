@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تلاوت سنیں، پڑھیں، استاد کو بھیجیں</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.js"></script>
+<style>
+:root{--bg:#f3f7f5;--ink:#102a27;--line:#b9cec7;--accent:#0f6b5c;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1f1d;--ink:#e6f0ec;--line:#2d4a45;--accent:#4fbfa8}}
+body{margin:0 auto;max-width:36rem;padding:1rem;background:var(--bg);color:var(--ink);font-family:'Noto Nastaliq Urdu',serif;line-height:2.2}
+h1{font-size:1.2rem}
+.q{font-family:'Amiri Quran',serif;font-size:2rem;line-height:2.4;text-align:center;border-block:1px solid var(--line);padding:1rem 0}
+input,select,button,audio{font:inherit;box-sizing:border-box;width:100%;margin:.4rem 0;padding:.5rem;border-radius:8px;border:1px solid var(--accent);background:var(--bg);color:var(--ink)}
+audio{padding:0;border:0}
+video{width:100%}
+button{background:var(--accent);color:var(--bg)}button:disabled{opacity:.4}
+</style></head><body>
+<h1>سورۃ الفاتحہ: سنیں، پڑھیں، استاد کو بھیجیں</h1>
+<input id="name" placeholder="آپ کا نام">
+<select id="sel"></select>
+<div class="q" id="ayah"></div>
+<p>۱۔ قاری کو سنیں</p>
+<audio id="qari" controls></audio>
+<p>۲۔ اپنی آواز میں پڑھیں</p>
+<button id="rec">ریکارڈ شروع کریں</button>
+<canvas id="cv" width="720" height="720" hidden></canvas>
+<video id="mine" controls playsinline hidden></video>
+<p>۳۔ استاد کو بھیجیں</p>
+<button id="send" disabled>واٹس ایپ پر بھیجیں</button>
+<p id="status"></p>
+<script>
+const AYAT=["بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ","الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","الرَّحْمَنِ الرَّحِيمِ","مَالِكِ يَوْمِ الدِّينِ","إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"];
+const $=id=>document.getElementById(id), say=t=>$("status").textContent=t;
+AYAT.forEach((_,i)=>$("sel").add(new Option("آیت "+(i+1),i)));
+let file=null, mr;
+try{$("name").value=localStorage.getItem("name")||""}catch(e){}
+$("name").onchange=()=>{try{localStorage.setItem("name",$("name").value)}catch(e){}};
+function show(){
+  const i=+$("sel").value;
+  $("ayah").textContent=AYAT[i]; $("qari").src=`audio/00100${i+1}.mp3`;
+  file=null; $("send").disabled=true; $("mine").hidden=true; say("");
+}
+$("sel").onchange=show; show();
+$("qari").onerror=()=>say("قاری کی آڈیو نہیں ملی۔ get-audio.sh چلائیں۔");
+
+// ایک ویڈیو: آیت لکھی ہوئی، پہلے قاری، پھر طالب علم
+function draw(label,text){
+  const c=$("cv"),g=c.getContext("2d");
+  g.fillStyle="#0d1f1d";g.fillRect(0,0,720,720);
+  g.direction="rtl";g.textAlign="center";g.textBaseline="middle";
+  g.fillStyle="#4fbfa8";g.font="34px 'Noto Nastaliq Urdu',serif";
+  g.fillText(label,360,90);g.fillText("سورۃ الفاتحہ، آیت "+(+$("sel").value+1),360,640);
+  g.fillStyle="#fff";g.font="52px 'Amiri Quran',serif";
+  const lines=[];let line="";
+  for(const w of text.split(" ")){
+    const t=line?line+" "+w:w;
+    if(line&&g.measureText(t).width>640){lines.push(line);line=w}else line=t;
+  }
+  lines.push(line);
+  lines.forEach((l,i)=>g.fillText(l,360,360+(i-(lines.length-1)/2)*110));
+}
+async function makeVideo(blob,who){
+  if(!window.VideoEncoder||!window.AudioEncoder||!window.Mp4Muxer) throw Error("Chrome اپڈیٹ کریں اور انٹرنیٹ چیک کریں");
+  const text=AYAT[+$("sel").value], R=48000;
+  await document.fonts.load("52px 'Amiri Quran'",text);
+  const res=await fetch($("qari").src);
+  if(!res.ok) throw Error("قاری کی آڈیو نہیں ملی");
+  const dec=new OfflineAudioContext(1,1,R);
+  const q=await dec.decodeAudioData(await res.arrayBuffer());
+  const me=await dec.decodeAudioData(await blob.arrayBuffer());
+  const t1=q.duration+1, total=t1+me.duration+0.5;
+  const mix=new OfflineAudioContext(1,Math.ceil(total*R),R);
+  for(const [buf,at] of [[q,0],[me,t1]]){
+    const n=mix.createBufferSource();n.buffer=buf;n.connect(mix.destination);n.start(at);
+  }
+  const pcm=(await mix.startRendering()).getChannelData(0);
+
+  const target=new Mp4Muxer.ArrayBufferTarget();
+  const mux=new Mp4Muxer.Muxer({target,fastStart:"in-memory",
+    video:{codec:"avc",width:720,height:720},
+    audio:{codec:"aac",numberOfChannels:1,sampleRate:R}});
+  let failed=null;
+  const venc=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error:e=>failed=e});
+  venc.configure({codec:"avc1.42001f",width:720,height:720,bitrate:500000,framerate:10});
+  const aenc=new AudioEncoder({output:(c,m)=>mux.addAudioChunk(c,m),error:e=>failed=e});
+  aenc.configure({codec:"mp4a.40.2",sampleRate:R,numberOfChannels:1,bitrate:96000});
+
+  for(let i=0;i<pcm.length;i+=4800){
+    const part=pcm.slice(i,i+4800);
+    const d=new AudioData({format:"f32-planar",sampleRate:R,numberOfChannels:1,
+      numberOfFrames:part.length,timestamp:Math.round(i/R*1e6),data:part});
+    aenc.encode(d);d.close();
+  }
+  const frames=Math.ceil(total*10);
+  for(let i=0;i<frames&&!failed;i++){
+    draw(i/10<t1-0.5?"قاری کی تلاوت":"طالب علم: "+who,text);
+    const f=new VideoFrame($("cv"),{timestamp:i*100000,duration:100000});
+    venc.encode(f,{keyFrame:i%20===0});f.close();
+    if(venc.encodeQueueSize>10) await new Promise(r=>setTimeout(r,20));
+  }
+  await venc.flush();await aenc.flush();
+  if(failed) throw failed;
+  mux.finalize();venc.close();aenc.close();
+  return new File([target.buffer],`${who}-fatiha-ayat-${+$("sel").value+1}.mp4`,{type:"video/mp4"});
+}
+$("rec").onclick=async()=>{
+  if(mr?.state==="recording") return mr.stop();
+  try{
+    $("qari").pause();
+    const st=await navigator.mediaDevices.getUserMedia({audio:true}), parts=[];
+    mr=new MediaRecorder(st);
+    mr.ondataavailable=e=>parts.push(e.data);
+    mr.onstop=async()=>{
+      st.getTracks().forEach(t=>t.stop());
+      $("rec").textContent="دوبارہ ریکارڈ کریں"; $("sel").disabled=false;
+      const who=$("name").value.trim()||"طالب";
+      $("rec").disabled=$("sel").disabled=true; $("mine").hidden=false;
+      say("ویڈیو بن رہی ہے، یہ صفحہ کھلا رکھیں…");
+      try{
+        file=await makeVideo(new Blob(parts),who);
+        $("mine").src=URL.createObjectURL(file); $("send").disabled=false;
+        say("ویڈیو دیکھ لیں، پھر بھیجیں۔");
+      }catch(e){say("ویڈیو نہیں بنی: "+e.message);}
+      $("rec").disabled=$("sel").disabled=false;
+    };
+    mr.start(); file=null; $("send").disabled=true; $("sel").disabled=true;
+    $("rec").textContent="ریکارڈ روکیں"; say("ریکارڈ ہو رہا ہے…");
+  }catch(e){say("مائیک کی اجازت دیں۔");}
+};
+$("send").onclick=async()=>{
+  const data={files:[file],text:`السلام علیکم استاد صاحب، سورۃ الفاتحہ آیت ${+$("sel").value+1}:\n${AYAT[+$("sel").value]}\n براہِ کرم تلاوت چیک کر دیں۔`};
+  if(navigator.canShare?.(data)){
+    try{await navigator.share(data);}catch(e){if(e.name!=="AbortError") say("بھیجا نہیں جا سکا: "+e.message);}
+  }else{
+    const a=document.createElement("a"); a.href=$("mine").src; a.download=file.name; a.click();
+    say("فائل ڈاؤن لوڈ ہو گئی، واٹس ایپ میں استاد کو attach کریں۔");
+  }
+};
+</script></body></html>

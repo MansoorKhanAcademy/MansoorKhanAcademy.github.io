@@ -1,0 +1,6 @@
+:root{--bg:#f3f7f5;--ink:#102a27;--line:#b9cec7;--accent:#0f766e;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1f1d;--ink:#e6f0ec;--line:#2d4a45;--accent:#4fbfa8}}
+body{margin:0 auto;max-width:40rem;padding:1rem;background:var(--bg);color:var(--ink);font-family:'Noto Nastaliq Urdu',serif;line-height:2.3}
+a{color:var(--accent)}h1{font-size:1.4rem}h2{font-size:1.15rem}
+details{border-bottom:1px solid var(--line);padding:.6rem 0}summary{cursor:pointer;font-size:1.05rem}
+b{color:var(--accent)}iframe{width:100%;height:1150px;border:1px solid var(--line);border-radius:8px}
