@@ -114,7 +114,7 @@ async function loadSurah(n,a){
 $("sel").onchange=show;
 $("sur").onchange=()=>loadSurah(+$("sur").value,1);
 $("next").onclick=()=>{
-  if($("rec").disabled) return;
+  if($("rec").disabled||$("sel").disabled) return;
   const i=+$("sel").value+1;
   if(i<AYAT.length){$("sel").value=i;show();}
   else if(S<114){$("sur").value=S+1;loadSurah(S+1,1);}
@@ -259,7 +259,7 @@ $("rec").onclick=async()=>{
         a.play().catch(()=>res(true));
       });
       leading=false;leadCancel=null;a.playbackRate=+$("spd").value;
-      if(ok){say(T.recording);$("status").className="go";await beep();}
+      if(ok){say(T.recording);$("status").className="go";$("rec").disabled=true;await beep();$("rec").disabled=false;}
       if(!ok){st.getTracks().forEach(t=>t.stop());$("rec").textContent=T.rec;$("sel").disabled=$("sur").disabled=false;say("");return}
     }
     mr.start();
