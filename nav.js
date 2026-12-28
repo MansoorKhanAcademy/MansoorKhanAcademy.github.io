@@ -8,7 +8,7 @@
   var hideHeader = !!(self && self.hasAttribute('data-hide-header'));
   var path = decodeURIComponent(location.pathname).toLowerCase().replace(/index\.html$/, '');
   var urdu = /(?:^|;\s*)googtrans=(?:%2F|\/)en(?:%2F|\/)ur/.test(document.cookie);
-  var UR = { 'Home': 'ہوم', 'Tools': 'ٹولز', 'All tools': 'تمام ٹولز', 'On this page': 'اس صفحے پر', 'Apps': 'ایپس', 'Blog': 'بلاگ', 'Printables': 'پرنٹ ایبلز', 'Websites': 'ویب سائٹس', 'Contact': 'رابطہ', 'Prompt Book': 'پرامپٹ بک', 'Mansoor Khan Academy': 'منصور خان اکیڈمی' };
+  var UR = { 'Home': 'ہوم', 'Tools': 'ٹولز', 'All tools': 'تمام ٹولز', 'On this page': 'اس صفحے پر', 'Apps': 'ایپس', 'Blog': 'بلاگ', 'Printables': 'پرنٹ ایبلز', 'Websites': 'ویب سائٹس', 'Contact': 'رابطہ', 'Courses': 'کورسز', 'Prompt Book': 'پرامپٹ بک', 'Mansoor Khan Academy': 'منصور خان اکیڈمی' };
   function tr(s) { return urdu && UR[s] ? UR[s] : s; }
   function toggleLang() {
     document.cookie = urdu ? 'googtrans=; path=/; max-age=0' : 'googtrans=/en/ur; path=/; max-age=31536000; SameSite=Lax';

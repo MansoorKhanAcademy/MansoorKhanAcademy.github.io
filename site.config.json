@@ -26,6 +26,7 @@
   "personalized-printables/": "Printables",
   "Websites/": "Websites",
   "apps/": "Apps",
+  "courses/": "Courses",
   "about/": "About"
  },
  "extraLinks": [
@@ -42,7 +43,8 @@
   "Websites/",
   "personalized-printables/",
   "blog/",
-  "apps/"
+  "apps/",
+  "courses/"
  ],
  "gtmId": "GTM-WG3F7K9D"
 }
