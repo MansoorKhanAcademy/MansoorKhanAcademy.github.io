@@ -38,23 +38,24 @@ let AYAT=[], SUR="", S=1;
 const API="https://api.alquran.cloud/v1/surah", pad=n=>String(n).padStart(3,"0");
 const $=id=>document.getElementById(id), say=t=>$("status").textContent=t;
 let file=null, mr;
+const BRAND_URL="https://mansoorkhanacademy.github.io/courses/"+(LANG==="en"?"en/":"")+"tajweed/";
 const T=({
 ur:{title:"قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں",h1:"قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں",name:"آپ کا نام",sur:"سورت",sel:"آیت",
 t1:"۱۔ قاری کو سنیں",t2:"۲۔ اپنی آواز میں پڑھیں",t3:"۳۔ استاد کو بھیجیں",rec:"ریکارڈ شروع کریں",rec2:"دوبارہ ریکارڈ کریں",stop:"ریکارڈ روکیں",
-send:"واٹس ایپ پر بھیجیں",next:"اگلی آیت",cr:"متن: Tanzil، بذریعہ alquran.cloud۔ تلاوت: قاری حصری، بذریعہ everyayah.com",ver:"ورژن 6",
-ayah:"آیت",loadS:"سورت لوڈ ہو رہی ہے…",errS:"سورت لوڈ نہیں ہوئی۔ انٹرنیٹ چیک کر کے صفحہ reload کریں۔",errL:"سورتوں کی فہرست لوڈ نہیں ہوئی۔ صفحہ reload کریں۔",
+send:"واٹس ایپ پر بھیجیں",next:"اگلی آیت",cr:"متن: Tanzil، بذریعہ alquran.cloud۔ تلاوت: قاری حصری، بذریعہ everyayah.com",ver:"ورژن 7",
+ayah:"آیت",brand:"یہ ویڈیو منصور خان اکیڈمی کے تجوید کورس سے بنائی گئی ہے",loadS:"سورت لوڈ ہو رہی ہے…",errS:"سورت لوڈ نہیں ہوئی۔ انٹرنیٹ چیک کر کے صفحہ reload کریں۔",errL:"سورتوں کی فہرست لوڈ نہیں ہوئی۔ صفحہ reload کریں۔",
 errA:"قاری کی آڈیو نہیں چلی۔ انٹرنیٹ چیک کریں۔",errChrome:"Chrome اپڈیٹ کریں اور انٹرنیٹ چیک کریں",errQ:"قاری کی آڈیو نہیں ملی",
 reciter:"قاری کی تلاوت",student:"طالب علم: ",who:"طالب",making:"ویڈیو بن رہی ہے، یہ صفحہ کھلا رکھیں…",ready:"ویڈیو دیکھ لیں، پھر بھیجیں۔",failV:"ویڈیو نہیں بنی: ",
 recording:"ریکارڈ ہو رہا ہے…",mic:"مائیک کی اجازت دیں۔",failS:"بھیجا نہیں جا سکا: ",dl:"فائل ڈاؤن لوڈ ہو گئی، واٹس ایپ میں استاد کو attach کریں۔",
-msg:(s,n,t)=>`السلام علیکم استاد صاحب، ${s}، آیت ${n}:\n${t}\n براہِ کرم تلاوت چیک کر دیں۔`},
+msg:(s,n,t)=>`السلام علیکم استاد صاحب، ${s}، آیت ${n}:\n${t}\n براہِ کرم تلاوت چیک کر دیں۔\n${BRAND_URL}`},
 en:{title:"Quran Recitation Practice: Listen, Recite, Send to Your Teacher",h1:"Quran recitation practice: listen, recite, send to your teacher",name:"Your name",sur:"Surah",sel:"Verse",
 t1:"1. Listen to the reciter",t2:"2. Recite in your own voice",t3:"3. Send it to your teacher",rec:"Start recording",rec2:"Record again",stop:"Stop recording",
-send:"Send on WhatsApp",next:"Next verse",cr:"Text: Tanzil, via alquran.cloud. Recitation: Qari Husary, via everyayah.com",ver:"Version 6",
-ayah:"Verse",loadS:"Loading the surah…",errS:"The surah did not load. Check your internet and reload the page.",errL:"The list of surahs did not load. Reload the page.",
+send:"Send on WhatsApp",next:"Next verse",cr:"Text: Tanzil, via alquran.cloud. Recitation: Qari Husary, via everyayah.com",ver:"Version 7",
+ayah:"Verse",brand:"This video was made with the Tajweed course of Mansoor Khan Academy",loadS:"Loading the surah…",errS:"The surah did not load. Check your internet and reload the page.",errL:"The list of surahs did not load. Reload the page.",
 errA:"The reciter's audio did not play. Check your internet.",errChrome:"Update Chrome and check your internet",errQ:"The reciter's audio was not found",
 reciter:"Reciter",student:"Student: ",who:"student",making:"Making the video. Keep this page open…",ready:"Watch the video, then send it.",failV:"The video could not be made: ",
 recording:"Recording…",mic:"Please allow the microphone.",failS:"Could not send: ",dl:"The file was downloaded. Attach it for your teacher in WhatsApp.",
-msg:(s,n,t)=>`Assalamu alaikum teacher, ${s}, verse ${n}:\n${t}\nPlease check my recitation.`}
+msg:(s,n,t)=>`Assalamu alaikum teacher, ${s}, verse ${n}:\n${t}\nPlease check my recitation.\n${BRAND_URL}`}
 })[LANG];
 document.title=T.title;
 {const set=(id,k)=>{$(id).textContent=T[k]};
@@ -143,16 +144,31 @@ function trim(ctx,buf){
   const out=ctx.createBuffer(1,to-from,R); out.copyToChannel(d.slice(from,to),0);
   return out;
 }
+function loadLogo(){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src="/favicon-192.png"})}
+function wrapText(g,text,maxW){const out=[];let line="";for(const w of text.split(" ")){const t=line?line+" "+w:w;if(line&&g.measureText(t).width>maxW){out.push(line);line=w}else line=t}out.push(line);return out}
+// ویڈیو کے آخر میں برانڈنگ: آئیکون، جملہ اور لنک
+function outro(logo){
+  const c=$("cv"),g=c.getContext("2d");
+  g.fillStyle="#0d1f1d";g.fillRect(0,0,720,720);
+  g.textAlign="center";g.textBaseline="middle";
+  if(logo){g.save();g.beginPath();g.arc(360,170,85,0,Math.PI*2);g.clip();g.drawImage(logo,275,85,170,170);g.restore();}
+  g.direction=LANG==="en"?"ltr":"rtl";
+  g.fillStyle="#fff";g.font=LANG==="en"?"38px system-ui,sans-serif":"38px 'Noto Nastaliq Urdu',serif";
+  const ls=wrapText(g,T.brand,600),lh=LANG==="en"?54:80;
+  ls.forEach((l,i)=>g.fillText(l,360,340+i*lh));
+  g.direction="ltr";g.fillStyle="#4fbfa8";g.font="24px system-ui,sans-serif";
+  g.fillText(BRAND_URL.replace("https://",""),360,340+ls.length*lh+50);
+}
 async function makeVideo(blob,who){
   if(!window.VideoEncoder||!window.AudioEncoder||!window.Mp4Muxer) throw Error(T.errChrome);
   const text=AYAT[+$("sel").value], R=48000;
-  await document.fonts.load("52px 'Amiri Quran'",text);
+  await document.fonts.load("52px 'Amiri Quran'",text);await document.fonts.load("38px 'Noto Nastaliq Urdu'",T.brand);const logo=await loadLogo();
   const res=await fetch($("qari").src);
   if(!res.ok) throw Error(T.errQ);
   const dec=new OfflineAudioContext(1,1,R);
   const q=trim(dec,await dec.decodeAudioData(await res.arrayBuffer()));
   const me=trim(dec,await dec.decodeAudioData(await blob.arrayBuffer()));
-  const t1=q.duration+0.1, total=t1+me.duration+0.5;
+  const t1=q.duration+0.1, speechEnd=t1+me.duration+0.5, total=speechEnd+3;
   const mix=new OfflineAudioContext(1,Math.ceil(total*R),R);
   for(const [buf,at] of [[q,0],[me,t1]]){
     const n=mix.createBufferSource();n.buffer=buf;n.connect(mix.destination);n.start(at);
@@ -177,7 +193,7 @@ async function makeVideo(blob,who){
   }
   const frames=Math.ceil(total*10);
   for(let i=0;i<frames&&!failed;i++){
-    draw(i/10<t1?T.reciter:T.student+who,text);
+    if(i/10>=speechEnd) outro(logo); else draw(i/10<t1?T.reciter:T.student+who,text);
     const f=new VideoFrame($("cv"),{timestamp:i*100000,duration:100000});
     venc.encode(f,{keyFrame:i%20===0});f.close();
     if(venc.encodeQueueSize>10) await new Promise(r=>setTimeout(r,20));
