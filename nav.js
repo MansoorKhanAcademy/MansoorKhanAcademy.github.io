@@ -8,9 +8,18 @@
   var hideHeader = !!(self && self.hasAttribute('data-hide-header'));
   var path = decodeURIComponent(location.pathname).toLowerCase().replace(/index\.html$/, '');
   var urdu = /(?:^|;\s*)googtrans=(?:%2F|\/)en(?:%2F|\/)ur/.test(document.cookie);
+  var own = document.documentElement.getAttribute('translate') === 'no' && /^(ur|en)/.test(document.documentElement.lang || '');
+  if (own) urdu = /^ur/.test(document.documentElement.lang);
   var UR = { 'Home': 'ہوم', 'Tools': 'ٹولز', 'All tools': 'تمام ٹولز', 'On this page': 'اس صفحے پر', 'Apps': 'ایپس', 'Blog': 'بلاگ', 'Printables': 'پرنٹ ایبلز', 'Websites': 'ویب سائٹس', 'Contact': 'رابطہ', 'Courses': 'کورسز', 'Prompt Book': 'پرامپٹ بک', 'Mansoor Khan Academy': 'منصور خان اکیڈمی' };
   function tr(s) { return urdu && UR[s] ? UR[s] : s; }
   function toggleLang() {
+    if (own) {
+      var to = urdu ? 'en' : 'ur';
+      document.cookie = to === 'ur' ? 'googtrans=/en/ur; path=/; max-age=31536000; SameSite=Lax' : 'googtrans=; path=/; max-age=0';
+      var alt = document.querySelector('link[rel=alternate][hreflang="' + to + '"]');
+      if (alt) { location.href = alt.href; return; }
+      if (window.mkaSwitch) { window.mkaSwitch(to); return; }
+    }
     document.cookie = urdu ? 'googtrans=; path=/; max-age=0' : 'googtrans=/en/ur; path=/; max-age=31536000; SameSite=Lax';
     location.reload();
   }
@@ -103,7 +112,7 @@
       }
     }
   }
-  if (!window.__mkaLang && !document.querySelector('script[src="/lang.js"]')) {
+  if (!own && !window.__mkaLang && !document.querySelector('script[src="/lang.js"]')) {
     var ls = document.createElement('script'); ls.src = '/lang.js'; ls.defer = true;
     (document.head || document.documentElement).appendChild(ls);
   }

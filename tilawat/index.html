@@ -15,7 +15,7 @@ video{width:100%}
 button{background:var(--accent);color:var(--bg)}button:disabled{opacity:.4}
 html[lang=en] body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.7}html[lang=en] .q{direction:rtl}ol.steps{padding-inline-start:1.4rem;margin:.4rem 0}.tabs{display:flex;gap:.4rem}.tabs button{opacity:.55;margin:.4rem 0}.tabs button.on{opacity:1}input[type=checkbox]{width:auto;margin:0 .5rem}.row{display:flex;align-items:center}.hint{font-size:.95rem;opacity:.9}
 </style></head><body>
-<p id="lsw" style="text-align:end;margin:0"><a href="#" id="lswa" style="display:inline-block;border:1px solid var(--accent);border-radius:999px;padding:0 .9rem;text-decoration:none;color:var(--accent);font-family:system-ui,sans-serif;line-height:1.9"></a></p><h1 id="h1">قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں</h1>
+<h1 id="h1">قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں</h1>
 <input id="name" placeholder="آپ کا نام">
 <select id="sur" aria-label="سورت"></select>
 <select id="sel" aria-label="آیت"></select>
@@ -53,7 +53,7 @@ const BRAND_URL="https://mansoorkhanacademy.github.io/courses/"+(LANG==="en"?"en
 const T=({
 ur:{title:"قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں",h1:"قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں",name:"آپ کا نام",sur:"سورت",sel:"آیت",
 t1:"۱۔ سنیں اور مشق کریں",t2:"۲۔ تیار ہوں تو ریکارڈ کریں",t3:"۳۔ استاد کو بھیجیں",rec:"ریکارڈ شروع کریں",rec2:"دوبارہ ریکارڈ کریں",stop:"ریکارڈ روکیں",
-send:"واٹس ایپ پر بھیجیں",next:"اگلی آیت",cr:"متن: Tanzil، بذریعہ alquran.cloud۔ تلاوت: قاری حصری، بذریعہ everyayah.com",ver:"ورژن 9",
+send:"واٹس ایپ پر بھیجیں",next:"اگلی آیت",cr:"متن: Tanzil، بذریعہ alquran.cloud۔ تلاوت: قاری حصری، بذریعہ everyayah.com",ver:"ورژن 10",
 ayah:"آیت",tabP:"سنیں اور مشق کریں",tabR:"ریکارڈ کریں اور بھیجیں",pinfo:"<ol class=\"steps\"><li>قاری کی تلاوت سنیں۔</li><li>اسی انداز میں خود پڑھنے کی کوشش کریں۔ «خود بخود دہرانا» آن ہو تو آیت بار بار چلتی رہے گی۔</li><li>مشکل لفظ ہو تو آہستہ رفتار سے سنیں۔</li><li>جب آپ کو لگے کہ آپ استاد کی طرح بالکل ٹھیک پڑھ رہے ہیں، تو «ریکارڈ کریں اور بھیجیں» میں جا کر ویڈیو بنائیں۔</li></ol>",rinfo:"ریکارڈ کرنے سے پہلے آیت کی چند بار مشق کر لیں۔ ویڈیو میں پہلے قاری کی تلاوت اور پھر آپ کی تلاوت آئے گی، تاکہ استاد دونوں کا فرق سن سکیں۔ ابھی مشق باقی ہو تو «سنیں اور مشق کریں» میں واپس جائیں۔",goRec:"ریکارڈنگ پر جائیں",rep:"آیت بار بار چلتی رہے",slow:"آہستہ رفتار (0.75)",normal:"عام رفتار",heard:n=>`آپ یہ آیت ${n} بار سن چکے ہیں`,brand:"یہ ویڈیو منصور خان اکیڈمی کے تجوید کورس سے بنائی گئی ہے",loadS:"سورت لوڈ ہو رہی ہے…",errS:"سورت لوڈ نہیں ہوئی۔ انٹرنیٹ چیک کر کے صفحہ reload کریں۔",errL:"سورتوں کی فہرست لوڈ نہیں ہوئی۔ صفحہ reload کریں۔",
 errA:"قاری کی آڈیو نہیں چلی۔ انٹرنیٹ چیک کریں۔",errChrome:"Chrome اپڈیٹ کریں اور انٹرنیٹ چیک کریں",errQ:"قاری کی آڈیو نہیں ملی",
 reciter:"قاری کی تلاوت",student:"طالب علم: ",who:"طالب",making:"ویڈیو بن رہی ہے، یہ صفحہ کھلا رکھیں…",ready:"ویڈیو دیکھ لیں، پھر بھیجیں۔",failV:"ویڈیو نہیں بنی: ",
@@ -61,7 +61,7 @@ recording:"ریکارڈ ہو رہا ہے…",mic:"مائیک کی اجازت د�
 msg:(s,n,t)=>`السلام علیکم استاد صاحب، ${s}، آیت ${n}:\n${t}\n براہِ کرم تلاوت چیک کر دیں۔\n${BRAND_URL}`},
 en:{title:"Quran Recitation Practice: Listen, Recite, Send to Your Teacher",h1:"Quran recitation practice: listen, recite, send to your teacher",name:"Your name",sur:"Surah",sel:"Verse",
 t1:"1. Listen and practise",t2:"2. Record when you are ready",t3:"3. Send it to your teacher",rec:"Start recording",rec2:"Record again",stop:"Stop recording",
-send:"Send on WhatsApp",next:"Next verse",cr:"Text: Tanzil, via alquran.cloud. Recitation: Qari Husary, via everyayah.com",ver:"Version 9",
+send:"Send on WhatsApp",next:"Next verse",cr:"Text: Tanzil, via alquran.cloud. Recitation: Qari Husary, via everyayah.com",ver:"Version 10",
 ayah:"Verse",tabP:"Listen and practise",tabR:"Record and send",pinfo:"<ol class=\"steps\"><li>Listen to the reciter.</li><li>Try to recite it the same way yourself. With \"Repeat automatically\" on, the verse keeps playing again and again.</li><li>For a difficult word, listen at the slow speed.</li><li>When you feel you are reciting exactly as your teacher would, go to \"Record and send\" and make your video.</li></ol>",rinfo:"Practise the verse a few times before you record. The video plays the reciter first and then your recitation, so your teacher can hear the difference. If you still need practice, go back to \"Listen and practise\".",goRec:"Go to recording",rep:"Repeat automatically",slow:"Slow (0.75)",normal:"Normal speed",heard:n=>`You have listened to this verse ${n} time${n==1?"":"s"}`,brand:"This video was made with the Tajweed course of Mansoor Khan Academy",loadS:"Loading the surah…",errS:"The surah did not load. Check your internet and reload the page.",errL:"The list of surahs did not load. Reload the page.",
 errA:"The reciter's audio did not play. Check your internet.",errChrome:"Update Chrome and check your internet",errQ:"The reciter's audio was not found",
 reciter:"Reciter",student:"Student: ",who:"student",making:"Making the video. Keep this page open…",ready:"Watch the video, then send it.",failV:"The video could not be made: ",
@@ -84,7 +84,7 @@ function updc(){$("repc").textContent=rc?T.heard(rc):""}
 set("h1","h1");set("t1","t1");set("t2","t2");set("t3","t3");set("rec","rec");set("send","send");set("next","next");
 $("name").placeholder=T.name;$("sur").setAttribute("aria-label",T.sur);$("sel").setAttribute("aria-label",T.sel);
 $("cr").textContent=T.cr;$("ver").textContent=T.ver;
-if(window.parent!==window){$("lsw").hidden=true}else{const a=$("lswa"),o=LANG==="en"?"ur":"en";a.textContent=LANG==="en"?"اردو":"English";a.lang=o;a.onclick=e=>{e.preventDefault();try{localStorage.setItem("lang",o)}catch(x){}location.search="?lang="+o}}}
+window.mkaSwitch=function(l){try{localStorage.setItem("lang",l)}catch(x){}if(window.parent!==window){try{var a=parent.document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){parent.location.href=a.href;return}}catch(x){}}location.search="?lang="+l};}
 
 try{$("name").value=localStorage.getItem("name")||""}catch(e){}
 $("name").onchange=()=>{try{localStorage.setItem("name",$("name").value)}catch(e){}};
