@@ -14,9 +14,11 @@ audio{padding:0;border:0}
 video{width:100%}
 button{background:var(--accent);color:var(--bg)}button:disabled{opacity:.4}
 html[lang=en] body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.7}html[lang=en] .q{direction:rtl}#t1,#t2{display:none}.two{display:flex;gap:.4rem}.two select{flex:1;min-width:0}@media(max-width:600px){body{padding:.5rem .7rem;line-height:1.8;font-size:15px}h1{font-size:1.05rem;margin:.1rem 0 .2rem;line-height:1.8}input,select,button{padding:.3rem .5rem;margin:.2rem 0;font-size:15px}.q{font-size:1.55rem;line-height:2.1;padding:.3rem 0;margin:.2rem 0}p{margin:.25rem 0}.hint{font-size:.9rem;line-height:1.75}ol.steps{margin:.2rem 0;padding-inline-start:1.2rem}ol.steps li{margin:0}audio{height:40px}#status:not(:empty){padding:.4rem .6rem;line-height:1.7}}#status:not(:empty){padding:.6rem .8rem;border:1px solid var(--accent);border-radius:10px;line-height:1.9}#status.go{background:var(--accent);color:var(--bg);font-weight:bold}ol.steps{padding-inline-start:1.4rem;margin:.4rem 0}.tabs{display:flex;gap:.4rem}.tabs button{opacity:.55;margin:.4rem 0}.tabs button.on{opacity:1}input[type=checkbox]{width:auto;margin:0 .5rem}.row{display:flex;align-items:center}.hint{font-size:.95rem;opacity:.9}
-</style></head><body>
+</style><meta property="og:title" content="تجوید کورس | منصور خان اکیڈمی"><meta property="og:description" content="قاری کو سنیں، خود پڑھیں اور ویڈیو اپنے استاد کو بھیجیں۔"><meta property="og:image" content="https://mansoorkhanacademy.github.io/og-image.png">
+</head><body>
 <h1 id="h1">قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں</h1>
 <details id="help" open><summary id="helpsum" style="cursor:pointer;color:var(--accent)"></summary><p id="pinfo" class="hint"></p><p id="rinfo" class="hint" hidden></p></details>
+<details id="about-course"><summary id="about-sum" style="cursor:pointer;color:var(--accent)"></summary><div id="about-body" class="hint"></div><button id="share-course" type="button"></button></details>
 <div class="two"><select id="sur" aria-label="سورت"></select>
 <select id="sel" aria-label="آیت"></select></div>
 <p id="bism"></p>
@@ -306,4 +308,24 @@ $("send").onclick=async()=>{
     say(T.dl);
   }
 };
-</script></body></html>
+</script><script>
+(function(){
+var en=typeof LANG!=="undefined"&&LANG==="en";
+var url="https://mansoorkhanacademy.github.io/courses/"+(en?"en/":"")+"tajweed/";
+var A=en?{sum:"About this course",btn:"Share this course",
+title:"Tajweed Course | Mansoor Khan Academy",
+text:"Free Quran recitation practice: listen to the reciter, recite, and send the video to your teacher.",
+body:"<p><b>What:</b> Tajweed lessons and recitation practice. You listen, recite, and send one video to your teacher.</p><p><b>Why:</b> so students who cannot sit with a teacher every day can practise at home and still be corrected.</p><p><b>Made by:</b> Mansoor Khan, Mansoor Khan Academy, Dargai, Malakand.</p><p>This course supports a teacher and does not replace one.</p>"}
+:{sum:"تعارف: یہ کیا ہے اور کس نے بنایا؟",btn:"کورس دوسروں کے ساتھ شیئر کریں",
+title:"تجوید کورس | منصور خان اکیڈمی",
+text:"مفت قرآنی مشق: قاری کو سنیں، خود پڑھیں اور ویڈیو اپنے استاد کو بھیجیں۔",
+body:"<p><b>کیا ہے:</b> تجوید کے اسباق اور تلاوت کی مشق۔ آپ سنتے ہیں، پڑھتے ہیں اور ایک ویڈیو استاد کو بھیجتے ہیں۔</p><p><b>کیوں:</b> تاکہ جو طالب علم ہر روز استاد کے پاس نہیں بیٹھ سکتے، وہ گھر پر مشق کریں اور اصلاح لیں۔</p><p><b>کس نے بنایا:</b> منصور خان، منصور خان اکیڈمی، درگئی، ملاکنڈ۔</p><p>یہ استاد کا بدل نہیں، اس کا مددگار ہے۔</p>"};
+var $$=function(i){return document.getElementById(i)};
+$$("about-sum").textContent=A.sum;$$("about-body").innerHTML=A.body;$$("share-course").textContent=A.btn;
+$$("share-course").onclick=function(){
+  if(navigator.share) navigator.share({title:A.title,text:A.text,url:url}).catch(function(){});
+  else location.href="https://wa.me/?text="+encodeURIComponent(A.text+"\n"+url);
+};
+})();
+</script>
+</body></html>
