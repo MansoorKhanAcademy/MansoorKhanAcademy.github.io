@@ -37,6 +37,7 @@ html[lang=en] body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-se
 <input id="name" placeholder="آپ کا نام">
 <label class="row"><input type="checkbox" id="lead" checked><span id="leadlbl"></span></label>
 <button id="rec">ریکارڈ شروع کریں</button>
+<button id="more" hidden></button>
 <canvas id="cv" width="720" height="720" hidden></canvas>
 <video id="mine" controls playsinline hidden></video>
 <p id="t3">۳۔ استاد کو بھیجیں</p>
@@ -55,7 +56,7 @@ const BRAND_URL="https://mansoorkhanacademy.github.io/courses/"+(LANG==="en"?"en
 const T=({
 ur:{title:"قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں",h1:"قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں",name:"آپ کا نام",sur:"سورت",sel:"آیت",
 t1:"۱۔ سنیں اور مشق کریں",t2:"۲۔ تیار ہوں تو ریکارڈ کریں",t3:"۳۔ استاد کو بھیجیں",rec:"ریکارڈ شروع کریں",rec2:"دوبارہ ریکارڈ کریں",stop:"ریکارڈ روکیں",
-send:"واٹس ایپ پر بھیجیں",next:"اگلی آیت",cr:"متن: Tanzil، بذریعہ alquran.cloud۔ تلاوت: قاری حصری، بذریعہ everyayah.com",ver:"ورژن 13",
+send:"واٹس ایپ پر بھیجیں",next:"اگلی آیت",cr:"متن: Tanzil، بذریعہ alquran.cloud۔ تلاوت: قاری حصری، بذریعہ everyayah.com",ver:"ورژن 14",
 ayah:"آیت",tabP:"سنیں اور مشق کریں",tabR:"ریکارڈ کریں اور بھیجیں",pinfo:"<ol class=\"steps\"><li>قاری کی تلاوت سنیں۔</li><li>اسی انداز میں خود پڑھنے کی کوشش کریں۔ «خود بخود دہرانا» آن ہو تو آیت بار بار چلتی رہے گی۔</li><li>مشکل لفظ ہو تو آہستہ رفتار سے سنیں۔</li><li>جب آپ کو لگے کہ آپ استاد کی طرح بالکل ٹھیک پڑھ رہے ہیں، تو «ریکارڈ کریں اور بھیجیں» میں جا کر ویڈیو بنائیں۔</li></ol>",rinfo:"<ol class=\"steps\"><li>«ریکارڈ شروع کریں» دبائیں۔</li><li>ابھی صرف سنیں۔ قاری پڑھ رہے ہوں گے۔</li><li>قاری کے ختم کرتے ہی ایک آواز آئے گی اور لکھا آئے گا «اب آپ پڑھیں»۔ تب آپ آیت پڑھیں۔</li><li>پڑھ کر «ریکارڈ روکیں» دبائیں۔</li><li>ویڈیو بن جائے تو «واٹس ایپ پر بھیجیں» دبا کر اپنے استاد کو بھیجیں۔</li></ol>",goRec:"ریکارڈنگ پر جائیں",rep:"آیت بار بار چلتی رہے",slow:"آہستہ رفتار (0.75)",normal:"عام رفتار",lead:"ریکارڈنگ سے پہلے قاری کی تلاوت سنائیں",leadMsg:"🎧 ابھی صرف سنیں۔ قاری پڑھ رہے ہیں۔ ان کے ختم ہونے پر آپ کو بتایا جائے گا کہ اب آپ پڑھیں۔",heard:n=>`آپ یہ آیت ${n} بار سن چکے ہیں`,brand:"یہ ویڈیو منصور خان اکیڈمی کے تجوید کورس سے بنائی گئی ہے",loadS:"سورت لوڈ ہو رہی ہے…",errS:"سورت لوڈ نہیں ہوئی۔ انٹرنیٹ چیک کر کے صفحہ reload کریں۔",errL:"سورتوں کی فہرست لوڈ نہیں ہوئی۔ صفحہ reload کریں۔",
 errA:"قاری کی آڈیو نہیں چلی۔ انٹرنیٹ چیک کریں۔",errChrome:"Chrome اپڈیٹ کریں اور انٹرنیٹ چیک کریں",errQ:"قاری کی آڈیو نہیں ملی",
 reciter:"قاری کی تلاوت",student:"طالب علم: ",who:"طالب",making:"ویڈیو بن رہی ہے، یہ صفحہ کھلا رکھیں…",ready:"✅ ریکارڈنگ بند ہو گئی۔ ویڈیو دیکھ لیں۔ ٹھیک ہو تو نیچے «واٹس ایپ پر بھیجیں» دبا کر اپنے استاد کو بھیجیں۔ ٹھیک نہ لگے تو «دوبارہ ریکارڈ کریں» دبائیں۔",failV:"ویڈیو نہیں بنی: ",
@@ -63,7 +64,7 @@ recording:"🎙️ اب آپ پڑھیں۔ ریکارڈنگ ہو رہی ہے۔ پ
 msg:(s,n,t)=>`السلام علیکم استاد صاحب، ${s}، آیت ${n}:\n${t}\n براہِ کرم تلاوت چیک کر دیں۔\n${BRAND_URL}`},
 en:{title:"Quran Recitation Practice: Listen, Recite, Send to Your Teacher",h1:"Quran recitation practice: listen, recite, send to your teacher",name:"Your name",sur:"Surah",sel:"Verse",
 t1:"1. Listen and practise",t2:"2. Record when you are ready",t3:"3. Send it to your teacher",rec:"Start recording",rec2:"Record again",stop:"Stop recording",
-send:"Send on WhatsApp",next:"Next verse",cr:"Text: Tanzil, via alquran.cloud. Recitation: Qari Husary, via everyayah.com",ver:"Version 13",
+send:"Send on WhatsApp",next:"Next verse",cr:"Text: Tanzil, via alquran.cloud. Recitation: Qari Husary, via everyayah.com",ver:"Version 14",
 ayah:"Verse",tabP:"Listen and practise",tabR:"Record and send",pinfo:"<ol class=\"steps\"><li>Listen to the reciter.</li><li>Try to recite it the same way yourself. With \"Repeat automatically\" on, the verse keeps playing again and again.</li><li>For a difficult word, listen at the slow speed.</li><li>When you feel you are reciting exactly as your teacher would, go to \"Record and send\" and make your video.</li></ol>",rinfo:"<ol class=\"steps\"><li>Press \"Start recording\".</li><li>For now, just listen. The reciter is reading.</li><li>When the reciter finishes, you will hear a beep and see \"Now recite\". Then recite the verse.</li><li>When you are done, press \"Stop recording\".</li><li>When the video is ready, press \"Send on WhatsApp\" to send it to your teacher.</li></ol>",goRec:"Go to recording",rep:"Repeat automatically",slow:"Slow (0.75)",normal:"Normal speed",lead:"Play the reciter before recording",leadMsg:"🎧 Just listen for now. The reciter is reading. You will be told when it is your turn.",heard:n=>`You have listened to this verse ${n} time${n==1?"":"s"}`,brand:"This video was made with the Tajweed course of Mansoor Khan Academy",loadS:"Loading the surah…",errS:"The surah did not load. Check your internet and reload the page.",errL:"The list of surahs did not load. Reload the page.",
 errA:"The reciter's audio did not play. Check your internet.",errChrome:"Update Chrome and check your internet",errQ:"The reciter's audio was not found",
 reciter:"Reciter",student:"Student: ",who:"student",making:"Making the video. Keep this page open…",ready:"✅ Recording stopped. Watch the video. If it is good, press \"Send on WhatsApp\" below to send it to your teacher. If not, press \"Record again\".",failV:"The video could not be made: ",
@@ -186,18 +187,23 @@ function outro(logo){
   g.direction="ltr";g.fillStyle="#4fbfa8";g.font="24px system-ui,sans-serif";
   g.fillText(BRAND_URL.replace("https://",""),360,340+ls.length*lh+50);
 }
-async function makeVideo(blob,who){
+async function makeVideo(segs,who){
   if(!window.VideoEncoder||!window.AudioEncoder||!window.Mp4Muxer) throw Error(T.errChrome);
-  const text=AYAT[+$("sel").value], R=48000;
+  const text=segs.map(x=>AYAT[x.i]).join(" "), R=48000;
   await document.fonts.load("52px 'Amiri Quran'",text);await document.fonts.load("38px 'Noto Nastaliq Urdu'",T.brand);const logo=await loadLogo();
-  const res=await fetch($("qari").src);
-  if(!res.ok) throw Error(T.errQ);
-  const dec=new OfflineAudioContext(1,1,R);
-  const q=trim(dec,await dec.decodeAudioData(await res.arrayBuffer()));
-  const me=trim(dec,await dec.decodeAudioData(await blob.arrayBuffer()));
-  const t1=q.duration+0.1, speechEnd=t1+me.duration+0.5, total=speechEnd+3;
+  const dec=new OfflineAudioContext(1,1,R), clips=[], parts=[];
+  let t=0;
+  for(const g of segs){
+    const res=await fetch(`https://everyayah.com/data/Husary_128kbps/${pad(S)}${pad(g.i+1)}.mp3`);
+    if(!res.ok) throw Error(T.errQ);
+    const q=trim(dec,await dec.decodeAudioData(await res.arrayBuffer()));
+    const me=trim(dec,await dec.decodeAudioData(await g.blob.arrayBuffer()));
+    clips.push([q,t]); parts.push({from:t,i:g.i,label:T.reciter}); t+=q.duration+0.1;
+    clips.push([me,t]); parts.push({from:t,i:g.i,label:T.student+who}); t+=me.duration+0.5;
+  }
+  const speechEnd=t, total=speechEnd+3;
   const mix=new OfflineAudioContext(1,Math.ceil(total*R),R);
-  for(const [buf,at] of [[q,0],[me,t1]]){
+  for(const [buf,at] of clips){
     const n=mix.createBufferSource();n.buffer=buf;n.connect(mix.destination);n.start(at);
   }
   const pcm=(await mix.startRendering()).getChannelData(0);
@@ -220,7 +226,7 @@ async function makeVideo(blob,who){
   }
   const frames=Math.ceil(total*10);
   for(let i=0;i<frames&&!failed;i++){
-    if(i/10>=speechEnd) outro(logo); else draw(i/10<t1?T.reciter:T.student+who,text);
+    if(i/10>=speechEnd) outro(logo); else { const c=parts.filter(x=>x.from<=i/10).pop(); $("sel").value=c.i; draw(c.label,AYAT[c.i]); }
     const f=new VideoFrame($("cv"),{timestamp:i*100000,duration:100000});
     venc.encode(f,{keyFrame:i%20===0});f.close();
     if(venc.encodeQueueSize>10) await new Promise(r=>setTimeout(r,20));
@@ -228,50 +234,71 @@ async function makeVideo(blob,who){
   await venc.flush();await aenc.flush();
   if(failed) throw failed;
   mux.finalize();venc.close();aenc.close();
-  return new File([target.buffer],`${who}-surah-${S}-ayat-${+$("sel").value+1}.mp4`,{type:"video/mp4"});
+  return new File([target.buffer],`${who}-surah-${S}-ayat-${segs[0].i+1}-${segs[segs.length-1].i+1}.mp4`,{type:"video/mp4"});
 }
 function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.25);try{navigator.vibrate&&navigator.vibrate(200)}catch(x){}return new Promise(r=>setTimeout(()=>{try{c.close()}catch(x){}r()},450))}catch(e){return Promise.resolve()}}
+const MAX=5;
+let phase="idle", segs=[], parts=[], stream=null, sent=null;
+const moreText=()=>LANG==="en"?"Next verse (same video)":"اگلی آیت (اسی ویڈیو میں)";
+function buttons(){
+  $("more").textContent=moreText();
+  $("more").hidden=!(phase==="rec"&&segs.length<MAX-1&&+$("sel").value+1<AYAT.length);
+  $("rec").disabled=phase==="busy";
+}
+const stopRec=()=>new Promise(r=>{mr.onstop=()=>r({i:+$("sel").value,blob:new Blob(parts)});mr.stop()});
+async function turn(){
+  if($("lead").checked){
+    const a=$("qari");
+    phase="lead"; leading=true; buttons(); $("rec").textContent=T.stop; say(T.leadMsg);
+    const ok=await new Promise(res=>{
+      const end=()=>res(true);
+      leadCancel=()=>{a.removeEventListener("ended",end);a.pause();res(false)};
+      a.addEventListener("ended",end,{once:true});
+      a.pause();a.currentTime=0;a.playbackRate=1;
+      a.play().catch(end);
+    });
+    leading=false;leadCancel=null;a.playbackRate=+$("spd").value;
+    if(!ok) return finish();
+    phase="busy"; buttons(); say(T.recording); await beep();
+  }
+  parts=[]; mr=new MediaRecorder(stream);
+  mr.ondataavailable=e=>parts.push(e.data);
+  mr.start(); phase="rec"; buttons();
+  $("rec").textContent=T.stop; say(T.recording); $("status").className="go";
+}
+async function finish(){
+  stream.getTracks().forEach(t=>t.stop());
+  if(!segs.length){phase="idle";buttons();$("rec").textContent=T.rec;$("sel").disabled=$("sur").disabled=false;say("");return}
+  phase="busy"; buttons(); $("rec").textContent=T.rec2; $("mine").hidden=false; say(T.making);
+  const list=segs.map(x=>x.i), last=list[list.length-1];
+  try{
+    file=await makeVideo(segs,$("name").value.trim()||T.who);
+    sent={n:list.length>1?(list[0]+1)+"-"+(last+1):last+1, t:list.map(i=>AYAT[i]).join(" ۝ ")};
+    $("mine").src=URL.createObjectURL(file); $("send").disabled=false; say(T.ready);
+  }catch(e){say(T.failV+e.message);}
+  $("sel").value=last; phase="idle"; buttons(); $("sel").disabled=$("sur").disabled=false;
+}
 $("rec").onclick=async()=>{
-  if(leadCancel){leadCancel();return}
-  if(mr?.state==="recording") return mr.stop();
+  if(phase==="lead") return leadCancel();
+  if(phase==="rec"){phase="busy";buttons();segs.push(await stopRec());return finish();}
+  if(phase!=="idle") return;
+  phase="busy"; buttons();
   try{
     $("qari").pause();
-    const st=await navigator.mediaDevices.getUserMedia({audio:true}), parts=[];
-    mr=new MediaRecorder(st);
-    mr.ondataavailable=e=>parts.push(e.data);
-    mr.onstop=async()=>{
-      st.getTracks().forEach(t=>t.stop());
-      $("rec").textContent=T.rec2; $("sel").disabled=false;
-      const who=$("name").value.trim()||T.who;
-      $("rec").disabled=$("sel").disabled=$("sur").disabled=true; $("mine").hidden=false;
-      say(T.making);
-      try{
-        file=await makeVideo(new Blob(parts),who);
-        $("mine").src=URL.createObjectURL(file); $("send").disabled=false;
-        say(T.ready);
-      }catch(e){say(T.failV+e.message);}
-      $("rec").disabled=$("sel").disabled=$("sur").disabled=false;
-    };
-    file=null; $("send").disabled=true; $("sel").disabled=$("sur").disabled=true;
-    if($("lead").checked){
-      const a=$("qari");
-      leading=true; $("rec").textContent=T.stop; say(T.leadMsg);
-      const ok=await new Promise(res=>{
-        leadCancel=()=>{a.pause();res(false)};
-        a.addEventListener("ended",()=>res(true),{once:true});
-        a.pause();a.currentTime=0;a.playbackRate=1;
-        a.play().catch(()=>res(true));
-      });
-      leading=false;leadCancel=null;a.playbackRate=+$("spd").value;
-      if(ok){say(T.recording);$("status").className="go";$("rec").disabled=true;await beep();$("rec").disabled=false;}
-      if(!ok){st.getTracks().forEach(t=>t.stop());$("rec").textContent=T.rec;$("sel").disabled=$("sur").disabled=false;say("");return}
-    }
-    mr.start();
-    $("rec").textContent=T.stop; say(T.recording);$("status").className="go";
-  }catch(e){say(T.mic);}
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    segs=[]; file=null; $("send").disabled=true; $("mine").hidden=true;
+    $("sel").disabled=$("sur").disabled=true;
+    await turn();
+  }catch(e){stream?.getTracks().forEach(t=>t.stop());phase="idle";buttons();$("sel").disabled=$("sur").disabled=false;say(T.mic);}
+};
+$("more").onclick=async()=>{
+  if(phase!=="rec"||$("more").hidden) return;
+  phase="busy"; buttons(); segs.push(await stopRec());
+  $("sel").value=+$("sel").value+1; show();
+  try{await turn();}catch(e){finish();}
 };
 $("send").onclick=async()=>{
-  const data={files:[file],text:T.msg(SUR,+$("sel").value+1,AYAT[+$("sel").value])};
+  const data={files:[file],text:T.msg(SUR,sent.n,sent.t)};
   if(navigator.canShare?.(data)){
     try{await navigator.share(data);}catch(e){if(e.name!=="AbortError") say(T.failS+e.message);}
   }else{
