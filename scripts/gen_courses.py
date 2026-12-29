@@ -10,18 +10,8 @@ OG = SITE + "/og-image.png"
 E = lambda s: html.escape(s, quote=True)
 J = lambda d: '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
 
-CATS = {
- "islamic": dict(ur="دینی کورسز", en="Islamic Courses", em="🕌",
-   ur_d="قرآن اور دینی علم کے مفت کورس، مشق کے ساتھ۔", en_d="Free Quran and Islamic learning courses with practice."),
- "social-media": dict(ur="سوشل میڈیا", en="Social Media", em="📱",
-   ur_d="یوٹیوب اور ٹک ٹاک پر مواد بنانا سیکھیں، عملی ٹاسک کے ساتھ۔", en_d="Learn to make content for YouTube and TikTok with hands-on tasks."),
- "online-earning": dict(ur="آن لائن ہنر اور کمائی", en="Online Skills and Earning", em="💼",
-   ur_d="ایفلیٹ مارکیٹنگ اور آن لائن کام کے بنیادی ہنر۔", en_d="Affiliate marketing and basic skills for working online."),
- "ai-tech": dict(ur="اے آئی اور ٹیک", en="AI and Tech", em="🤖",
-   ur_d="اے آئی ٹولز کو اپنے کام میں استعمال کرنا سیکھیں۔", en_d="Learn to use AI tools in your own work."),
- "business": dict(ur="بزنس", en="Business", em="📈",
-   ur_d="سیلز، مارکیٹنگ اور مینجمنٹ کے عملی کورس۔", en_d="Practical courses in sales, marketing and management."),
-}
+CATS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+    "..", "courses", "_data", "_categories.json"), encoding="utf-8"))
 
 NOEARN_UR = "کمائی کا کوئی وعدہ نہیں۔ یہ کورس ہنر اور عادت بنانے کے لیے ہے۔ نتیجہ آپ کی محنت اور بہت سی دوسری باتوں پر منحصر ہے۔"
 NOEARN_EN = "No promise of earnings. This course is about building a skill and a habit. Results depend on your effort and many other factors."
@@ -156,6 +146,10 @@ summary h3{display:inline;font-size:1.05rem;font-weight:normal;margin:0}
 pre.pr{white-space:pre-wrap;border:1px solid var(--line);border-radius:10px;padding:.6rem;font-family:ui-monospace,Menlo,monospace;font-size:.85rem;line-height:1.6;text-align:left}
 """
 
+def catalog():
+    if os.path.isfile("scripts/gen_catalog.py"):
+        import subprocess; subprocess.run([sys.executable, "scripts/gen_catalog.py"], check=True)
+
 def main():
     if not os.path.isdir("courses"): sys.exit("repo root mein chalaiye (courses/ nahi mila)")
     pages = {}
@@ -174,4 +168,4 @@ def main():
         open("courses/style.css", "w", encoding="utf-8").write(css.rstrip("\n") + "\n" + CSS_ADD)
     print("pages written:", len(pages))
     for p in sorted(pages): print(" ", p)
-if __name__ == "__main__": main()
+if __name__ == "__main__": main(); catalog()
