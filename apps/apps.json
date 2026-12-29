@@ -1,7 +1,7 @@
 {
  "publisher": "Mansoor Khan Academy",
  "website": "https://mansoorkhanacademy.github.io/",
- "updated": "2026-12-17",
+ "updated": "2026-12-29",
  "apps": [
   {
    "name": "AI Video Studio",
@@ -26,6 +26,18 @@
    "github": "https://github.com/MansoorKhanAcademy/app-releases/releases/tag/invoice-stock-khata-v1.1.2",
    "privacyPolicy": "https://mansoorkhanacademy.github.io/apps/invoice-stock-khata/privacy-policy/",
    "icon": "https://mansoorkhanacademy.github.io/apps/invoice-stock-khata/icon.png"
+  },
+  {
+   "name": "Mansoor Khan Academy",
+   "package": "com.mkhanacademy.mansoorkhanacademy",
+   "platform": "Android",
+   "price": "Free",
+   "description": "Free courses, online tools, apps and more from Mansoor Khan Academy.",
+   "category": "Education",
+   "googlePlay": "",
+   "github": "https://github.com/MansoorKhanAcademy/app-releases/releases/tag/mansoor-khan-academy-v1.0.0",
+   "privacyPolicy": "https://mansoorkhanacademy.github.io/apps/mansoor-khan-academy/privacy-policy/",
+   "icon": "https://mansoorkhanacademy.github.io/apps/mansoor-khan-academy/icon.png"
   },
   {
    "name": "Tip Calculator",
