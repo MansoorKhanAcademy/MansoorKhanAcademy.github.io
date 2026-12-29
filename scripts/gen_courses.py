@@ -27,108 +27,21 @@ NOEARN_UR = "کمائی کا کوئی وعدہ نہیں۔ یہ کورس ہنر �
 NOEARN_EN = "No promise of earnings. This course is about building a skill and a habit. Results depend on your effort and many other factors."
 
 # ---------- course data ----------
-COURSES = [
- dict(slug="tajweed", cat="islamic", custom=True,
-      path_ur="courses/tajweed/", path_en="courses/en/tajweed/",
-      ur=dict(title="تجوید کورس", desc="تجوید کے بنیادی قواعد، چھ اسباق، تلاوت کی مشق اور استاد سے اصلاح۔ مفت۔"),
-      en=dict(title="Tajweed Course", desc="The basic rules of Tajweed in six lessons, recitation practice and teacher correction. Free.")),
-]
-
-def dayrow(a,b,c,d,e,f): return dict(ur=(a,b,c), en=(d,e,f))
-WEEKS = [
- (("ہفتہ ۱: بنیاد","Week 1: Foundation"), [
-  dayrow("موضوع چنیں","تین ایسے موضوع لکھیں جن پر آپ 30 ویڈیوز بنا سکیں۔ ان میں سے وہ چنیں جو آپ کو سب سے بہتر آتا ہو یا پسند ہو۔","چنے ہوئے موضوع والے نوٹ کا اسکرین شاٹ۔",
-         "Choose your topic","Write down 3 topics you could make 30 videos about. Pick the one you know best or enjoy most.","A screenshot of your note with the chosen topic."),
-  dayrow("چینل بنائیں","واضح نام، پروفائل تصویر اور ایک سطر کی تفصیل کے ساتھ یوٹیوب چینل بنائیں، جس میں لکھا ہو کہ دیکھنے والوں کو کیا ملے گا۔","چینل کا لنک۔",
-         "Create your channel","Create a YouTube channel with a clear name, a profile picture and a one-line description of what viewers will get.","The link to your channel."),
-  dayrow("پانچ شارٹس کا مطالعہ","اپنے موضوع کی پانچ شارٹس دیکھیں۔ ہر ایک کے پہلے 2 سیکنڈ میں کیا ہوتا ہے اور آپ نے دیکھنا کیوں جاری رکھا، لکھیں۔ نقل نہ کریں، انداز سمجھیں۔","پانچوں ویڈیوز پر آپ کے نوٹس۔",
-         "Study five Shorts","Watch five Shorts in your topic. For each, write what happens in the first 2 seconds and why you kept watching. Do not copy; learn the pattern.","Your notes on the five videos."),
-  dayrow("شارٹس کا فارمیٹ سمجھیں","شارٹس کے بارے میں یوٹیوب کا سرکاری ہیلپ صفحہ پڑھیں۔ پانچ باتیں اپنے الفاظ میں لکھیں، جیسے عمودی فارمیٹ، دورانیہ، اپ لوڈ کا طریقہ۔","آپ کی لکھی پانچ باتیں۔",
-         "Learn the Shorts format","Read YouTube's official help page about Shorts. Write five facts in your own words, such as the vertical format, the length limit and how to upload.","Your five facts."),
-  dayrow("اے آئی سے آئیڈیاز لیں","اے آئی سے 10 آئیڈیاز مانگیں (نیچے پرامپٹ ہے)۔ ہر آئیڈیا خود جانچیں، غلط یا بور ہٹا دیں اور 3 رکھیں۔","آپ کے 3 آئیڈیاز اور ہر ایک کے چننے کی ایک سطر۔",
-         "Get ideas with AI","Ask AI for 10 video ideas (the prompt is below). Check each idea yourself, remove what is wrong or boring and keep three.","Your three ideas and one line on why you chose each."),
-  dayrow("پہلی اسکرپٹ لکھیں","تین حصوں کی اسکرپٹ لکھیں: ہُک (پہلے 2 سیکنڈ)، اصل بات، اختتام۔ اے آئی مشورہ دے سکتا ہے، مگر آخری الفاظ آپ کے اپنے ہوں۔","آپ کی اسکرپٹ۔",
-         "Write your first script","Write a three-part script: hook (first 2 seconds), main point, ending. AI may suggest, but the final words must be yours.","Your script."),
-  dayrow("پہلی ویڈیو تیار کریں","پہلی شارٹ کی ریکارڈنگ کریں۔ فون سیدھا رکھیں، روشنی اچھی ہو اور آواز صاف۔ ابھی شائع نہ کریں۔","کچی ویڈیو کا اسکرین شاٹ یا نجی لنک۔",
-         "Prepare your first video","Record the clips for Short #1. Hold the phone steady, use good light and clear sound. Do not publish yet.","A screenshot or private link of the raw video."),
- ]),
- (("ہفتہ ۲: بنانا اور شائع کرنا","Week 2: Make and publish"), [
-  dayrow("پہلی شارٹ ایڈٹ کریں","خاموشی کاٹیں، کیپشن لگائیں اور ویڈیو مختصر رکھیں۔ کوئی بھی ایڈیٹر چلے گا، AI ویڈیو سٹوڈیو سمیت۔","ایڈٹ شدہ ویڈیو یا نجی لنک۔",
-         "Edit Short #1","Cut the pauses, add captions and keep it short. Any editor works, including AI Video Studio.","The edited video or a private link."),
-  dayrow("عنوان اور تفصیل","اہم لفظ کے ساتھ واضح عنوان اور مختصر تفصیل لکھیں۔ ایسا فریم چنیں جو دلچسپ لگے۔","عنوان اور تفصیل کا متن۔",
-         "Title and description","Write a clear title with the main keyword and a short description. Pick a frame that looks interesting.","The title and description text."),
-  dayrow("پہلی شارٹ شائع کریں","ویڈیو اپ لوڈ کریں۔ صرف وہ مواد استعمال کریں جس کے حقوق آپ کے پاس ہوں (اپنی فوٹیج، اپنی آواز، اجازت شدہ موسیقی)۔","شائع شدہ شارٹ کا لنک۔",
-         "Publish Short #1","Upload it. Use only content you have the rights to: your own footage, your own voice and music you may use.","The link of the published Short."),
-  dayrow("دوسری شارٹ بنائیں","وہی تین حصوں والی اسکرپٹ کسی دوسرے آئیڈیا پر استعمال کریں۔","ویڈیو کا لنک۔",
-         "Make Short #2","Use the same three-part script on another idea.","The video link."),
-  dayrow("پہلے اعداد پڑھیں","یوٹیوب اسٹوڈیو کے اینالیٹکس کھولیں۔ ویوز اور دیکھنے کا اوسط وقت لکھیں۔ صرف ویوز سے فیصلہ نہ کریں۔","پہلی شارٹ کے اینالیٹکس کا اسکرین شاٹ۔",
-         "Read your first numbers","Open the analytics in YouTube Studio. Write down the views and how long people watched. Do not judge by views alone.","A screenshot of the analytics for Short #1."),
-  dayrow("تیسری شارٹ بنائیں","پہلی شارٹ سے صرف ایک چیز بدلیں: ہُک۔","ویڈیو کا لنک۔",
-         "Make Short #3","Change only one thing from #1: the hook.","The video link."),
-  dayrow("دو ہفتے کا جائزہ","لکھیں کہ کون سی ویڈیو سب سے زیادہ دیکھی گئی اور اس میں کیا مختلف تھا۔","3 سے 5 سطریں۔",
-         "Two-week review","Write which video was watched the longest and what was different about it.","Three to five lines."),
- ]),
- (("ہفتہ ۳: بہتری","Week 3: Improve"), [
-  dayrow("لوگ کہاں چھوڑتے ہیں","اینالیٹکس میں وہ لمحہ ڈھونڈیں جہاں دیکھنے والے ویڈیو چھوڑ دیتے ہیں (اگر گراف دستیاب ہو)۔ لکھیں کہ اس وقت ویڈیو میں کیا ہو رہا ہے۔","اسکرین شاٹ اور دو سطریں۔",
-         "Find where people leave","In the analytics, find the moment when viewers leave (if the graph is available). Write what happens in the video at that moment.","A screenshot and two lines."),
-  dayrow("دو ہُک آزمائیں","ایک ہی ویڈیو دو مختلف ہُک کے ساتھ بنائیں اور دونوں شائع کریں (ایک ساتھ یا الگ دنوں میں)۔","دونوں لنک۔",
-         "Test two hooks","Make the same video with two different hooks and publish both, together or on different days.","Both links."),
-  dayrow("سیریز کا منصوبہ","ایک ہی عنوان یا انداز کے تحت 5 ویڈیوز کا منصوبہ بنائیں، جیسے «ٹپ نمبر 1»۔","پانچ ویڈیوز کی فہرست۔",
-         "Plan a series","Plan five videos under one repeating title or format, such as \"Tip #1\".","The list of five videos."),
-  dayrow("سیریز کی پہلی ویڈیو","سیریز کی پہلی ویڈیو بنائیں اور شائع کریں۔","ویڈیو کا لنک۔",
-         "Series video #1","Make and publish the first video of your series.","The video link."),
-  dayrow("کمنٹس کے جواب","اپنی شارٹس کے ہر کمنٹ کا شائستگی سے جواب دیں۔ جو سوال نئی ویڈیو بن سکے اسے نوٹ کریں۔","آپ کے جوابات کا اسکرین شاٹ۔",
-         "Reply to comments","Reply politely to every comment on your Shorts. Note any question that could become a new video.","A screenshot of your replies."),
-  dayrow("سیریز کی دوسری ویڈیو","سیریز کی دوسری ویڈیو بنائیں اور شائع کریں۔","ویڈیو کا لنک۔",
-         "Series video #2","Make and publish the second video of your series.","The video link."),
-  dayrow("تین ہفتے کا جائزہ","لکھیں کہ ان تین ہفتوں میں آپ نے کیا سیکھا اور کون سی عادت بنی۔","3 سے 5 سطریں۔",
-         "Three-week review","Write what you learned in these three weeks and which habit you have built.","Three to five lines."),
- ]),
- (("ہفتہ ۴: آگے بڑھنا","Week 4: Move forward"), [
-  dayrow("ایک نشست میں ریکارڈنگ","ایک ہی نشست میں 3 ویڈیوز ریکارڈ کریں اور ایڈیٹنگ بعد میں کریں۔","تینوں کچی ویڈیوز کی فہرست۔",
-         "Batch recording","Record three videos in one session and edit them later.","A list of the three raw clips."),
-  dayrow("اختتام پر دعوت","ہر ویڈیو کے آخر میں ایک سادہ جملہ رکھیں، جیسے «اگلا حصہ دیکھنے کے لیے فالو کریں»۔ بھیک نہ مانگیں، وجہ دیں۔","اس جملے والی دو ویڈیوز کے لنک۔",
-         "A call to action","End each video with one simple line, such as \"follow for part 2\". Give a reason; do not beg.","Links to two videos with the line."),
-  dayrow("پلے لسٹ اور چینل کا صفحہ","اپنی سیریز کی پلے لسٹ بنائیں اور چینل کی تفصیل اور لنک مکمل کریں۔","چینل یا پلے لسٹ کا لنک۔",
-         "Playlist and channel page","Create a playlist for your series and complete your channel description and links.","The channel or playlist link."),
-  dayrow("قواعد جانیں","دوبارہ استعمال شدہ مواد اور کاپی رائٹ کے بارے میں یوٹیوب کی پالیسی پڑھیں۔ تین قاعدے لکھیں جو آپ کے چینل پر لاگو ہوتے ہیں۔","آپ کے لکھے تین قاعدے۔",
-         "Know the rules","Read YouTube's policies on reused content and copyright. Write three rules that apply to your channel.","Your three rules."),
-  dayrow("سیریز کی تیسری ویڈیو","سیریز کی تیسری ویڈیو بنائیں اور شائع کریں۔","ویڈیو کا لنک۔",
-         "Series video #3","Make and publish the third video of your series.","The video link."),
-  dayrow("مواد کا کیلنڈر","اگلے 30 دن کا منصوبہ بنائیں: موضوع، ریکارڈنگ کے دن اور شائع کرنے کے دن۔","کیلنڈر کا اسکرین شاٹ۔",
-         "Content calendar","Plan the next 30 days: topics, recording days and publishing days.","A screenshot of your calendar."),
-  dayrow("30 دن کا جائزہ","پورے عرصے کے اینالیٹکس کھولیں۔ سب سے اچھی 3 ویڈیوز اور ان میں مشترک بات لکھیں۔","آپ کے نوٹس۔",
-         "30-day review","Open the analytics for the whole period. Write down your top three videos and what they have in common.","Your notes."),
-  dayrow("مونیٹائزیشن کیسے کام کرتی ہے","آج ہی یوٹیوب پارٹنر پروگرام کا سرکاری صفحہ پڑھیں اور موجودہ شرائط لکھیں۔ اے آئی یا پرانی ویڈیوز پر بھروسا نہ کریں، شرائط بدلتی رہتی ہیں۔","آپ کے نوٹس، تاریخ کے ساتھ۔",
-         "How monetization works","Read YouTube's official Partner Program page today and write down the current requirements. Do not rely on AI or old videos; the rules change.","Your notes, with the date."),
-  dayrow("بہترین ویڈیو اور اگلے اہداف","ایک بہتر کی ہوئی ویڈیو شائع کریں اور اگلے مہینے کے 3 ہدف لکھیں۔ ہدف ہنر اور عادت کے ہوں، کمائی کے نہیں۔","ویڈیو کا لنک اور آپ کے ہدف۔",
-         "Publish your best and set goals","Publish one improved video and write three goals for next month. Goals should be about skills and habits, not income.","The video link and your goals."),
- ]),
-]
-PROMPTS = [
- ("Ideas", "Act as a YouTube Shorts coach. My channel topic is [your topic]. Give me 10 video ideas that can be explained in under a minute. For each idea, suggest a hook for the first 2 seconds. Do not include facts you are not sure about."),
- ("Hook", "Here is my script: [paste it]. Suggest 3 shorter versions of my hook only. Do not rewrite the whole script. Point out any claim that I should check before I publish."),
- ("Review", "Here are my analytics notes: [paste them]. Suggest 3 things I can test in my next 3 videos. Do not promise any results."),
-]
-FAQ_UR = [
- ("کیا یہ کورس مفت ہے؟","جی ہاں، یہ کورس مفت ہے۔ آپ کو صرف ایک فون اور انٹرنیٹ چاہیے۔"),
- ("کیا اس کورس سے مجھے کمائی ہوگی؟","کمائی کا کوئی وعدہ نہیں۔ یہ کورس شارٹس بنانے کا ہنر اور عادت بناتا ہے۔ کمائی بہت سی باتوں پر منحصر ہے، اور یوٹیوب کی اپنی شرائط ہیں جو بدلتی رہتی ہیں، اس لیے انہیں خود پڑھیں (دن 29)۔"),
- ("روزانہ کتنا وقت چاہیے؟","منصوبہ بندی کے لیے تقریباً 30 منٹ روزانہ رکھیں۔ کچھ دن ویڈیو بنانے میں زیادہ لگ سکتے ہیں۔"),
- ("کیا ویڈیو مکمل طور پر اے آئی سے بنوا سکتے ہیں؟","آئیڈیاز اور مسودے کے لیے اے آئی استعمال کریں، مگر اس کورس میں اسکرپٹ اور فیصلے آپ خود کرتے ہیں۔ یوٹیوب کے پاس بڑی تعداد میں بنے یا دہرائے جانے والے مواد کے بارے میں قواعد بھی ہیں، انہیں دن 25 میں پڑھیں۔"),
- ("ٹاسک کا ثبوت کسے دکھانا ہے؟","کسی کو نہیں بھیجنا۔ ثبوت آپ کے اپنے لیے ہے: اسکرین شاٹ یا لنک محفوظ رکھیں تاکہ آپ کو اپنی پیش رفت نظر آئے۔"),
-]
-FAQ_EN = [
- ("Is this course free?","Yes, this course is free. You only need a phone and an internet connection."),
- ("Will this course help me earn money?","There is no promise of earnings. The course builds the skill and habit of making Shorts. Earnings depend on many factors, and YouTube has its own requirements that change, so read them yourself (Day 29)."),
- ("How much time do I need every day?","Plan for about 30 minutes a day. Some days, such as the ones where you record, may take longer."),
- ("Can I make the videos entirely with AI?","Use AI for ideas and drafts, but in this course you write the scripts and make the decisions yourself. YouTube also has rules about mass-produced or repetitive content; read them on Day 25."),
- ("Who do I show the proof to?","Nobody. The proof is for you: keep the screenshots or links so you can see your own progress."),
-]
-COURSES.append(dict(slug="youtube-shorts-30-days", cat="social-media", custom=False,
-  ur=dict(title="یوٹیوب شارٹس: 30 دن کا کورس", desc="30 دن میں یوٹیوب شارٹس بنانا سیکھیں: ہر دن ایک ٹاسک، ثبوت اور اے آئی پرامپٹس کے ساتھ۔ مفت اور عملی۔",
-     lead="یہ 30 دن کا مفت عملی کورس ہے۔ ہر دن ایک چھوٹا ٹاسک ہے جو آپ خود کرتے ہیں اور اپنا ثبوت (اسکرین شاٹ یا لنک) محفوظ رکھتے ہیں۔ اے آئی صرف مدد کے لیے ہے، کام آپ کا اپنا ہے۔"),
-  en=dict(title="YouTube Shorts: 30-Day Course", desc="Learn to make YouTube Shorts in 30 days: one task a day, with proof and AI prompts. Free and practical.",
-     lead="This is a free, practical 30-day course. Each day has one small task that you do yourself and keep your own proof for (a screenshot or a link). AI is only a helper; the work is yours.")))
+# Har course: courses/_data/<slug>.json  ("_" se shuru hone wali file chhor di jati hai)
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "courses", "_data")
+def load_courses():
+    out = []
+    for f in sorted(os.listdir(DATA)):
+        if not f.endswith(".json") or f.startswith("_"): continue
+        try: c = json.load(open(os.path.join(DATA, f), encoding="utf-8"))
+        except ValueError as e: sys.exit("%s mein JSON ghalti: %s" % (f, e))
+        need = ["slug", "cat", "ur", "en"] + ([] if c.get("custom") else ["weeks", "prompts", "faq_ur", "faq_en"])
+        miss = [k for k in need if k not in c]
+        if miss: sys.exit("%s mein ye kam hai: %s" % (f, ", ".join(miss)))
+        if c["cat"] not in CATS: sys.exit("%s: category ghalat hai: %s" % (f, c["cat"]))
+        out.append(c)
+    return sorted(out, key=lambda c: (c.get("order", 999), c["slug"]))
+COURSES = load_courses()
 
 # ---------- templates ----------
 def pth(lang, *parts):
@@ -197,8 +110,8 @@ def page_course(lang, c):
     t = T(lang); k = c["cat"]; path = course_path(c, lang); alt = course_path(c, "en" if lang == "ur" else "ur")
     d = c[lang]; name = CATS[k][lang]
     title = d["title"] + " | Mansoor Khan Academy"
-    faq = FAQ_UR if lang == "ur" else FAQ_EN
-    titles = [row[lang][0] for _, rows in WEEKS for row in rows]
+    faq = c["faq_" + lang]
+    titles = [row[lang][0] for w in c["weeks"] for row in w["days"]]
     extra = J({"@context": "https://schema.org", "@type": "Course", "name": d["title"], "description": d["desc"], "url": url(path), "inLanguage": lang, "isAccessibleForFree": True,
                "provider": {"@type": "Organization", "name": "Mansoor Khan Academy", "sameAs": SITE + "/"}, "teaches": titles})
     extra += J({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
@@ -214,18 +127,18 @@ def page_course(lang, c):
         "ثبوت صرف آپ کے اپنے لیے ہے، کسی کو بھیجنا نہیں۔" if ur else "The proof is for you only; you do not have to send it to anyone.",
         NOEARN_UR if ur else NOEARN_EN)
     n = 0
-    for (wt, rows) in WEEKS:
-        h += '<h2>%s</h2>\n' % E(wt[0] if ur else wt[1])
-        for row in rows:
+    for w in c["weeks"]:
+        h += '<h2>%s</h2>\n' % E(w[lang])
+        for row in w["days"]:
             n += 1
             a, b, p = row[lang]
             h += '<details%s><summary><h3>%s %d: %s</h3></summary><p><b>%s</b> %s</p><p><b>%s</b> %s</p></details>\n' % (
                 " open" if n == 1 else "", "دن" if ur else "Day", n, E(a), "ٹاسک:" if ur else "Task:", E(b), "ثبوت:" if ur else "Proof:", E(p))
     h += '<h2>%s</h2>\n<p>%s</p>\n' % ("اے آئی پرامپٹس" if ur else "AI prompts you can use", "یہ پرامپٹس انگریزی میں ہیں۔ [قوسین] کی جگہ اپنی بات لکھیں۔" if ur else "Replace the text in [brackets] with your own.")
-    for nm, pr in PROMPTS: h += '<p><b>%s</b></p><pre class="pr" dir="ltr">%s</pre>\n' % (E(nm), E(pr))
+    for nm, pr in c["prompts"]: h += '<p><b>%s</b></p><pre class="pr" dir="ltr">%s</pre>\n' % (E(nm), E(pr))
     h += '<h2>%s</h2>\n' % ("اکثر پوچھے جانے والے سوال" if ur else "Frequently asked questions")
     for q, a in faq: h += '<details><summary><h3>%s</h3></summary><p>%s</p></details>\n' % (E(q), E(a))
-    h += '<p><a href="/apps/">%s</a></p>\n' % ("ویڈیو بنانے کے لیے ہماری ایپس دیکھیں" if ur else "See our apps for making videos")
+    if c.get("video_apps"): h += '<p><a href="/apps/">%s</a></p>\n' % ("ویڈیو بنانے کے لیے ہماری ایپس دیکھیں" if ur else "See our apps for making videos")
     h += '</body></html>\n'
     return path, h
 

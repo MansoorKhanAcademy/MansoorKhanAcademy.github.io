@@ -1,0 +1,66 @@
+{
+ "slug": "course-slug",
+ "cat": "ai-tech",
+ "custom": false,
+ "order": 100,
+ "ur": {
+  "title": "عنوان",
+  "desc": "مختصر تعارف",
+  "lead": "تفصیلی تعارف"
+ },
+ "en": {
+  "title": "Title",
+  "desc": "Short description",
+  "lead": "Longer introduction"
+ },
+ "weeks": [
+  {
+   "ur": "ہفتہ ۱",
+   "en": "Week 1",
+   "days": [
+    {
+     "ur": [
+      "عنوان 1",
+      "ٹاسک",
+      "ثبوت"
+     ],
+     "en": [
+      "Title 1",
+      "Task",
+      "Proof"
+     ]
+    },
+    {
+     "ur": [
+      "عنوان 2",
+      "ٹاسک",
+      "ثبوت"
+     ],
+     "en": [
+      "Title 2",
+      "Task",
+      "Proof"
+     ]
+    }
+   ]
+  }
+ ],
+ "prompts": [
+  [
+   "Ideas",
+   "Act as a coach. ..."
+  ]
+ ],
+ "faq_ur": [
+  [
+   "سوال؟",
+   "جواب۔"
+  ]
+ ],
+ "faq_en": [
+  [
+   "Question?",
+   "Answer."
+  ]
+ ]
+}
