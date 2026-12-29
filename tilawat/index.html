@@ -304,7 +304,12 @@ $("more").onclick=async()=>{
 };
 $("send").onclick=async()=>{
   const data={files:[file],text:T.msg(SUR,sent.n,sent.t)};
-  if(navigator.canShare?.(data)){
+  if(window.MKAApp?.shareVideo){
+    const r=new FileReader();
+    r.onload=()=>window.MKAApp.shareVideo(r.result.split(",").pop(),file.name,data.text);
+    r.onerror=()=>say(T.failS+r.error.message);
+    r.readAsDataURL(file);
+  }else if(navigator.canShare?.(data)){
     try{await navigator.share(data);}catch(e){if(e.name!=="AbortError") say(T.failS+e.message);}
   }else{
     const a=document.createElement("a"); a.href=$("mine").src; a.download=file.name; a.click();
