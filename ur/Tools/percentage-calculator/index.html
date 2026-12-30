@@ -116,7 +116,7 @@ summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0;color:var(--mute
 
   var $=function(i){return document.getElementById(i)};
   function copy(id,btn){var el=$(id),t=el.value!==undefined&&el.tagName!=='DIV'?el.value:el.textContent;
-    var done=function(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1200)};
+    var done=function(){var o=btn.textContent;btn.textContent='کاپی ہو گیا';setTimeout(function(){btn.textContent=o},1200)};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fb()})}else fb();
     function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}}
   var actions={};
