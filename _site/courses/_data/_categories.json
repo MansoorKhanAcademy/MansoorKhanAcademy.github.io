@@ -1,0 +1,37 @@
+{
+ "islamic": {
+  "ur": "دینی کورسز",
+  "en": "Islamic Courses",
+  "em": "🕌",
+  "ur_d": "قرآن اور دینی علم کے مفت کورس، مشق کے ساتھ۔",
+  "en_d": "Free Quran and Islamic learning courses with practice."
+ },
+ "social-media": {
+  "ur": "سوشل میڈیا",
+  "en": "Social Media",
+  "em": "📱",
+  "ur_d": "یوٹیوب اور ٹک ٹاک پر مواد بنانا سیکھیں، عملی ٹاسک کے ساتھ۔",
+  "en_d": "Learn to make content for YouTube and TikTok with hands-on tasks."
+ },
+ "online-earning": {
+  "ur": "آن لائن ہنر اور کمائی",
+  "en": "Online Skills and Earning",
+  "em": "💼",
+  "ur_d": "ایفلیٹ مارکیٹنگ اور آن لائن کام کے بنیادی ہنر۔",
+  "en_d": "Affiliate marketing and basic skills for working online."
+ },
+ "ai-tech": {
+  "ur": "اے آئی اور ٹیک",
+  "en": "AI and Tech",
+  "em": "🤖",
+  "ur_d": "اے آئی ٹولز کو اپنے کام میں استعمال کرنا سیکھیں۔",
+  "en_d": "Learn to use AI tools in your own work."
+ },
+ "business": {
+  "ur": "بزنس",
+  "en": "Business",
+  "em": "📈",
+  "ur_d": "سیلز، مارکیٹنگ اور مینجمنٹ کے عملی کورس۔",
+  "en_d": "Practical courses in sales, marketing and management."
+ }
+}

@@ -1,20 +1,1568 @@
 {
  "extraLinks": [
   [
-   "Prompt Book",
-   "https://promptbookapp.github.io/"
-  ],
-  [
    "Contact",
    "mailto:mansoorkhan8185@gmail.com"
   ]
  ],
  "pages": [
   {
+   "url": "/about/",
+   "label": "About",
+   "title": "About Mansoor Khan Academy | Independent Developer from Pakistan",
+   "desc": "About Mansoor Khan Academy: an independent developer from Dargai, Pakistan, building free Android apps, free online tools and websites for clients.",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/apps/",
+   "label": "Apps",
+   "title": "Android Apps by Mansoor Khan Academy | Free Apps on Google Play",
+   "desc": "Free Android apps by Mansoor Khan Academy, an independent developer from Pakistan. Get 6 apps on Google Play or GitHub.",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/blog/",
+   "label": "Blog",
+   "title": "Blog: Printable Ideas, Party Games and Planning Guides | Mansoor Khan Academy",
+   "desc": "Guides and ideas for party games, family nights, budgeting and travel planning, with printables you can edit and print.",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/courses/",
+   "label": "Courses",
+   "title": "مفت آن لائن کورسز | Mansoor Khan Academy",
+   "desc": "منصور خان اکیڈمی کے مفت کورسز: دینی کورسز، سوشل میڈیا اور مزید۔ ہر کورس میں عملی ٹاسک۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/personalized-printables/",
+   "label": "Printables",
+   "title": "Personalized Printables: Planners, Cards and Games",
+   "desc": "Edit and print personalized calendars, planners, trackers, party games, cards and certificates. Add your name or photo and download PNG or PDF.",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/tilawat/",
+   "label": "قرآن تلاوت",
+   "title": "قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں",
+   "desc": "Quran recitation practice: listen to the reciter, record your own recitation, and send the video to your teacher. قرآن تلاوت کی مشق۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/Tools/age-calculator/",
+   "label": "Age Calculator",
+   "title": "Age Calculator: Exact Age in Years, Months and Days | Mansoor Khan Academy",
+   "desc": "Free age calculator. Enter a date of birth to see your exact age in years, months and days, the total days lived and the days left until your next birthday.",
+   "group": "tools",
+   "menu": false
+  },
+  {
+   "url": "/Tools/ai-video-prompt-builder/",
+   "label": "AI Video Prompt Builder",
+   "title": "AI Video Prompt Builder: Make Prompts for AI Video Generators | Mansoor Khan Academy",
+   "desc": "Free AI video prompt builder. Combine a subject, style, mood, lighting, camera move and aspect ratio into a detailed prompt for AI video and image generators.",
+   "group": "tools",
+   "menu": false
+  },
+  {
+   "url": "/Tools/base64-encoder-decoder/",
+   "label": "Base64 Encoder and Decoder",
+   "title": "Base64 Encoder and Decoder: Text to Base64 and Back | Mansoor Khan Academy",
+   "desc": "Free Base64 encoder and decoder with full Unicode support. Convert text to Base64 or decode Base64 back to text in your browser, nothing is uploaded.",
+   "group": "tools",
+   "menu": false
+  },
+  {
+   "url": "/Tools/color-converter/",
+   "label": "Color Converter",
+   "title": "Color Converter: HEX to RGB to HSL with Color Picker | Mansoor Khan Academy",
+   "desc": "Free color converter. Convert HEX colors to RGB and HSL with a live preview and color picker. Copy the values for CSS, design and branding work.",
+   "group": "tools",
+   "menu": false
+  },
+  {
+   "url": "/Tools/hashtag-generator/",
+   "label": "Hashtag Generator for YouTube Shorts, Reels and TikTok",
+   "title": "Hashtag Generator for YouTube Shorts, Reels and TikTok | Mansoor Khan Academy",
+   "desc": "Free hashtag generator. Turn a topic or caption into hashtags for YouTube Shorts, Instagram Reels and TikTok. Copy and paste them into your post.",
+   "group": "tools",
+   "menu": false
+  },
+  {
+   "url": "/Tools/image-compressor/",
+   "label": "Image Compressor and Resizer",
+   "title": "Image Compressor and Resizer: Reduce Photo Size Online | Mansoor Khan Academy",
+   "desc": "Free image compressor and resizer. Shrink photos and screenshots to a smaller file size, set a maximum width and quality, and download the result. Private, runs in your browser.",
+   "group": "tools",
+   "menu": false
+  },
+  {
+   "url": "/Tools/json-formatter/",
+   "label": "JSON Formatter and Validator",
+   "title": "JSON Formatter and Validator: Beautify, Minify, Check Errors | Mansoor Khan Academy",
+   "desc": "Free online JSON formatter and validator. Beautify or minify JSON and see a clear error message when it is invalid. Runs in your browser, your data stays private.",
+   "group": "tools",
+   "menu": false
+  },
+  {
+   "url": "/Tools/password-generator/",
+   "label": "Password Generator",
+   "title": "Password Generator: Strong Random Passwords, Free and Private | Mansoor Khan Academy",
+   "desc": "Generate strong random passwords up to 64 characters with uppercase, lowercase, numbers and symbols. Created in your browser with secure randomness, never sent or stored.",
+   "group": "tools",
+   "menu": false
+  },
+  {
+   "url": "/Tools/percentage-calculator/",
+   "label": "Percentage Calculator",
+   "title": "Percentage Calculator: Percent Of, Percent Change, What Percent | Mansoor Khan Academy",
+   "desc": "Free percentage calculator. Find X% of a number, what percent one number is of another, and the percentage increase or decrease between two numbers.",
+   "group": "tools",
+   "menu": false
+  },
+  {
+   "url": "/Tools/presenter-recorder/",
+   "label": "Urdu & English Presenter Recorder",
+   "title": "Urdu & English Presenter Recorder",
+   "desc": "",
+   "group": "tools",
+   "menu": true
+  },
+  {
+   "url": "/Tools/talking-head-video-maker/",
+   "label": "Talking Head Video Maker",
+   "title": "Talking Head Video Maker",
+   "desc": "",
+   "group": "tools",
+   "menu": true
+  },
+  {
+   "url": "/Tools/text-case-converter/",
+   "label": "Text Case Converter",
+   "title": "Text Case Converter: UPPER, lower, Title, camelCase, snake_case | Mansoor Khan Academy",
+   "desc": "Free online text case converter. Change text to UPPER CASE, lower case, Title Case, Sentence case, camelCase, snake_case or kebab-case in one click.",
+   "group": "tools",
+   "menu": false
+  },
+  {
+   "url": "/Tools/transcript-video-maker/",
+   "label": "Transcript to Video Maker",
+   "title": "Transcript to Video Maker",
+   "desc": "",
+   "group": "tools",
+   "menu": true
+  },
+  {
+   "url": "/Tools/unit-converter/",
+   "label": "Unit Converter",
+   "title": "Unit Converter: Length, Weight, Temperature and Data Size | Mansoor Khan Academy",
+   "desc": "Free unit converter for length (km, miles, feet, inches), weight (kg, pounds, ounces), temperature (Celsius, Fahrenheit, Kelvin) and data size (KB, MB, GB, TB).",
+   "group": "tools",
+   "menu": false
+  },
+  {
+   "url": "/Tools/Video-%26-Audio-to-Text/",
+   "label": "Video and Audio to Text",
+   "title": "Video and Audio to Text: Free Transcription in Urdu, Pashto and 30+ Languages | Mansoor Khan Academy",
+   "desc": "Free video and audio transcription in 30+ languages including Urdu and Pashto. Drop in an MP4, MP3, WAV or M4A file, get editable text and download TXT or SRT subtitles.",
+   "group": "tools",
+   "menu": true
+  },
+  {
+   "url": "/Tools/video-editor/",
+   "label": "AI Video Editor",
+   "title": "CloudCut AI Video Editor: Cut Video by Tapping Words, No API Key | Mansoor Khan Academy",
+   "desc": "Free AI video editor in your browser. Upload a video, let AI transcribe it, cut by tapping words and export MP4 or WebM. No account and no API key.",
+   "group": "tools",
+   "menu": true
+  },
+  {
+   "url": "/Tools/Video-to-Audio-Converter/",
+   "label": "Video to Audio Converter",
+   "title": "Video to Audio Converter: Extract MP3, WAV or Original Audio | Mansoor Khan Academy",
+   "desc": "Free video to audio converter. Extract MP3, WAV or the original AAC audio from MP4, MOV, WebM and MKV videos in your browser. Works on long videos and nothing is uploaded.",
+   "group": "tools",
+   "menu": true
+  },
+  {
+   "url": "/Tools/word-counter/",
+   "label": "Word Counter",
+   "title": "Word Counter: Count Words, Characters and Reading Time | Mansoor Khan Academy",
+   "desc": "Free word counter. Paste your text to count words, characters, sentences, paragraphs and reading time instantly. Runs in your browser, nothing is uploaded.",
+   "group": "tools",
+   "menu": false
+  },
+  {
+   "url": "/ur/",
+   "label": "منصور خان اکیڈمی",
+   "title": "منصور خان اکیڈمی | مفت کورسز، آن لائن ٹولز اور اینڈرائیڈ ایپس",
+   "desc": "منصور خان اکیڈمی پر مفت آن لائن کورسز، مفید ویب ٹولز، اینڈرائیڈ ایپس، ڈیجیٹل وسائل اور عملی تربیت حاصل کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/about/",
+   "label": "تعارف",
+   "title": "تعارف | منصور خان اکیڈمی",
+   "desc": "منصور خان اکیڈمی کا تعارف۔ پاکستان سے آزاد ڈویلپر منصور خان کی اینڈرائیڈ ایپس، آن لائن ٹولز اور ویب سائٹس۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/apps/",
+   "label": "اینڈرائیڈ ایپس",
+   "title": "اینڈرائیڈ ایپس | منصور خان اکیڈمی",
+   "desc": "منصور خان اکیڈمی کی مفت اینڈرائیڈ ایپس ڈاؤن لوڈ کریں۔ AI Video Studio، Invoice Stock Khata، Tip Calculator، Used Bikes اور مزید۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/apps/ai-video-studio/",
+   "label": "AI ویڈیو اسٹوڈیو",
+   "title": "AI ویڈیو اسٹوڈیو — مفت اینڈرائیڈ ایپ | منصور خان اکیڈمی",
+   "desc": "مصنوعی ذہانت کی مدد سے بغیر چہرہ دکھائے ویڈیوز بنائیں۔ اسکرپٹ، آواز، تصاویر اور متحرک کیپشن ایک ہی ایپ میں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/apps/ai-video-studio/privacy-policy/",
+   "label": "AI Video Studio کی پرائیویسی پالیسی",
+   "title": "AI Video Studio کی پرائیویسی پالیسی | منصور خان اکیڈمی",
+   "desc": "AI Video Studio ایپ میں محفوظ ڈیٹا، AI سروسز، اشتہارات اور اجازتوں سے متعلق اردو پرائیویسی پالیسی۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/apps/invoice-stock-khata/",
+   "label": "Invoice Stock Khata",
+   "title": "Invoice Stock Khata | منصور خان اکیڈمی",
+   "desc": "دکان کے لیے انوائس، اسٹاک، گاہکوں کے کھاتے، ادھار، وصولی اور بیک اپ کی اینڈرائیڈ ایپ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/apps/invoice-stock-khata/privacy-policy/",
+   "label": "Invoice Stock Khata کی پرائیویسی پالیسی",
+   "title": "Invoice Stock Khata کی پرائیویسی پالیسی | منصور خان اکیڈمی",
+   "desc": "Invoice Stock Khata ایپ میں کاروباری ڈیٹا، Google Sheet sync، اشتہارات اور صارف کے حقوق کی اردو پرائیویسی پالیسی۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/apps/mansoor-khan-academy/",
+   "label": "منصور خان اکیڈمی",
+   "title": "منصور خان اکیڈمی — مفت اینڈرائیڈ ایپ | منصور خان اکیڈمی",
+   "desc": "مفت کورسز، آن لائن ٹولز، ایپس اور سیکھنے کے دیگر وسائل ایک ہی اینڈرائیڈ ایپ میں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/apps/mansoor-khan-academy/privacy-policy/",
+   "label": "Mansoor Khan Academy ایپ کی پرائیویسی پالیسی",
+   "title": "Mansoor Khan Academy ایپ کی پرائیویسی پالیسی",
+   "desc": "Mansoor Khan Academy اینڈرائیڈ ایپ کے ڈیٹا، اشتہارات، صارف کے حقوق اور رابطے سے متعلق اردو پرائیویسی پالیسی۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/apps/prompt-book/",
+   "label": "Prompt Book",
+   "title": "Prompt Book | منصور خان اکیڈمی",
+   "desc": "AI ویڈیو اور امیج جنریٹرز کے لیے روزانہ اپڈیٹ ہونے والے پرامپٹس، سرچ، کیٹیگریز اور ایک ٹچ کاپی۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/apps/prompt-book/privacy-policy/",
+   "label": "Prompt Book کی پرائیویسی پالیسی",
+   "title": "Prompt Book کی پرائیویسی پالیسی | منصور خان اکیڈمی",
+   "desc": "Prompt Book: AI Video Prompts اینڈرائیڈ ایپ کے ڈیٹا، Firebase، Unity Ads اور صارف کے حقوق سے متعلق اردو پرائیویسی پالیسی۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/apps/tip-calculator/",
+   "label": "ٹِپ کیلکولیٹر",
+   "title": "ٹِپ کیلکولیٹر — مفت اینڈرائیڈ ایپ | منصور خان اکیڈمی",
+   "desc": "بل پر ٹِپ کا حساب لگائیں اور دوستوں میں رقم تقسیم کریں۔ تیز، آسان اور آف لائن کام کرنے والی اینڈرائیڈ ایپ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/apps/tip-calculator/privacy-policy/",
+   "label": "Tip Calculator کی پرائیویسی پالیسی",
+   "title": "Tip Calculator کی پرائیویسی پالیسی | منصور خان اکیڈمی",
+   "desc": "Tip Calculator اینڈرائیڈ ایپ کے ڈیٹا، اشتہارات، صارف کے حقوق اور رابطے کی اردو پرائیویسی پالیسی۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/apps/used-bikes-in-pakistan/",
+   "label": "Used Bikes in Pakistan",
+   "title": "Used Bikes in Pakistan | منصور خان اکیڈمی",
+   "desc": "پاکستان میں استعمال شدہ موٹر سائیکلوں کی قیمتیں دیکھیں، پسندیدہ بائیکس محفوظ کریں اور فروخت کا اشتہار تیار کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/apps/used-bikes-in-pakistan/privacy-policy/",
+   "label": "Used Bikes in Pakistan کی پرائیویسی پالیسی",
+   "title": "Used Bikes in Pakistan کی پرائیویسی پالیسی | منصور خان اکیڈمی",
+   "desc": "Used Bikes in Pakistan ایپ کے ڈیٹا، اشتہارات اور رازداری سے متعلق اردو پالیسی۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/blog/",
+   "label": "بلاگ اور رہنمائی",
+   "title": "بلاگ اور رہنمائی | منصور خان اکیڈمی",
+   "desc": "گھر، بچوں، تعلیم، کاروبار، بجٹنگ، پارٹی گیمز اور ڈیجیٹل کام کے لیے مفید مضامین اور عملی رہنما۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/blog/chore-chart-for-kids-by-age/",
+   "label": "بچوں کے روزمرہ کاموں کا چارٹ",
+   "title": "بچوں کے روزمرہ کاموں کا چارٹ: عمر کے مطابق آسان تجاویز | منصور خان اکیڈمی",
+   "desc": "3 سے 14 سال کے بچوں کے لیے عمر کے مطابق گھر کے کام، چارٹ بنانے کے طریقے، انعامی چارٹ اور روزانہ روٹین کی تجاویز۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/blog/classroom-rules-poster-ideas-for-teachers/",
+   "label": "کلاس روم کے 12 آسان اصول اور پوسٹر بنانے کا طریقہ",
+   "title": "کلاس روم کے 12 آسان اصول اور پوسٹر بنانے کا طریقہ | منصور خان اکیڈمی",
+   "desc": "پرائمری کلاس کے لیے بچوں کی سمجھ میں آنے والے مثبت اور واضح اصول، 12 مثالیں اور اردو میں قابلِ ترمیم کلاس روم رولز پوسٹر۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/blog/eid-party-games-for-kids-and-family/",
+   "label": "بچوں اور خاندان کے لیے عید کے دلچسپ کھیل",
+   "title": "بچوں اور خاندان کے لیے عید کے دلچسپ کھیل: آسان پرنٹ ایبل آئیڈیاز | منصور خان اکیڈمی",
+   "desc": "عید کی محفل میں بچوں اور بڑوں کو مصروف رکھنے کے لیے اندازہ لگانے، سوال جواب، تصویری کوئز اور ٹیم مقابلوں سمیت آسان کھیل۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/blog/family-game-night-ideas-at-home/",
+   "label": "گھر میں فیملی گیم نائٹ کے 10 آسان آئیڈیاز (اسکرین کے بغیر)",
+   "title": "گھر میں فیملی گیم نائٹ کے 10 آسان آئیڈیاز (اسکرین کے بغیر) | منصور خان اکیڈمی",
+   "desc": "گھر میں کاغذ اور پرنٹر کی مدد سے فیملی گیم نائٹ سجانے کے دس آسان طریقے؛ بچوں، بڑوں اور بزرگوں سب کے لیے دلچسپ کھیل۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/blog/free-invoice-and-stock-app-checklist-for-small-shops/",
+   "label": "اپنی دکان کے لیے مفت انوائس اور اسٹاک ایپ کیسے منتخب کریں؟",
+   "title": "اپنی دکان کے لیے مفت انوائس اور اسٹاک ایپ کیسے منتخب کریں؟ | منصور خان اکیڈمی",
+   "desc": "چھوٹی دکان کے لیے بلنگ، کھاتہ، اسٹاک، بیک اپ، آف لائن استعمال اور زبان کی سہولت جانچنے کی 9 نکاتی چیک لسٹ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/blog/how-to-keep-a-digital-khata-for-your-shop/",
+   "label": "اپنی دکان کا ڈیجیٹل کھاتہ کیسے رکھیں؟",
+   "title": "اپنی دکان کا ڈیجیٹل کھاتہ کیسے رکھیں؟ | منصور خان اکیڈمی",
+   "desc": "کاغذی کھاتے سے موبائل ڈیجیٹل کھاتے پر منتقل ہونے کا عملی طریقہ: گاہکوں کا بقایا، ادھار فروخت، وصولیاں اور محفوظ بیک اپ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/blog/how-to-make-a-monthly-budget-that-works/",
+   "label": "ماہانہ بجٹ کیسے بنائیں؟ آسان اور قابلِ عمل طریقہ",
+   "title": "ماہانہ بجٹ کیسے بنائیں؟ آسان اور قابلِ عمل طریقہ | منصور خان اکیڈمی",
+   "desc": "آمدنی اور اخراجات لکھنے، بل وقت پر ادا کرنے اور بچت شروع کرنے کے لیے چھ آسان مراحل پر مشتمل ماہانہ بجٹ گائیڈ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/blog/how-to-make-a-personalized-guess-who-game/",
+   "label": "اپنا Guess Who گیم خود بنائیں",
+   "title": "اپنا Guess Who گیم خود بنائیں: نام، تصاویر اور ٹیمپلیٹ | منصور خان اکیڈمی",
+   "desc": "گھر میں اپنا Guess Who گیم بنائیں: 24 ناموں کا بورڈ، اپنی تصاویر، بغیر پرنٹر کاغذی ورژن، 30 ہاں یا نہیں سوالات اور پارٹی کے لیے موضوعات۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/blog/how-to-make-a-study-timetable-for-exams/",
+   "label": "امتحانات کے لیے مؤثر اسٹڈی ٹائم ٹیبل کیسے بنائیں؟",
+   "title": "امتحانات کے لیے مؤثر اسٹڈی ٹائم ٹیبل کیسے بنائیں؟ | منصور خان اکیڈمی",
+   "desc": "امتحانات کے لیے پانچ آسان مراحل میں اسٹڈی ٹائم ٹیبل بنائیں، ہفتہ وار نمونہ، پڑھائی کے وقفے اور قابلِ ترمیم ریویژن پلانر کے ساتھ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/blog/how-to-make-an-invoice-on-your-phone-and-send-on-whatsapp/",
+   "label": "موبائل پر پروفیشنل انوائس بنائیں اور واٹس ایپ پر بھیجیں",
+   "title": "موبائل پر پروفیشنل انوائس بنائیں اور واٹس ایپ پر بھیجیں | منصور خان اکیڈمی",
+   "desc": "موبائل سے بل بنانے، انوائس نمبر دینے، ادھار اور نقد بل کا حساب رکھنے اور واٹس ایپ پر PDF یا تصویر بھیجنے کا طریقہ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/blog/kids-birthday-party-checklist-at-home/",
+   "label": "بچوں کی سالگرہ کی تقریب کی مکمل چیک لسٹ",
+   "title": "بچوں کی سالگرہ کی تقریب کی مکمل چیک لسٹ | منصور خان اکیڈمی",
+   "desc": "گھر میں بچوں کی سالگرہ کی تقریب آسانی سے منعقد کرنے کے لیے بجٹ، دعوت ناموں، سجاوٹ، سامان، کھیلوں اور دو گھنٹے کے شیڈول کی عملی رہنمائی۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/blog/ramadan-good-deeds-calendar-for-kids/",
+   "label": "بچوں کے لیے رمضان نیکیوں کا کیلنڈر",
+   "title": "بچوں کے لیے رمضان نیکیوں کا کیلنڈر: 30 آسان اعمال | منصور خان اکیڈمی",
+   "desc": "بچوں کے لیے رمضان کے 30 آسان نیک اعمال، گھر میں اچھی عادتیں بنانے کے مشورے اور اپنی مرضی سے تبدیل کیا جانے والا پرنٹ ایبل کیلنڈر۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/blog/stock-management-for-small-shops/",
+   "label": "چھوٹی دکانوں کے لیے اسٹاک مینجمنٹ کی آسان رہنمائی",
+   "title": "چھوٹی دکانوں کے لیے اسٹاک مینجمنٹ کی آسان رہنمائی | منصور خان اکیڈمی",
+   "desc": "کریانہ اور ریٹیل دکانوں کے لیے اسٹاک کا حساب، کم اسٹاک الرٹس، خراب مال کا اندراج اور بروقت دوبارہ آرڈر دینے کا طریقہ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/blog/umrah-preparation-checklist/",
+   "label": "عمرہ کی تیاری کی چیک لسٹ",
+   "title": "عمرہ کی تیاری کی چیک لسٹ: سفر سے پہلے کیا تیار کریں؟ | منصور خان اکیڈمی",
+   "desc": "عمرہ کے سفر سے پہلے دستاویزات، لباس، صحت و آرام کی ضروریات، عبادت کی اشیا اور روزانہ کے منصوبے کو منظم کرنے کے لیے ایک عملی چیک لسٹ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/blog/who-am-i-game-ideas-and-rules/",
+   "label": "Who Am I گیم",
+   "title": "Who Am I گیم: اصول، اشارے اور پرنٹ ایبل کارڈز | منصور خان اکیڈمی",
+   "desc": "Who Am I اندازہ لگانے والا کھیل گھر، کلاس یا پارٹی میں کھیلنے کے آسان اصول، 40 موضوعاتی آئیڈیاز اور قابلِ ترمیم اشاروں والے کارڈز۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/contact/",
+   "label": "رابطہ",
+   "title": "رابطہ | منصور خان اکیڈمی",
+   "desc": "ویب سائٹ، ایپ، QR کوڈ کے کام یا اینڈرائیڈ ایپ سپورٹ کے لیے منصور خان اکیڈمی سے رابطہ کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/courses/affiliate-marketing/",
+   "label": "ایفیلی ایٹ مارکیٹنگ",
+   "title": "ایفیلی ایٹ مارکیٹنگ: پہلا قدم | Mansoor Khan Academy",
+   "desc": "",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/courses/business/",
+   "label": "بزنس",
+   "title": "بزنس | مفت کورسز | Mansoor Khan Academy",
+   "desc": "سیلز، مارکیٹنگ اور مینجمنٹ کے عملی کورس۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/courses/ecommerce/",
+   "label": "ای کامرس",
+   "title": "ای کامرس: پہلی Online دکان | Mansoor Khan Academy",
+   "desc": "",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/courses/en/",
+   "label": "مفت آن لائن کورسز",
+   "title": "مفت آن لائن کورسز | Mansoor Khan Academy",
+   "desc": "Free courses from Mansoor Khan Academy: Islamic courses, social media and more. Every course has hands-on tasks.",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/courses/en/business/",
+   "label": "بزنس",
+   "title": "بزنس: Free Courses | Mansoor Khan Academy",
+   "desc": "Practical courses in sales, marketing and management.",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/courses/en/islamic/",
+   "label": "اسلامی کورسز",
+   "title": "اسلامی کورسز: Free Courses | Mansoor Khan Academy",
+   "desc": "Free Quran and Islamic learning courses with practice.",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/courses/en/social-media/",
+   "label": "سوشل میڈیا",
+   "title": "سوشل میڈیا: Free Courses | Mansoor Khan Academy",
+   "desc": "Learn to make content for YouTube and TikTok with hands-on tasks.",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/courses/en/social-media/youtube-shorts-30-days/",
+   "label": "یوٹیوب شارٹس",
+   "title": "یوٹیوب شارٹس: 30-Day Course | Mansoor Khan Academy",
+   "desc": "Learn to make YouTube Shorts in 30 days: one task a day, with proof and AI prompts. Free and practical.",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/courses/en/tajweed/",
+   "label": "تجوید کورس",
+   "title": "تجوید کورس: Makharij, Noon Sakin, Madd and Practice | Mansoor Khan Academy",
+   "desc": "A free Tajweed course in six short lessons: makharij, tafkheem, noon sakin and tanween, meem sakin, ghunnah, qalqalah and madd, with recitation practice.",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/courses/freelancing/",
+   "label": "فری لانسنگ",
+   "title": "فری لانسنگ: پہلا قدم | Mansoor Khan Academy",
+   "desc": "",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/courses/islamic/",
+   "label": "دینی کورسز",
+   "title": "دینی کورسز | مفت کورسز | Mansoor Khan Academy",
+   "desc": "قرآن اور دینی علم کے مفت کورس، مشق کے ساتھ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/courses/social-media/",
+   "label": "سوشل میڈیا",
+   "title": "سوشل میڈیا | مفت کورسز | Mansoor Khan Academy",
+   "desc": "یوٹیوب اور ٹک ٹاک پر مواد بنانا سیکھیں، عملی ٹاسک کے ساتھ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/courses/social-media/youtube-shorts-30-days/",
+   "label": "یوٹیوب شارٹس",
+   "title": "یوٹیوب شارٹس: 30 دن کا کورس | Mansoor Khan Academy",
+   "desc": "30 دن میں یوٹیوب شارٹس بنانا سیکھیں: ہر دن ایک ٹاسک، ثبوت اور اے آئی پرامپٹس کے ساتھ۔ مفت اور عملی۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/courses/tajweed/",
+   "label": "تجوید کورس",
+   "title": "تجوید کورس: مخارج، نون ساکن، مد اور مشق | Mansoor Khan Academy",
+   "desc": "مفت اردو تجوید کورس: چھ آسان اسباق میں مخارج، تفخیم، نون ساکن اور تنوین، میم ساکن، غنہ، قلقلہ اور مد سیکھیں، پھر تلاوت کی مشق کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/",
+   "label": "ذاتی نوعیت کے پرنٹ ایبل ڈیزائن",
+   "title": "ذاتی نوعیت کے پرنٹ ایبل ڈیزائن | منصور خان اکیڈمی",
+   "desc": "پلانرز، ٹریکرز، دعوت نامے، کارڈز، پوسٹرز، بچوں کی سرگرمیوں اور کاروباری پرنٹ ایبلز کے ڈیزائن۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/budget-and-finance/",
+   "label": "بجٹ اور مالیاتی پلانرز",
+   "title": "بجٹ اور مالیاتی پلانرز | منصور خان اکیڈمی",
+   "desc": "اپنے ماہانہ بجٹ، اخراجات، بچت، بلوں اور قرض کی ادائیگی کو آسانی سے منظم کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/budget-and-finance/bill-payment-tracker/",
+   "label": "بلوں کی ادائیگی کا ریکارڈ",
+   "title": "بلوں کی ادائیگی کا ریکارڈ: آن لائن ترمیم اور پرنٹ",
+   "desc": "گھر اور کاروبار کے بلوں کی مقررہ تاریخ، رقم اور ادائیگی کی حالت نوٹ کرنے کے لیے بل ٹریکر۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/budget-and-finance/debt-payoff-tracker/",
+   "label": "قرض کی ادائیگی کا ریکارڈ",
+   "title": "قرض کی ادائیگی کا ریکارڈ: آن لائن ترمیم اور پرنٹ",
+   "desc": "قرض کی رقم، اقساط اور باقی ماندہ بیلنس پر نظر رکھنے کے لیے قابلِ ترمیم قرض ادائیگی ٹریکر۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/budget-and-finance/expense-tracker/",
+   "label": "اخراجات کا ریکارڈ",
+   "title": "اخراجات کا ریکارڈ: آن لائن ترمیم اور پرنٹ",
+   "desc": "روزانہ اور ماہانہ اخراجات درج کرنے کے لیے قابلِ ترمیم اخراجات ٹریکر۔ مفت پیش منظر اور پرنٹ کے لیے PNG یا PDF۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/budget-and-finance/monthly-budget-planner/",
+   "label": "ماہانہ بجٹ پلانر",
+   "title": "ماہانہ بجٹ پلانر: آن لائن ترمیم اور پرنٹ",
+   "desc": "آمدنی، اخراجات اور بچت کے لیے ماہانہ بجٹ پلانر۔ مفت پیش منظر دیکھیں اور پرنٹ کے لیے تیار PNG یا PDF حاصل کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/budget-and-finance/savings-challenge-52-weeks/",
+   "label": "52 ہفتوں کی بچت چیلنج",
+   "title": "52 ہفتوں کی بچت چیلنج: آن لائن ترمیم اور پرنٹ",
+   "desc": "ہر ہفتے بچت کا ہدف درج کریں اور 52 ہفتوں میں اپنی بچت کا ریکارڈ رکھیں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/business-and-labels/",
+   "label": "کاروباری ڈیزائن اور لیبلز",
+   "title": "کاروباری ڈیزائن اور لیبلز | منصور خان اکیڈمی",
+   "desc": "چھوٹے کاروبار، دکان یا سیلون کے لیے انوائس، قیمت نامے، بزنس کارڈز اور مصنوعات کے لیبلز۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/business-and-labels/business-cards-sheet/",
+   "label": "کاروباری تعارفی کارڈز کی شیٹ",
+   "title": "کاروباری تعارفی کارڈز کی شیٹ — آن لائن تیار کریں",
+   "desc": "ایک صفحے پر ایک جیسے دس کاروباری کارڈ پرنٹ ہوتے ہیں۔ ہر کارڈ پر رنگین پٹی، نام، عہدہ اور رابطے کی تفصیل ہوتی ہے۔ نقطوں والی لکیروں کے ساتھ کاٹیں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/business-and-labels/invoice/",
+   "label": "ذاتی نوعیت کی انوائس",
+   "title": "ذاتی نوعیت کی انوائس: آن لائن ترمیم اور پرنٹ",
+   "desc": "قابلِ طباعت انوائس جس میں اشیا، مقدار، قیمت اور خودکار کل رقم شامل ہے۔ مفت پیش منظر دیکھیں اور PNG یا PDF ڈاؤن لوڈ کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/business-and-labels/price-list/",
+   "label": "ذاتی نوعیت کی قیمتوں کی فہرست",
+   "title": "ذاتی نوعیت کی قیمتوں کی فہرست: آن لائن ترمیم اور پرنٹ",
+   "desc": "دکان یا سیلون کے لیے اشیا اور قیمتوں والی فہرست۔ مفت پیش منظر دیکھیں، پھر پرنٹ کے لیے تیار PNG یا PDF ڈاؤن لوڈ کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/business-and-labels/product-label-sheet/",
+   "label": "ذاتی نوعیت کے مصنوعات کے لیبل",
+   "title": "ذاتی نوعیت کے مصنوعات کے لیبل: آن لائن ترمیم اور پرنٹ",
+   "desc": "گھریلو کاروبار کے لیے گول پروڈکٹ لیبلز کی شیٹ۔ مفت پیش منظر دیکھیں، پھر پرنٹ کے لیے تیار PNG یا PDF ڈاؤن لوڈ کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/calendars-and-planners/",
+   "label": "کیلنڈرز اور پلانرز",
+   "title": "کیلنڈرز اور پلانرز | منصور خان اکیڈمی",
+   "desc": "اپنے مہینے، ہفتے، کھانے، عادات، نماز، رمضان اور پڑھائی کی منصوبہ بندی کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/calendars-and-planners/habit-tracker/",
+   "label": "ماہانہ عادات کا ریکارڈ",
+   "title": "ماہانہ عادات کا ریکارڈ | آن لائن ترمیم اور پرنٹ",
+   "desc": "مہینے بھر کی عادات اور روزانہ کی پیش رفت درج کرنے کے لیے قابلِ ترمیم ماہانہ چارٹ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/calendars-and-planners/monthly-calendar/",
+   "label": "ماہانہ کیلنڈر",
+   "title": "ماہانہ کیلنڈر | آن لائن ترمیم اور پرنٹ",
+   "desc": "اپنے خاندان، دفتر یا دکان کے لیے تصویر اور نوٹ کے ساتھ قابلِ ترمیم ماہانہ کیلنڈر۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/calendars-and-planners/prayer-tracker/",
+   "label": "نماز اور تلاوت کا ماہانہ چارٹ",
+   "title": "نماز اور تلاوت کا ماہانہ چارٹ | آن لائن ترمیم اور پرنٹ",
+   "desc": "پانچ وقت کی نماز اور قرآن کی تلاوت کی روزانہ پابندی درج کرنے کے لیے ماہانہ چارٹ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/calendars-and-planners/ramadan-tracker/",
+   "label": "رمضان کے اعمال کا 30 روزہ چارٹ",
+   "title": "رمضان کے اعمال کا 30 روزہ چارٹ | آن لائن ترمیم اور پرنٹ",
+   "desc": "رمضان المبارک کے عبادتی اہداف اور روزانہ کی پیش رفت کے لیے قابلِ ترمیم 30 روزہ چارٹ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/calendars-and-planners/study-timetable/",
+   "label": "طلبہ کا ہفتہ وار ٹائم ٹیبل",
+   "title": "طلبہ کا ہفتہ وار ٹائم ٹیبل | آن لائن ترمیم اور پرنٹ",
+   "desc": "اسکول، ٹیوشن یا ذاتی مطالعے کے لیے قابلِ ترمیم ہفتہ وار ٹائم ٹیبل۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/calendars-and-planners/weekly-meal-planner/",
+   "label": "ہفتہ وار کھانے کا منصوبہ",
+   "title": "ہفتہ وار کھانے کا منصوبہ | آن لائن ترمیم اور پرنٹ",
+   "desc": "گھر کے ہفتہ وار کھانوں اور خریداری کی فہرست ترتیب دینے کے لیے قابلِ ترمیم منصوبہ ساز۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/calendars-and-planners/weekly-planner/",
+   "label": "ہفتہ وار منصوبہ ساز",
+   "title": "ہفتہ وار منصوبہ ساز | آن لائن ترمیم اور پرنٹ",
+   "desc": "پڑھائی، کام اور گھر کے کاموں کی منصوبہ بندی کے لیے قابلِ ترمیم ہفتہ وار شیٹ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/calendars-and-planners/yearly-wall-calendar/",
+   "label": "سال بھر کا دیواری کیلنڈر",
+   "title": "سال بھر کا دیواری کیلنڈر | آن لائن ترمیم اور پرنٹ",
+   "desc": "ایک ہی صفحے پر بارہ مہینوں کا قابلِ ترمیم سالانہ دیواری کیلنڈر۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/cards-and-posters/",
+   "label": "کارڈز اور پوسٹرز",
+   "title": "کارڈز اور پوسٹرز | منصور خان اکیڈمی",
+   "desc": "سالگرہ، عید، شادی، خوش آمدید، سرٹیفکیٹ اور یادگاری تصاویر کے لیے ذاتی ڈیزائن۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/cards-and-posters/baby-announcement/",
+   "label": "نوزائیدہ بچے کی آمد کا اعلان",
+   "title": "نوزائیدہ بچے کی آمد کا اعلان | آن لائن ترمیم اور پرنٹ",
+   "desc": "بچے کے نام، تاریخِ پیدائش، وزن، قد اور تصویر کے ساتھ نوزائیدہ کی آمد کا قابلِ ترمیم اعلان۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/cards-and-posters/birthday-poster/",
+   "label": "سالگرہ کا تصویری پوسٹر",
+   "title": "سالگرہ کا تصویری پوسٹر | آن لائن ترمیم اور پرنٹ",
+   "desc": "بچے کے نام، عمر، تصویر اور تقریب کی تاریخ کے ساتھ قابلِ ترمیم سالگرہ پوسٹر۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/cards-and-posters/certificate/",
+   "label": "اعزازی سرٹیفکیٹ",
+   "title": "اعزازی سرٹیفکیٹ | آن لائن ترمیم اور پرنٹ",
+   "desc": "طالب علم، ملازم یا رضاکار کی کامیابی کے لیے نام اور عنوان کے ساتھ قابلِ ترمیم سرٹیفکیٹ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/cards-and-posters/eid-card/",
+   "label": "عید مبارک کا مبارک باد کارڈ",
+   "title": "عید مبارک کا مبارک باد کارڈ | آن لائن ترمیم اور پرنٹ",
+   "desc": "چاند، ستاروں اور اپنی مبارک باد کے پیغام کے ساتھ قابلِ ترمیم عید کارڈ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/cards-and-posters/kids-room-sign/",
+   "label": "بچوں کے کمرے کا نامی بورڈ",
+   "title": "بچوں کے کمرے کا نامی بورڈ | آن لائن ترمیم اور پرنٹ",
+   "desc": "بچے کے نام، مختصر عبارت اور اضافی سطر کے ساتھ کمرے کے دروازے کا قابلِ ترمیم بورڈ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/cards-and-posters/name-meaning/",
+   "label": "نام اور اس کے معنی کا پوسٹر",
+   "title": "نام اور اس کے معنی کا پوسٹر | آن لائن ترمیم اور پرنٹ",
+   "desc": "نام، معنی اور زبان کی اصل کے ساتھ ذاتی نوعیت کا آرائشی نامی پوسٹر۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/cards-and-posters/photo-frame/",
+   "label": "تصویر کا آرائشی فریم",
+   "title": "تصویر کا آرائشی فریم | آن لائن ترمیم اور پرنٹ",
+   "desc": "تصویر، مختصر عبارت اور تاریخ کے ساتھ قابلِ ترمیم پرنٹ ایبل فوٹو فریم۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/cards-and-posters/quote-wall-art/",
+   "label": "اقتباس کا دیواری پوسٹر",
+   "title": "اقتباس کا دیواری پوسٹر | آن لائن ترمیم اور پرنٹ",
+   "desc": "اپنے پسندیدہ قول، مصنف کے نام اور مختصر عبارت کے ساتھ قابلِ ترمیم دیواری پوسٹر۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/cards-and-posters/thank-you-card/",
+   "label": "شکریہ کا کارڈ",
+   "title": "شکریہ کا کارڈ | آن لائن ترمیم اور پرنٹ",
+   "desc": "مختصر عنوان، تفصیلی پیغام اور بھیجنے والے کے نام کے ساتھ قابلِ ترمیم شکریہ کارڈ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/cards-and-posters/wedding-invitation/",
+   "label": "شادی کا دعوت نامہ",
+   "title": "شادی کا دعوت نامہ | آن لائن ترمیم اور پرنٹ",
+   "desc": "جوڑے کے نام، تاریخ، وقت اور مقام کے ساتھ قابلِ ترمیم شادی کا دعوت نامہ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/cards-and-posters/welcome-sign/",
+   "label": "خوش آمدید کا استقبالیہ بورڈ",
+   "title": "خوش آمدید کا استقبالیہ بورڈ | آن لائن ترمیم اور پرنٹ",
+   "desc": "مہمان یا خاندان کے نام، تقریب اور مقام کے ساتھ قابلِ ترمیم استقبالیہ بورڈ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/health-and-fitness/",
+   "label": "صحت اور فٹنس ٹریکرز",
+   "title": "صحت اور فٹنس ٹریکرز | منصور خان اکیڈمی",
+   "desc": "پانی، موڈ، ورزش، وزن اور جسمانی پیمائش کا ریکارڈ رکھنے کے لیے پرنٹ ایبل ٹریکرز۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/health-and-fitness/mood-tracker/",
+   "label": "موڈ ٹریکر",
+   "title": "موڈ ٹریکر — آن لائن بنائیں اور پرنٹ کریں",
+   "desc": "اس شیٹ میں مہینے کے ہر دن کے لیے خوش، پُرسکون، تھکا ہوا، بے چین، اداس اور ناراض جیسی کیفیات درج کرنے کی جگہ ہے۔ روزانہ متعلقہ خانے میں رنگ بھریں تاکہ وقت کے ساتھ اپنے مزاج کے رجحانات دیکھ سکیں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/health-and-fitness/water-intake-tracker/",
+   "label": "پانی پینے کا ریکارڈ",
+   "title": "پانی پینے کا ریکارڈ — آن لائن بنائیں اور پرنٹ کریں",
+   "desc": "ہر دن کے سامنے آٹھ گلاسوں کے خانے ہیں جنہیں پانی پینے کے بعد نشان زد کیا جا سکتا ہے۔ اپنا ہدف بھی لکھیں، مثلاً روزانہ آٹھ گلاس۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/health-and-fitness/weekly-workout-planner/",
+   "label": "ہفتہ وار ورزش کا منصوبہ",
+   "title": "ہفتہ وار ورزش کا منصوبہ — آن لائن بنائیں اور پرنٹ کریں",
+   "desc": "ہر دن کے لیے ورزش، سیٹ اور ریپس، اور نوٹس کے الگ خانے ہیں۔ ہفتے کا آغاز پیر یا اتوار سے منتخب کیا جا سکتا ہے۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/health-and-fitness/weight-and-measurements-tracker/",
+   "label": "وزن اور جسمانی پیمائش کا ریکارڈ",
+   "title": "وزن اور جسمانی پیمائش کا ریکارڈ — آن لائن بنائیں اور پرنٹ کریں",
+   "desc": "اس شیٹ میں بارہ ہفتوں کے لیے وزن، کمر، سینہ، کولہوں اور اضافی نوٹس کے خانے ہیں۔ روزانہ تبدیلیوں کے بجائے طویل مدت کی پیش رفت دیکھنے میں مدد ملتی ہے۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/home-and-family/",
+   "label": "گھر اور خاندان",
+   "title": "گھر اور خاندان | منصور خان اکیڈمی",
+   "desc": "گھر کی صفائی، خریداری اور پسندیدہ کھانوں کی ترکیبیں منظم رکھنے کے لیے ڈیزائن۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/home-and-family/grocery-list/",
+   "label": "گھر کی خریداری کی فہرست",
+   "title": "گھر کی خریداری کی فہرست | آن لائن ترمیم اور پرنٹ",
+   "desc": "گھر، رمضان یا تقریب کی خریداری کے لیے عنوانات اور چیک باکس کے ساتھ قابلِ ترمیم فہرست۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/home-and-family/home-cleaning-schedule/",
+   "label": "گھر کی صفائی کا ہفتہ وار شیڈول",
+   "title": "گھر کی صفائی کا ہفتہ وار شیڈول | آن لائن ترمیم اور پرنٹ",
+   "desc": "گھر کے کاموں اور ہفتے کے دنوں کے مطابق صفائی کی ذمہ داریاں درج کرنے کا قابلِ ترمیم چارٹ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/home-and-family/recipe-card/",
+   "label": "ترکیبِ کھانا لکھنے کا کارڈ",
+   "title": "ترکیبِ کھانا لکھنے کا کارڈ | آن لائن ترمیم اور پرنٹ",
+   "desc": "اجزا اور مرحلہ وار طریقہ درج کرنے کے لیے قابلِ ترمیم ترکیبِ کھانا کارڈ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/islamic-and-wall-art/",
+   "label": "اسلامی ڈیزائن اور وال آرٹ",
+   "title": "اسلامی ڈیزائن اور وال آرٹ | منصور خان اکیڈمی",
+   "desc": "عربی خطاطی، قرآن کے پاروں کی تکمیل اور رمضان کے نیک اعمال کے لیے خوبصورت ڈیزائن۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/islamic-and-wall-art/arabic-calligraphy-wall-art/",
+   "label": "عربی خطاطی کا وال آرٹ",
+   "title": "عربی خطاطی کا وال آرٹ — آن لائن تیار کریں",
+   "desc": "اس پوسٹر میں عربی عبارت بڑے خطاطی انداز میں، اس کا اردو یا انگریزی ترجمہ اور حوالہ درج کیا جا سکتا ہے۔ ابتدائی عبارت بسم اللہ ہے، جسے اپنی پسند کی عبارت سے بدل سکتے ہیں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/islamic-and-wall-art/quran-juz-tracker/",
+   "label": "قرآنِ مجید کے پاروں کا ٹریکر",
+   "title": "قرآنِ مجید کے پاروں کا ٹریکر — آن لائن تیار کریں",
+   "desc": "اس ٹریکر میں پارہ 1 سے پارہ 30 تک تیس خانے ہیں۔ ہر پارہ مکمل کرنے کے بعد متعلقہ خانے پر نشان لگائیں اور اپنا نام یا مختصر پیغام شامل کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/islamic-and-wall-art/ramadan-good-deeds-calendar/",
+   "label": "رمضان کے نیک اعمال کا کیلنڈر",
+   "title": "رمضان کے نیک اعمال کا کیلنڈر — آن لائن تیار کریں",
+   "desc": "اس کیلنڈر میں رمضان کے تیس دنوں کے لیے الگ خانے ہیں۔ ہر دن ایک نیک عمل لکھیں؛ اوپر چاند اور ستاروں کی آرائش ہے۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/journals-and-planning/",
+   "label": "جرنلز اور منصوبہ بندی",
+   "title": "جرنلز اور منصوبہ بندی | منصور خان اکیڈمی",
+   "desc": "شکرگزاری، روزانہ کے کام اور ذاتی اہداف لکھنے کے لیے قابلِ ترمیم صفحات۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/journals-and-planning/daily-planner/",
+   "label": "روزانہ کے کاموں کا منصوبہ ساز",
+   "title": "روزانہ کے کاموں کا منصوبہ ساز | آن لائن ترمیم اور پرنٹ",
+   "desc": "صبح چھ بجے سے رات نو بجے تک کے اوقات، اہم ترجیحات اور نوٹس کے ساتھ روزانہ منصوبہ ساز۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/journals-and-planning/goal-planner/",
+   "label": "مقصد حاصل کرنے کا منصوبہ ساز",
+   "title": "مقصد حاصل کرنے کا منصوبہ ساز | آن لائن ترمیم اور پرنٹ",
+   "desc": "ایک مقصد، اس کی اہمیت، درکار وسائل، عملی اقدامات اور پیش رفت درج کرنے کے لیے قابلِ ترمیم شیٹ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/journals-and-planning/gratitude-journal-page/",
+   "label": "شکرگزاری کا روزنامچہ",
+   "title": "شکرگزاری کا روزنامچہ | آن لائن ترمیم اور پرنٹ",
+   "desc": "روزانہ شکرگزاری اور مثبت سوچ پر غور کرنے کے لیے سوالات اور لکھنے کی جگہ والا صفحہ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/kids-and-education/",
+   "label": "بچوں اور تعلیم کے لیے",
+   "title": "بچوں اور تعلیم کے لیے | منصور خان اکیڈمی",
+   "desc": "بچوں کی لکھائی، حروف، انعامات، روزمرہ معمول، اسکول لیبلز اور تعلیمی سرگرمیوں کے ڈیزائن۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/kids-and-education/abc-alphabet-poster/",
+   "label": "انگریزی حروفِ تہجی کا پوسٹر",
+   "title": "انگریزی حروفِ تہجی کا پوسٹر | آن لائن ترمیم اور پرنٹ",
+   "desc": "A سے Z تک بڑے اور چھوٹے انگریزی حروف کا رنگین پوسٹر، جس پر بچے کا نام بھی شامل کیا جا سکتا ہے۔ مفت پیش منظر دیکھیں اور پرنٹ کے لیے تیار PNG یا PDF حاصل کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/kids-and-education/behavior-chart/",
+   "label": "بچوں کے رویّے کا ہفتہ وار چارٹ",
+   "title": "بچوں کے رویّے کا ہفتہ وار چارٹ | آن لائن ترمیم اور پرنٹ",
+   "desc": "ہفتہ وار رویّوں کا چارٹ، جس میں ایک ہدف اور ہر دن کے لیے خانوں کی مدد سے پیش رفت درج کی جا سکتی ہے۔ مفت پیش منظر دیکھیں اور پرنٹ کے لیے تیار PNG یا PDF حاصل کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/kids-and-education/book-cover-page/",
+   "label": "کتاب کا ذاتی سرورق",
+   "title": "کتاب کا ذاتی سرورق | آن لائن ترمیم اور پرنٹ",
+   "desc": "طالب علم کے نام، جماعت اور مضمون کے ساتھ کتاب یا کاپی کے لیے قابلِ ترمیم سرورق۔ مفت پیش منظر دیکھیں اور پرنٹ کے لیے تیار PNG یا PDF حاصل کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/kids-and-education/chore-chart/",
+   "label": "بچوں کے گھریلو کاموں کا چارٹ",
+   "title": "بچوں کے گھریلو کاموں کا چارٹ | آن لائن ترمیم اور پرنٹ",
+   "desc": "بچوں کے روزانہ یا ہفتہ وار گھریلو کام، ذمہ داریاں اور مکمل ہونے کی نشاندہی کے لیے چارٹ۔ مفت پیش منظر دیکھیں اور پرنٹ کے لیے تیار PNG یا PDF حاصل کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/kids-and-education/daily-routine-chart/",
+   "label": "بچوں کے روزانہ معمول کا چارٹ",
+   "title": "بچوں کے روزانہ معمول کا چارٹ | آن لائن ترمیم اور پرنٹ",
+   "desc": "صبح سے رات تک بچوں کے روزانہ معمول، سرگرمیوں اور ذمہ داریوں کو ترتیب دینے کا چارٹ۔ مفت پیش منظر دیکھیں اور پرنٹ کے لیے تیار PNG یا PDF حاصل کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/kids-and-education/handwriting-practice/",
+   "label": "خوش خطی اور لکھائی کی مشق",
+   "title": "خوش خطی اور لکھائی کی مشق | آن لائن ترمیم اور پرنٹ",
+   "desc": "بچوں کے لیے حروف، الفاظ اور جملوں کی لکھائی بہتر بنانے کا قابلِ تخصیص مشقی صفحہ۔ مفت پیش منظر دیکھیں اور پرنٹ کے لیے تیار PNG یا PDF حاصل کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/kids-and-education/name-tracing-sheet/",
+   "label": "نام لکھنے کی مشقی شیٹ",
+   "title": "نام لکھنے کی مشقی شیٹ | آن لائن ترمیم اور پرنٹ",
+   "desc": "بچوں کے نام کو دیکھ کر اور اس پر لکھ کر مشق کرنے کے لیے ذاتی نوعیت کی ٹریسنگ شیٹ۔ مفت پیش منظر دیکھیں اور پرنٹ کے لیے تیار PNG یا PDF حاصل کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/kids-and-education/notebook-labels/",
+   "label": "کاپیوں کے نام کے لیبلز",
+   "title": "کاپیوں کے نام کے لیبلز | آن لائن ترمیم اور پرنٹ",
+   "desc": "اسکول کی کاپیوں اور کتابوں پر لگانے کے لیے طالب علم کے نام اور مضمون والے قابلِ ترمیم لیبلز۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/kids-and-education/numbers-1-to-100-chart/",
+   "label": "1 سے 100 تک گنتی کا چارٹ",
+   "title": "1 سے 100 تک گنتی کا چارٹ | آن لائن ترمیم اور پرنٹ",
+   "desc": "بچوں کو 1 سے 100 تک اعداد سکھانے اور گنتی کی مشق کے لیے قابلِ ترمیم چارٹ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/kids-and-education/reward-chart/",
+   "label": "بچوں کے لیے انعامات کا چارٹ",
+   "title": "بچوں کے لیے انعامات کا چارٹ | آن لائن ترمیم اور پرنٹ",
+   "desc": "بچے کے ہدف اور اس کی روزانہ پیش رفت درج کرنے کے لیے قابلِ ترمیم انعامات کا چارٹ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/kids-and-education/school-name-labels/",
+   "label": "اسکول کے نام والے لیبلز",
+   "title": "اسکول کے نام والے لیبلز | آن لائن ترمیم اور پرنٹ",
+   "desc": "اسکول کی اشیا پر لگانے کے لیے طالب علم کے نام اور اسکول کی معلومات والے قابلِ ترمیم لیبلز۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/kids-and-education/star-student-award/",
+   "label": "نمایاں طالب علم کا اعزازی سرٹیفکیٹ",
+   "title": "نمایاں طالب علم کا اعزازی سرٹیفکیٹ | آن لائن ترمیم اور پرنٹ",
+   "desc": "طالب علم کی محنت، اچھی کارکردگی یا مثبت رویے کی تعریف کے لیے قابلِ ترمیم اعزازی ڈیزائن۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/kids-and-education/urdu-alphabet-poster/",
+   "label": "ذاتی نوعیت کا اردو حروف تہجی پوسٹر",
+   "title": "ذاتی نوعیت کا اردو حروف تہجی پوسٹر: آن لائن ترمیم اور پرنٹ",
+   "desc": "اردو حروف تہجی کا پوسٹر جس پر بچے کا نام بھی شامل کیا جا سکتا ہے۔ مفت پیش منظر دیکھیں اور پرنٹ کے لیے تیار PNG یا PDF حاصل کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/party-and-invitations/",
+   "label": "پارٹی اور دعوت نامے",
+   "title": "پارٹی اور دعوت نامے | منصور خان اکیڈمی",
+   "desc": "سالگرہ، بے بی شاور، شادی، تحائف اور تقریبات کے لیے دعوت نامے اور سجاوٹی ڈیزائن۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/party-and-invitations/baby-shower-invitation/",
+   "label": "گود بھرائی کی تقریب کا دعوت نامہ",
+   "title": "گود بھرائی کی تقریب کا دعوت نامہ | آن لائن ترمیم اور پرنٹ",
+   "desc": "والدہ بننے والی خاتون کے نام، تاریخ، وقت اور مقام کے ساتھ قابلِ ترمیم دعوت نامہ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/party-and-invitations/birthday-name-banner/",
+   "label": "سالگرہ کے نام کا بینر",
+   "title": "سالگرہ کے نام کا بینر | آن لائن ترمیم اور پرنٹ",
+   "desc": "بچے کے نام اور سالگرہ کی مبارک باد والے جھنڈی نما قابلِ ترمیم بینر۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/party-and-invitations/birthday-party-invitation/",
+   "label": "سالگرہ کی تقریب کا دعوت نامہ",
+   "title": "سالگرہ کی تقریب کا دعوت نامہ | آن لائن ترمیم اور پرنٹ",
+   "desc": "غباروں، بچے کے نام، تاریخ، وقت، مقام اور تصویر کے ساتھ قابلِ ترمیم دعوت نامہ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/party-and-invitations/gift-tags-sheet/",
+   "label": "تحفوں کے ٹیگ",
+   "title": "تحفوں کے ٹیگ — آن لائن بنائیں اور پرنٹ کریں",
+   "desc": "ایک صفحے پر بارہ ٹیگ ہیں۔ ہر ٹیگ پر اپنا پیغام، ’کس کے لیے‘ اور ’کس کی طرف سے‘ کی جگہ موجود ہے۔ انہیں کاٹ کر دھاگے کے لیے سوراخ کر لیں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/party-and-invitations/menu-card/",
+   "label": "تقریب یا ریسٹورنٹ کا مینو کارڈ",
+   "title": "تقریب یا ریسٹورنٹ کا مینو کارڈ — آن لائن بنائیں اور پرنٹ کریں",
+   "desc": "اوپر تقریب یا ریسٹورنٹ کا نام لکھیں اور کھانوں کو ابتدائی پکوان، مرکزی کھانا اور میٹھا جیسے عنوانات کے تحت ترتیب دیں۔ ہر عنوان سے پہلے # لگائیں اور ہر ڈش الگ سطر میں لکھیں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/party-and-invitations/table-number-cards/",
+   "label": "میزوں کے نمبر کارڈ",
+   "title": "میزوں کے نمبر کارڈ — آن لائن بنائیں اور پرنٹ کریں",
+   "desc": "ایک صفحے پر چار کارڈ، ہر ایک پر بڑا نمبر اور تقریب کا نام۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/party-and-invitations/wedding-event-invitation/",
+   "label": "شادی کی تقریب کا دعوت نامہ",
+   "title": "شادی کی تقریب کا دعوت نامہ — آن لائن بنائیں اور پرنٹ کریں",
+   "desc": "نکاح، مہندی، بارات، ولیمے اور منگنی کے لیے ایک قابلِ تخصیص ڈیزائن۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/party-games/",
+   "label": "پارٹی گیمز",
+   "title": "پارٹی گیمز | منصور خان اکیڈمی",
+   "desc": "خاندان، بچوں، کلاس روم اور تقریبات کے لیے اندازہ لگانے اور سوال جواب کے پرنٹ ایبل گیمز۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/party-games/guess-who-baby-photo-card/",
+   "label": "بچپن کی تصویر سے پہچانیے",
+   "title": "بچپن کی تصویر سے پہچانیے — آن لائن تیار کریں",
+   "desc": "بچپن کی تصویر اپ لوڈ کریں، ایک دلچسپ اشارہ لکھیں اور کارڈ پرنٹ کریں۔ مہمان اپنا اندازہ درج کر سکتے ہیں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/party-games/guess-who-board/",
+   "label": "گیم بورڈ",
+   "title": "گیم بورڈ: اندازہ لگائیں کون؟: آن لائن ترمیم اور پرنٹ",
+   "desc": "24 کرداروں اور قابلِ ترمیم ناموں کے ساتھ پرنٹ ایبل گیم بورڈ۔ مفت پیش منظر دیکھیں اور PNG یا PDF حاصل کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/party-games/guess-who-character-cards/",
+   "label": "کردار پہچاننے کے کارڈ",
+   "title": "کردار پہچاننے کے کارڈ — آن لائن تیار کریں",
+   "desc": "ہر کارڈ پر ایک کردار کا چہرہ اور نام ہوتا ہے۔ کھلاڑی ایک کارڈ خفیہ طور پر اٹھاتا ہے اور دوسرا کھلاڑی ہاں یا نہیں والے سوالات سے کردار پہچانتا ہے۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/party-games/guess-who-score-sheet/",
+   "label": "اندازہ لگانے کے کھیل کا اسکور کارڈ",
+   "title": "اندازہ لگانے کے کھیل کا اسکور کارڈ — آن لائن تیار کریں",
+   "desc": "کھلاڑیوں یا ٹیموں کے نام لکھیں اور ہر راؤنڈ کے بعد نمبر درج کریں۔ آخری کالم میں مجموعی نمبر جمع کر کے فاتح معلوم کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/party-games/who-am-i-clue-cards/",
+   "label": "میں کون ہوں؟ اشاروں والے کارڈ",
+   "title": "میں کون ہوں؟ اشاروں والے کارڈ — آن لائن تیار کریں",
+   "desc": "ہر کارڈ پر تین نمبر وار اشارے اور نیچے جواب درج ہوتا ہے۔ ہر کارڈ ایک سطر میں اس ترتیب سے لکھیں: جواب | پہلا اشارہ | دوسرا اشارہ | تیسرا اشارہ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/party-games/yes-or-no-question-cards/",
+   "label": "ہاں یا نہیں والے سوالات کے کارڈ",
+   "title": "ہاں یا نہیں والے سوالات کے کارڈ — آن لائن تیار کریں",
+   "desc": "موضوع منتخب کریں: خاندان اور دوست، بچوں کی پارٹی، کلاس روم، دفتر، عید و رمضان یا عمومی سوالات۔ اپنے سوالات بھی شامل کیے جا سکتے ہیں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/resume-and-career/",
+   "label": "ریزیومے اور کیریئر",
+   "title": "ریزیومے اور کیریئر | منصور خان اکیڈمی",
+   "desc": "پیشہ ورانہ سی وی، کور لیٹر اور ملازمت کی درخواستوں کا ریکارڈ تیار کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/resume-and-career/cover-letter/",
+   "label": "ملازمت کے لیے تعارفی خط",
+   "title": "ملازمت کے لیے تعارفی خط — آن لائن بنائیں اور پرنٹ کریں",
+   "desc": "نام اور رابطے کی تفصیل کے بعد عہدہ، کمپنی اور درخواست کا خط لکھیں۔ خالی سطر سے نیا پیراگراف شروع ہوتا ہے۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/resume-and-career/job-application-tracker/",
+   "label": "ملازمت کی درخواستوں کا ریکارڈ",
+   "title": "ملازمت کی درخواستوں کا ریکارڈ — آن لائن بنائیں اور پرنٹ کریں",
+   "desc": "ہر درخواست کے لیے کمپنی، عہدہ، تاریخ اور موجودہ کیفیت درج کریں تاکہ فالو اَپ رہ نہ جائے۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/resume-and-career/resume-cv/",
+   "label": "ریزیومے / سی وی",
+   "title": "ریزیومے / سی وی — آن لائن بنائیں اور پرنٹ کریں",
+   "desc": "نام، عہدہ، تعلیم، تجربے اور مہارتوں کے ساتھ ایک صفحے کا ریزیومے تیار کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/student-and-study/",
+   "label": "طلبہ اور پڑھائی",
+   "title": "طلبہ اور پڑھائی | منصور خان اکیڈمی",
+   "desc": "کتابیں پڑھنے، اسائنمنٹس اور امتحانات کی تیاری کے لیے اسٹڈی ٹریکرز۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/student-and-study/assignment-tracker/",
+   "label": "اسائنمنٹ ٹریکر",
+   "title": "اسائنمنٹ ٹریکر — آن لائن بنائیں اور پرنٹ کریں",
+   "desc": "مضمون، کام کی تفصیل اور جمع کرانے کی آخری تاریخ درج کریں؛ کام مکمل ہونے پر دائرے میں نشان لگائیں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/student-and-study/exam-revision-planner/",
+   "label": "امتحان کی تیاری کا منصوبہ",
+   "title": "امتحان کی تیاری کا منصوبہ — آن لائن بنائیں اور پرنٹ کریں",
+   "desc": "ہر مضمون کے لیے امتحان کی تاریخ اور دہرائی کے تین مراحل درج کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/student-and-study/reading-log/",
+   "label": "مطالعے کا ریکارڈ",
+   "title": "مطالعے کا ریکارڈ — آن لائن بنائیں اور پرنٹ کریں",
+   "desc": "کتاب کا عنوان، مصنف، تکمیل کی تاریخ اور پانچ ستاروں کے ذریعے درجہ بندی درج کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/teachers-and-classroom/",
+   "label": "اساتذہ اور کلاس روم",
+   "title": "اساتذہ اور کلاس روم | منصور خان اکیڈمی",
+   "desc": "حاضری رجسٹر، ہفتہ وار سبق پلان، نشستوں کا چارٹ اور کلاس روم کے قواعد۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/teachers-and-classroom/attendance-register/",
+   "label": "حاضری رجسٹر",
+   "title": "حاضری رجسٹر — آن لائن تیار کریں",
+   "desc": "اس رجسٹر میں بائیں جانب طلبہ کے نام اور ساتھ پورے مہینے کے دنوں کا خانہ دار جدول ہے۔ اسے اسکول، ٹیوشن سینٹر یا تربیتی نشستوں کے لیے استعمال کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/teachers-and-classroom/classroom-rules-poster/",
+   "label": "کلاس روم کے اصولوں کا پوسٹر",
+   "title": "کلاس روم کے اصولوں کا پوسٹر — آن لائن تیار کریں",
+   "desc": "اپنے کلاس روم کے اصول ایک عنوان کے نیچے نمبر وار فہرست میں لکھیں۔ ہر اصول الگ سطر میں درج کریں تاکہ پوسٹر خودکار طور پر ترتیب پا جائے۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/teachers-and-classroom/classroom-seating-chart/",
+   "label": "کلاس روم میں نشستوں کا نقشہ",
+   "title": "کلاس روم میں نشستوں کا نقشہ — آن لائن تیار کریں",
+   "desc": "اس نقشے میں سامنے تختہ اور استاد کی میز، جبکہ طلبہ کے لیے چھ نشستوں کی پانچ قطاریں ہیں۔ ہر نشست پر طالب علم کا نام لکھیں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/teachers-and-classroom/homework-tracker/",
+   "label": "گھر کے کام کا ریکارڈ",
+   "title": "گھر کے کام کا ریکارڈ — آن لائن تیار کریں",
+   "desc": "طالب علم روزانہ کا ہوم ورک درج کرے اور مکمل ہونے پر نشان لگائے۔ ہفتہ وار ہدف کام جاری رکھنے کی ترغیب دیتا ہے۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/teachers-and-classroom/weekly-lesson-plan/",
+   "label": "ہفتہ وار تدریسی منصوبہ",
+   "title": "ہفتہ وار تدریسی منصوبہ — آن لائن تیار کریں",
+   "desc": "یہ خاکہ پیر سے جمعہ تک اسکول کے ہفتے کو الگ کالموں میں تقسیم کرتا ہے، جہاں استاد ہر مضمون کا موضوع درج کر سکتا ہے۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/travel-and-umrah/",
+   "label": "سفر اور عمرہ",
+   "title": "سفر اور عمرہ | منصور خان اکیڈمی",
+   "desc": "سامان کی فہرست، عمرہ چیک لسٹ اور سفر کے روزانہ شیڈول کی منصوبہ بندی کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/travel-and-umrah/packing-list/",
+   "label": "سفر کے سامان کی فہرست",
+   "title": "سفر کے سامان کی فہرست: آن لائن ترمیم اور پرنٹ",
+   "desc": "سفر کے لیے کپڑوں، دستاویزات، صحت اور دیگر ضروری اشیا کی قابلِ ترمیم پیکنگ لسٹ۔ مفت پیش منظر اور پرنٹ کے لیے PNG یا PDF۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/travel-and-umrah/trip-itinerary/",
+   "label": "ذاتی نوعیت کا سفر کا پروگرام",
+   "title": "ذاتی نوعیت کا سفر کا پروگرام: آن لائن ترمیم اور پرنٹ",
+   "desc": "دنوں کے حساب سے صبح، دوپہر اور شام کے منصوبوں والا سفری پروگرام۔ مفت پیش منظر دیکھیں، پھر پرنٹ کے لیے تیار PNG یا PDF ڈاؤن لوڈ کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/personalized-printables/travel-and-umrah/umrah-checklist/",
+   "label": "ذاتی نوعیت کی عمرہ چیک لسٹ",
+   "title": "ذاتی نوعیت کی عمرہ چیک لسٹ: آن لائن ترمیم اور پرنٹ",
+   "desc": "عمرہ چیک لسٹ میں دستاویزات، لباس، صحت اور عبادت سے متعلق ضروری اشیا شامل ہیں۔ مفت پیش منظر دیکھیں اور پرنٹ کے لیے PNG یا PDF حاصل کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/privacy-policy/",
+   "label": "پرائیویسی پالیسی",
+   "title": "پرائیویسی پالیسی | منصور خان اکیڈمی",
+   "desc": "منصور خان اکیڈمی کی ویب سائٹ پر ڈیٹا، کوکیز، تجزیاتی معلومات، اشتہارات اور رازداری سے متعلق پالیسی۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/QR-Service-Provider/dough-dai/",
+   "label": "ڈو ڈائی (Dough Dai)",
+   "title": "ڈو ڈائی (Dough Dai) – Menu & WhatsApp Orders | Dargai Bazar",
+   "desc": "ڈو ڈائی (Dough Dai), Tariq Market, Dargai Bazar. Pizza, burgers, wraps, chicken and more. delivery available. Order on WhatsApp.",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/terms/",
+   "label": "استعمال کی شرائط",
+   "title": "استعمال کی شرائط | منصور خان اکیڈمی",
+   "desc": "منصور خان اکیڈمی کی ویب سائٹ، مفت ایپس اور آن لائن ٹولز استعمال کرنے کی شرائط۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/tilawat/",
+   "label": "قرآن تلاوت",
+   "title": "قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں",
+   "desc": "Quran recitation practice: listen to the reciter, record your own recitation, and send the video to your teacher. قرآن تلاوت کی مشق۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/tools/",
+   "label": "مفت آن لائن ٹولز",
+   "title": "مفت آن لائن ٹولز | منصور خان اکیڈمی",
+   "desc": "ویڈیو، آڈیو، ٹیکسٹ، حساب کتاب، امیج اور روزمرہ کاموں کے لیے مفت آن لائن ٹولز۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/",
+   "label": "منصور خان اکیڈمی ٹولز",
+   "title": "منصور خان اکیڈمی ٹولز | مفت آن لائن ٹولز by Mansoor Khan",
+   "desc": "منصور خان اکیڈمی ٹولز: free online tools by Mansoor Khan. Video to audio converter, video and audio to text, AI video editor, AI video prompt builder, word counter, password generator, JSON formatter, image compressor and more. No sign-up.",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/age-calculator/",
+   "label": "عمر معلوم کرنے کا کیلکولیٹر",
+   "title": "عمر معلوم کرنے کا کیلکولیٹر | منصور خان اکیڈمی",
+   "desc": "مفت عمر کیلکولیٹر۔ تاریخ پیدائش درج کریں اور اپنی عمر سال، مہینے اور دنوں میں، گزرے ہوئے کل دن اور اگلی سالگرہ تک باقی دن معلوم کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/ai-video-prompt-builder/",
+   "label": "AI ویڈیو پرامپٹ بلڈر",
+   "title": "AI ویڈیو پرامپٹ بلڈر: ویڈیو بنانے کے لیے پرامپٹس تیار کریں | منصور خان اکیڈمی",
+   "desc": "موضوع، اسٹائل، کیمرہ، روشنی اور موڈ منتخب کرکے AI ویڈیو اور امیج جنریٹرز کے لیے پرامپٹ بنائیں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/base64-encoder-decoder/",
+   "label": "Base64 انکوڈر اور ڈیکوڈر",
+   "title": "Base64 انکوڈر اور ڈیکوڈر: متن کو Base64 میں بدلیں | منصور خان اکیڈمی",
+   "desc": "اردو، عربی اور ایموجی سمیت متن کو Base64 میں انکوڈ یا ڈیکوڈ کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/color-converter/",
+   "label": "رنگوں کا کنورٹر",
+   "title": "رنگوں کا کنورٹر: HEX، RGB اور HSL رنگ تبدیل کریں | منصور خان اکیڈمی",
+   "desc": "رنگوں کو HEX، RGB اور HSL فارمیٹس میں تبدیل کریں، کلر پکَر اور لائیو پری ویو کے ساتھ۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/hashtag-generator/",
+   "label": "یوٹیوب، ریلز اور ٹک ٹاک کے لیے ہیش ٹیگ جنریٹر",
+   "title": "یوٹیوب، ریلز اور ٹک ٹاک کے لیے ہیش ٹیگ جنریٹر | منصور خان اکیڈمی",
+   "desc": "موضوع یا کیپشن سے یوٹیوب شارٹس، انسٹاگرام ریلز، ٹک ٹاک اور فیس بک کے لیے ہیش ٹیگز بنائیں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/image-compressor/",
+   "label": "امیج کمپریسر اور ریسائزر",
+   "title": "امیج کمپریسر اور ریسائزر: تصویر کا سائز کم کریں | منصور خان اکیڈمی",
+   "desc": "JPG، PNG اور WebP تصاویر کو براؤزر میں کمپریس اور ریسائز کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/json-formatter/",
+   "label": "JSON فارمیٹر اور ویلیڈیٹر",
+   "title": "JSON فارمیٹر اور ویلیڈیٹر: JSON درست اور خوبصورت بنائیں | منصور خان اکیڈمی",
+   "desc": "JSON کو فارمیٹ، منیفائی اور ویلیڈیٹ کریں اور غلطیوں کی واضح نشاندہی حاصل کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/password-generator/",
+   "label": "پاس ورڈ جنریٹر",
+   "title": "پاس ورڈ جنریٹر: مضبوط اور محفوظ رینڈم پاس ورڈ | منصور خان اکیڈمی",
+   "desc": "اپنے براؤزر میں 8 سے 64 حروف تک مضبوط رینڈم پاس ورڈ بنائیں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/percentage-calculator/",
+   "label": "فیصد کیلکولیٹر",
+   "title": "فیصد کیلکولیٹر | منصور خان اکیڈمی",
+   "desc": "مفت فیصد کیلکولیٹر۔ کسی عدد کا فیصد، ایک عدد دوسرے کا کتنا فیصد ہے، اور دو اعداد کے درمیان فیصدی اضافہ یا کمی معلوم کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/presenter-recorder/",
+   "label": "اردو اور انگریزی پریزنٹر ریکارڈر",
+   "title": "اردو اور انگریزی پریزنٹر ریکارڈر | منصور خان اکیڈمی",
+   "desc": "",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/talking-head-video-maker/",
+   "label": "ٹاکنگ ہیڈ ویڈیو میکر",
+   "title": "ٹاکنگ ہیڈ ویڈیو میکر | منصور خان اکیڈمی",
+   "desc": "اپنی گفتگو کی ویڈیو اپ لوڈ کریں اور اس کے ساتھ کیپشن، گرافکس اور بی رول تیار کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/text-case-converter/",
+   "label": "ٹیکسٹ کیس کنورٹر",
+   "title": "ٹیکسٹ کیس کنورٹر: بڑے اور چھوٹے حروف | منصور خان اکیڈمی",
+   "desc": "انگریزی متن کو بڑے حروف، چھوٹے حروف، ٹائٹل کیس، camelCase، snake_case اور kebab-case میں تبدیل کرنے کا مفت ٹول۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/transcript-video-maker/",
+   "label": "ٹرانسکرپٹ سے ویڈیو بنائیں",
+   "title": "ٹرانسکرپٹ سے ویڈیو بنائیں | منصور خان اکیڈمی",
+   "desc": "اردو اور انگریزی متن سے ویڈیو، کیپشن، بی رول اور موشن گرافکس تیار کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/unit-converter/",
+   "label": "یونٹ کنورٹر",
+   "title": "یونٹ کنورٹر: لمبائی، وزن، درجہ حرارت اور ڈیٹا | منصور خان اکیڈمی",
+   "desc": "لمبائی، وزن، درجہ حرارت اور ڈیٹا سائز کی اکائیوں کو فوری تبدیل کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/Video-%26-Audio-to-Text/",
+   "label": "ویڈیو اور آڈیو سے متن",
+   "title": "ویڈیو اور آڈیو سے متن: اردو، پشتو سمیت 30 سے زائد زبانیں | منصور خان اکیڈمی",
+   "desc": "ویڈیو یا آڈیو فائل سے اردو، پشتو اور 30 سے زائد زبانوں میں تقریر کو متن میں تبدیل کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/video-editor/",
+   "label": "کلاؤڈ کٹ AI ویڈیو ایڈیٹر",
+   "title": "کلاؤڈ کٹ AI ویڈیو ایڈیٹر | منصور خان اکیڈمی",
+   "desc": "ویڈیو ٹرانسکرائب کریں، الفاظ منتخب کرکے کٹ لگائیں اور ویڈیو ایکسپورٹ کریں۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/Video-to-Audio-Converter/",
+   "label": "ویڈیو سے آڈیو کنورٹر",
+   "title": "ویڈیو سے آڈیو کنورٹر: MP3، WAV یا اصل آڈیو | منصور خان اکیڈمی",
+   "desc": "ویڈیو سے MP3، WAV یا اصل آڈیو نکالیں۔ فائل آپ کے ڈیوائس پر ہی پروسیس ہوتی ہے۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Tools/word-counter/",
+   "label": "الفاظ اور حروف گننے کا ٹول",
+   "title": "الفاظ اور حروف گننے کا ٹول | منصور خان اکیڈمی",
+   "desc": "مفت اردو ورڈ کاؤنٹر۔ متن پیسٹ کریں اور الفاظ، حروف، جملے، پیراگراف اور مطالعے کا وقت فوراً معلوم کریں۔ تمام کام براؤزر میں ہوتا ہے۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/websites/",
+   "label": "ویب سائٹ ڈیزائن اور مفت ٹیمپلیٹس",
+   "title": "ویب سائٹ ڈیزائن اور مفت ٹیمپلیٹس | منصور خان اکیڈمی",
+   "desc": "کاروبار، آن لائن شاپ، اکیڈمی، پورٹ فولیو، سیلون اور تقریبات کے لیے ویب سائٹ ڈیزائن اور مفت ایڈیٹر۔",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Websites/",
+   "label": "Website Developer in Dargai, Malakand and Pakistan",
+   "title": "Website Developer in Dargai, Malakand and Pakistan | Mansoor Khan",
+   "desc": "Website developer in Dargai, Malakand, building websites for businesses across Khyber Pakhtunkhwa and Pakistan: restaurant menus, online shops with WhatsApp orders, business sites, portfolios and booking pages. See live examples.",
+   "group": "page",
+   "menu": true
+  },
+  {
+   "url": "/ur/Websites/editor/",
+   "label": "مفت ویب سائٹ ٹیمپلیٹ ایڈیٹر",
+   "title": "مفت ویب سائٹ ٹیمپلیٹ ایڈیٹر: ترمیم اور ڈاؤن لوڈ | منصور خان اکیڈمی",
+   "desc": "اپنے براؤزر میں ویب سائٹ ٹیمپلیٹ میں ترمیم کریں۔ متن، تصاویر، رنگ اور واٹس ایپ نمبر تبدیل کرکے اپنی ویب سائٹ ڈاؤن لوڈ کریں۔ موبائل پر بھی کام کرتا ہے۔",
+   "group": "page",
+   "menu": true
+  },
+  {
    "url": "/Websites/",
    "label": "Websites",
-   "title": "Website Examples: What Websites Can I Get Built? | Mansoor Khan Academy",
-   "desc": "See the websites Mansoor Khan Academy builds: restaurant menus, online shops with WhatsApp orders, business sites, portfolios, academy sites, invitations, booking pages and more. View live examples.",
+   "title": "Website Developer in Dargai, Malakand and Pakistan | Mansoor Khan",
+   "desc": "Website developer in Dargai, Malakand, building websites for businesses across Khyber Pakhtunkhwa and Pakistan: restaurant menus, online shops with WhatsApp orders, business sites, portfolios and booking pages. See live examples.",
    "group": "page",
    "menu": true
   }

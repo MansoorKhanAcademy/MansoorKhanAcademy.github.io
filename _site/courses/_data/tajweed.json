@@ -1,0 +1,16 @@
+{
+ "slug": "tajweed",
+ "cat": "islamic",
+ "custom": true,
+ "path_ur": "courses/tajweed/",
+ "path_en": "courses/en/tajweed/",
+ "ur": {
+  "title": "تجوید کورس",
+  "desc": "تجوید کے بنیادی قواعد، چھ اسباق، تلاوت کی مشق اور استاد سے اصلاح۔ مفت۔"
+ },
+ "en": {
+  "title": "Tajweed Course",
+  "desc": "The basic rules of Tajweed in six lessons, recitation practice and teacher correction. Free."
+ },
+ "order": 10
+}
