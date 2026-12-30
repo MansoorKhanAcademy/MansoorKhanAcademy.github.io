@@ -65,6 +65,46 @@
        }
       }
      ]
+    },
+    {
+     "id": "business",
+     "icon": "📈",
+     "title": {
+      "ur": "بزنس",
+      "en": "Business"
+     },
+     "courses": [
+      {
+       "id": "affiliate-marketing",
+       "title": {
+        "ur": "ایفیلیئیٹ مارکیٹنگ: پہلا قدم",
+        "en": "Affiliate Marketing: First Step"
+       },
+       "desc": {
+        "ur": "آسان سبق، کوئز اور عملی ٹاسک کے ساتھ ایفیلیئیٹ مارکیٹنگ کی بنیاد۔ مفت۔ کمائی کی ضمانت نہیں۔",
+        "en": "The basics of affiliate marketing with simple lessons, quizzes and tasks. Free. No earnings guaranteed."
+       },
+       "url": {
+        "ur": "https://mansoorkhanacademy.github.io/courses/affiliate-marketing/",
+        "en": "https://mansoorkhanacademy.github.io/courses/affiliate-marketing/"
+       }
+      },
+      {
+       "id": "ecommerce",
+       "title": {
+        "ur": "ای کامرس: پہلی آن لائن دکان",
+        "en": "E-commerce: Your First Online Shop"
+       },
+       "desc": {
+        "ur": "آسان سبق، کوئز اور عملی ٹاسک کے ساتھ ای کامرس کی بنیاد۔ مفت۔ کمائی کی ضمانت نہیں۔",
+        "en": "The basics of e-commerce with simple lessons, quizzes and tasks. Free. No earnings guaranteed."
+       },
+       "url": {
+        "ur": "https://mansoorkhanacademy.github.io/courses/ecommerce/",
+        "en": "https://mansoorkhanacademy.github.io/courses/ecommerce/"
+       }
+      }
+     ]
     }
    ]
   },
@@ -428,6 +468,15 @@
      },
      "desc": "Invoice Stock Khata is a free Android app for shopkeepers: manage stock, make bills, and keep customer khata and udhaar. Works offline, in English and Urdu, with an optional live Google Sheet. Get it on Google Play.",
      "url": "https://mansoorkhanacademy.github.io/apps/invoice-stock-khata/"
+    },
+    {
+     "id": "apps/mansoor-khan-academy/",
+     "title": {
+      "ur": "Mansoor Khan Academy: free Android app",
+      "en": "Mansoor Khan Academy: free Android app"
+     },
+     "desc": "Free courses, online tools, apps and more. Free Android app by Mansoor Khan Academy. Download links, features and privacy policy.",
+     "url": "https://mansoorkhanacademy.github.io/apps/mansoor-khan-academy/"
     },
     {
      "id": "apps/tip-calculator/",
