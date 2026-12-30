@@ -70,7 +70,7 @@ video,audio{display:none}
 <header><div class="logo">📝</div><h1>ویڈیو اور آڈیو سے متن</h1><p>اردو اور پشتو سمیت 30 سے زائد زبانوں میں آڈیو یا ویڈیو کا متن تیار کریں۔</p></header>
 
 <div class="card">
-<div id="pick"><div class="drop" id="drop"><div class="ic">🎬</div><b>Drop a video or audio file, or click to browse</b><span>MP4, MP3, WAV, M4A, WebM, MKV · processed on your device</span></div></div>
+<div id="pick"><div class="drop" id="drop"><div class="ic">🎬</div><b>ویڈیو یا آڈیو فائل یہاں چھوڑیں یا منتخب کرنے کے لیے کلک کریں</b><span>MP4، MP3، WAV، M4A، WebM، MKV · فائل آپ کے ڈیوائس پر ہی پروسیس ہوگی</span></div></div>
 <input type="file" id="inp" accept="video/*,audio/*,.mkv,.m4a,.mp3,.wav,.ogg" hidden>
 <div id="ctl" hidden>
 <div class="file"><div style="font-size:26px">🎞️</div><div class="n"><div id="fn"></div><small id="fm"></small></div><button class="x" id="rm" title="Remove">✕</button></div>
@@ -91,7 +91,7 @@ video,audio{display:none}
 <div id="out" contenteditable="true" spellcheck="false"><div class="empty">آپ کا تیار کردہ متن یہاں ظاہر ہوگا۔ آپ اسے یہیں تبدیل بھی کرسکتے ہیں۔</div></div>
 <div class="row"><button class="b g" id="copy">کاپی کریں</button><button class="b g" id="txt">‏.txt ڈاؤن لوڈ</button><button class="b g" id="srt">‏.srt ڈاؤن لوڈ</button><button class="b g" id="clr">صاف کریں</button></div>
 </div>
-<div class="st" style="justify-content:center;text-align:center">Recognition runs in your browser’s speech engine. Chrome or Edge (desktop or Android) give the best results.</div>
+<div class="st" style="justify-content:center;text-align:center">آواز کی شناخت آپ کے براؤزر کے اسپیچ انجن میں ہوتی ہے۔ بہتر نتائج کے لیے Chrome یا Edge (کمپیوٹر یا اینڈرائیڈ) استعمال کریں۔</div>
 </div>
 <video id="media" playsinline preload="auto"></video>
 
@@ -107,14 +107,14 @@ const fmt=s=>{s=Math.max(0,Math.floor(s||0));const h=s/3600|0,m=s%3600/60|0,x=s%
 const size=b=>b>1e9?(b/1e9).toFixed(2)+' GB':b>1e6?(b/1e6).toFixed(1)+' MB':(b/1e3|0)+' KB';
 const err=m=>{$('#err').textContent=m;$('#err').hidden=!m};
 const note=m=>{$('#note').textContent=m;$('#note').hidden=!m};
-if(!SR)err('This browser has no speech recognition engine. Please open this page in Chrome or Edge.');
+if(!SR)err('اس براؤزر میں اسپیچ ریکگنیشن موجود نہیں۔ براہِ کرم یہ صفحہ Chrome یا Edge میں کھولیں۔');
 
 function setFile(f){
   if(!f)return; file=f; if(url)URL.revokeObjectURL(url); url=URL.createObjectURL(f);
   media.src=url; $('#fn').textContent=f.name; $('#fm').textContent=size(f.size);
   $('#pick').hidden=true; $('#ctl').hidden=false; $('#stat').textContent='لوڈ ہورہا ہے…';
   media.onloadedmetadata=()=>{$('#fm').textContent=size(f.size)+' · '+fmt(media.duration);$('#time').textContent='0:00 / '+fmt(media.duration);$('#stat').textContent='تیار'};
-  media.onerror=()=>err('This browser cannot play that file format. Try MP4, MP3, M4A, WAV or WebM.');
+  media.onerror=()=>err('یہ براؤزر اس فائل فارمیٹ کو چلا نہیں سکتا۔ MP4، MP3، M4A، WAV یا WebM آزمائیں۔');
 }
 const drop=$('#drop'),inp=$('#inp');
 drop.onclick=()=>inp.click();inp.onchange=()=>setFile(inp.files[0]);
@@ -156,7 +156,7 @@ function startRec(track){
   };
   rec.onerror=e=>{
     if(e.error==='no-speech'||e.error==='aborted')return;
-    const m={'language-not-supported':'This language isn’t available in your browser’s speech engine. Try another browser or language.','not-allowed':'Speech recognition was blocked. Allow access or open the page directly in Chrome/Edge.','network':'The speech engine needs an internet connection (or tick on-device recognition and install the language).','service-not-allowed':'Speech service is not allowed in this context.'};
+    const m={'language-not-supported':'یہ زبان آپ کے براؤزر کے اسپیچ انجن میں دستیاب نہیں۔ دوسرا براؤزر یا زبان آزمائیں۔','not-allowed':'اسپیچ ریکگنیشن بلاک ہوگئی۔ اجازت دیں یا صفحہ براہِ راست Chrome/Edge میں کھولیں۔','network':'اسپیچ انجن کے لیے انٹرنیٹ درکار ہے (یا ڈیوائس پر شناخت منتخب کرکے زبان انسٹال کریں)۔','service-not-allowed':'اس جگہ اسپیچ سروس کی اجازت نہیں۔'};
     err(m[e.error]||('Recognition error: '+e.error)); stop();
   };
   rec.onend=()=>{ if(running&&!media.ended){ try{ micMode?rec.start():rec.start(track) }catch(_){ setTimeout(()=>{try{micMode?rec.start():rec.start(track)}catch(_){}},300) } } };
