@@ -45,3 +45,15 @@ fetch('/app-catalog.json',{cache:'no-cache'}).then(function(r){return r.json();}
   if(!hub)links.forEach(function(l){var h=l.parentNode,n=h.nextElementSibling,b=n&&n.nextElementSibling;[h,n,b].forEach(function(x){if(x)x.style.display='none';});});
 }).catch(function(){});
 })();
+
+/* category images */
+(function(){
+Array.prototype.forEach.call(document.querySelectorAll('a.cat'),function(a){
+  var k=a.getAttribute('href').split('/').filter(Boolean).pop();
+  var i=new Image();
+  i.alt='';
+  i.style.cssText='display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:8px';
+  i.onload=function(){var e=a.querySelector('.em');if(e)e.style.display='none';a.insertBefore(i,a.firstChild);};
+  i.src='/courses/img/cat-'+k+'.jpg';
+});
+})();
