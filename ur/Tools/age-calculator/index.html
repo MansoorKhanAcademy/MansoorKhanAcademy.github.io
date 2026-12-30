@@ -115,7 +115,7 @@ summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0;color:var(--mute
 
   var $=function(i){return document.getElementById(i)};
   function copy(id,btn){var el=$(id),t=el.value!==undefined&&el.tagName!=='DIV'?el.value:el.textContent;
-    var done=function(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1200)};
+    var done=function(){var o=btn.textContent;btn.textContent='کاپی ہو گیا';setTimeout(function(){btn.textContent=o},1200)};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fb()})}else fb();
     function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}}
   var actions={};
@@ -132,7 +132,7 @@ summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0;color:var(--mute
     if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}
     var nb=new Date(n.getFullYear(),b.getMonth(),b.getDate());if(nb<n)nb=new Date(n.getFullYear()+1,b.getMonth(),b.getDate());
     var days=Math.round((n-b)/864e5),left=Math.round((nb-n)/864e5);
-    $('ag_out').textContent='عمر: '+y+' سال، '+m+' مہینے، '+d+' دن\nTotal دن lived: '+days+'\nاگلی سالگرہ میں باقی '+left+' دن'});
+    $('ag_out').textContent='عمر: '+y+' سال، '+m+' مہینے، '+d+' دن\nزندگی کے گزرے ہوئے کل دن: '+days+'\nاگلی سالگرہ میں باقی '+left+' دن'});
 
   
 })();
