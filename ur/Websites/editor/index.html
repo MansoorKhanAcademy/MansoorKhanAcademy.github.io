@@ -131,8 +131,8 @@ function setup(){
   var m=ls(function(){return JSON.parse(localStorage.getItem(key("meta"))||"null")});
   var t=doc.title.replace(/\s*\|.*$/,"");
   $("ptitle").value=(m&&m.title)||t||"My Website";$("wa").value=(m&&m.wa)||"";
-  buildرنگ();
-  if(restored){say("Welcome back. Your saved work was restored. Use دوبارہ شروع کریں to begin again.");}
+  buildColors();
+  if(restored){say("خوش آمدید۔ آپ کا محفوظ شدہ کام بحال ہوگیا ہے۔ نئے سرے سے شروع کرنے کے لیے دوبارہ شروع کریں۔");}
   var c=$("chSave");c.textContent=restored?"Restored ✓":"خودکار محفوظ";c.className="chip"+(restored?" ok":"");
 }
 $("bnew").onclick=function(){if(!confirm("Delete your saved changes for this design and start over?"))return;ls(function(){localStorage.removeItem(key("html"));localStorage.removeItem(key("meta"))});say("");load()};
@@ -175,19 +175,19 @@ $("file").onchange=function(){
     } else {
       var im=doc.createElement("img");im.src=url;im.alt="";im.style.cssText="display:block;max-width:100%;height:auto;margin:10px auto;border-radius:14px";sel.prepend(im);
     }
-    touch();say("تصویر added.");
+    touch();say("تصویر شامل ہوگئی۔");
   };
   img.onerror=function(){say("یہ فائل تصویر کے طور پر نہیں پڑھی جا سکی۔",1)};img.src=u;
 };
-function accentرنگ(){
+function accentColors(){
   var txt="";doc.querySelectorAll("style:not(#"+CSSID+")").forEach(function(x){txt+=x.textContent});
   var m=txt.match(/#[0-9a-fA-F]{6}\b/g)||[],cnt={};m.forEach(function(c){c=c.toLowerCase();cnt[c]=(cnt[c]||0)+1});
   function sat(c){var r=parseInt(c.substr(1,2),16),g=parseInt(c.substr(3,2),16),b=parseInt(c.substr(5,2),16);return Math.max(r,g,b)-Math.min(r,g,b)}
   return Object.keys(cnt).filter(function(c){return sat(c)>60}).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,3);
 }
-function buildرنگ(){
+function buildColors(){
   var box=$("colors");box.innerHTML="";
-  accentرنگ().forEach(function(c,i){
+  accentColors().forEach(function(c,i){
     var w=document.createElement("label");w.className="sw";var inp=document.createElement("input");inp.type="color";inp.value=c;inp._cur=c;
     inp.oninput=function(){
       var n=inp.value.toLowerCase(),o=inp._cur;
@@ -209,7 +209,7 @@ var bought=false,lastMsg="";
 $("buy").onclick=function(){save();$("ov").classList.add("on")};
 $("nobuy").onclick=function(){$("ov").classList.remove("on")};
 $("gobuy").onclick=function(){$("ov").classList.remove("on");bought=true;window.open(T().url,"_blank","noopener")};
-window.addEventListener("focus",function(){if(bought&&!licensed){bought=false;$("panel").classList.add("open");say("Welcome back. Paste your گم روڈ لائسنس کی below and press کی چیک کریں.");setTimeout(function(){$("lic").focus()},100)}});
+window.addEventListener("focus",function(){if(bought&&!licensed){bought=false;$("panel").classList.add("open");say("واپس خوش آمدید۔ نیچے گم روڈ لائسنس کی درج کرکے کی چیک کریں۔");setTimeout(function(){$("lic").focus()},100)}});
 function gum(body){return fetch("https://api.gumroad.com/v2/licenses/verify",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(body)}).then(function(r){return r.json()}).then(function(j){if(j&&j.message)lastMsg=j.message;return j})}
 function okRes(j){return j&&j.success&&j.purchase&&!j.purchase.refunded&&!j.purchase.chargebacked&&!j.purchase.disputed}
 function verify(k){
