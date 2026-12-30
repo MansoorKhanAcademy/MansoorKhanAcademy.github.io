@@ -1,0 +1,16 @@
+{
+ "slug": "ecommerce",
+ "cat": "business",
+ "custom": true,
+ "path_ur": "courses/ecommerce/",
+ "path_en": "courses/ecommerce/",
+ "ur": {
+  "title": "ای کامرس: پہلی آن لائن دکان",
+  "desc": "آسان سبق، کوئز اور عملی ٹاسک کے ساتھ ای کامرس کی بنیاد۔ مفت۔ کمائی کی ضمانت نہیں۔"
+ },
+ "en": {
+  "title": "E-commerce: Your First Online Shop",
+  "desc": "The basics of e-commerce with simple lessons, quizzes and tasks. Free. No earnings guaranteed."
+ },
+ "order": 31
+}

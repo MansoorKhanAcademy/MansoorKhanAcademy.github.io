@@ -1,0 +1,16 @@
+{
+ "slug": "affiliate-marketing",
+ "cat": "business",
+ "custom": true,
+ "path_ur": "courses/affiliate-marketing/",
+ "path_en": "courses/affiliate-marketing/",
+ "ur": {
+  "title": "ایفیلیئیٹ مارکیٹنگ: پہلا قدم",
+  "desc": "آسان سبق، کوئز اور عملی ٹاسک کے ساتھ ایفیلیئیٹ مارکیٹنگ کی بنیاد۔ مفت۔ کمائی کی ضمانت نہیں۔"
+ },
+ "en": {
+  "title": "Affiliate Marketing: First Step",
+  "desc": "The basics of affiliate marketing with simple lessons, quizzes and tasks. Free. No earnings guaranteed."
+ },
+ "order": 30
+}

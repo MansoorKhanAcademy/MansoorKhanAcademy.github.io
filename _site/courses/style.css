@@ -1,0 +1,26 @@
+:root{--bg:#f3f7f5;--ink:#102a27;--line:#b9cec7;--accent:#0f766e;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1f1d;--ink:#e6f0ec;--line:#2d4a45;--accent:#4fbfa8}}
+body{margin:0 auto;max-width:40rem;padding:1rem;background:var(--bg);color:var(--ink);font-family:'Noto Nastaliq Urdu',serif;line-height:2.3}
+a{color:var(--accent)}h1{font-size:1.4rem}h2{font-size:1.15rem}
+details{border-bottom:1px solid var(--line);padding:.6rem 0}summary{cursor:pointer;font-size:1.05rem}
+b{color:var(--accent)}iframe{width:100%;height:1150px;border:1px solid var(--line);border-radius:8px}
+
+/* courses-seo-v1 */
+html[lang=en] body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.7}
+.langsw{text-align:end;margin:0}.langsw a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 14px;text-decoration:none;font-family:system-ui,sans-serif;line-height:1.8}
+.bc{font-size:.85rem;opacity:.85}.lead{font-size:1.05rem}
+summary h3{display:inline;font-size:1.05rem;font-weight:normal;margin:0}
+.btn{display:inline-block;background:var(--accent);color:var(--bg);padding:.2rem 1.1rem;border-radius:10px;text-decoration:none}
+.note{font-size:.85rem;opacity:.8}
+
+/* courses-sys-v1 */
+html[lang=en] body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.7}
+.bc{font-size:.85rem;opacity:.85}.lead{font-size:1.05rem}
+summary h3{display:inline;font-size:1.05rem;font-weight:normal;margin:0}
+.btn{display:inline-block;background:var(--accent);color:var(--bg);padding:.2rem 1.1rem;border-radius:10px;text-decoration:none}
+.note{font-size:.85rem;opacity:.85}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem;margin:1rem 0}
+.cat{display:block;border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;text-decoration:none;color:inherit;line-height:1.8}
+.cat .em{font-size:1.6rem;display:block}.cat b{display:block}.cat small{opacity:.75}
+.box{border:1px solid var(--line);border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+pre.pr{white-space:pre-wrap;border:1px solid var(--line);border-radius:10px;padding:.6rem;font-family:ui-monospace,Menlo,monospace;font-size:.85rem;line-height:1.6;text-align:left}

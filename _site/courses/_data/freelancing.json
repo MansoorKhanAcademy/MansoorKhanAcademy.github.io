@@ -1,0 +1,16 @@
+{
+ "slug": "freelancing",
+ "cat": "business",
+ "custom": true,
+ "path_ur": "courses/freelancing/",
+ "path_en": "courses/freelancing/",
+ "ur": {
+  "title": "فری لانسنگ: پہلا قدم",
+  "desc": "آسان سبق، کوئز اور عملی ٹاسک کے ساتھ فری لانسنگ کی بنیاد۔ مفت۔ کمائی کی ضمانت نہیں۔"
+ },
+ "en": {
+  "title": "Freelancing: First Step",
+  "desc": "The basics of freelancing with simple lessons, quizzes and tasks. Free. No earnings guaranteed."
+ },
+ "order": 32
+}
