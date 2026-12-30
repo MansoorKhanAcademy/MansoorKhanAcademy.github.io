@@ -138,7 +138,7 @@ summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0;color:var(--mute
     img.onload=function(){var mw=Math.max(16,+$('ic_w').value||1280),sc=Math.min(1,mw/img.width),w=Math.round(img.width*sc),h=Math.round(img.height*sc),c=document.createElement('canvas');c.width=w;c.height=h;
       var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
       c.toBlob(function(bl){var a=$('ic_dl');if(a.dataset.u)URL.revokeObjectURL(a.dataset.u);var u=URL.createObjectURL(bl);a.dataset.u=u;a.href=u;a.style.display='inline-block';
-        var kb=function(n){return (n/1024).toFixed(1)+' KB'};o.textContent='اصل فائل: '+kb(f.size)+' ('+img.width+'x'+img.height+')\nNew: '+kb(bl.size)+' ('+w+'x'+h+')\nSaved: '+Math.max(0,Math.round((1-bl.size/f.size)*100))+'%';URL.revokeObjectURL(url)},'image/jpeg',(+$('ic_q').value)/100)};
+        var kb=function(n){return (n/1024).toFixed(1)+' KB'};o.textContent='اصل فائل: '+kb(f.size)+' ('+img.width+'x'+img.height+')\nنئی فائل: '+kb(bl.size)+' ('+w+'x'+h+')\nسائز میں کمی: '+Math.max(0,Math.round((1-bl.size/f.size)*100))+'%';URL.revokeObjectURL(url)},'image/jpeg',(+$('ic_q').value)/100)};
     img.onerror=function(){o.textContent='یہ تصویر پڑھی نہیں جا سکی۔'};img.src=url};
 
   
