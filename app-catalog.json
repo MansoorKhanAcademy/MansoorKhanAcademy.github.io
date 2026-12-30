@@ -103,6 +103,21 @@
         "ur": "https://mansoorkhanacademy.github.io/courses/ecommerce/",
         "en": "https://mansoorkhanacademy.github.io/courses/ecommerce/"
        }
+      },
+      {
+       "id": "freelancing",
+       "title": {
+        "ur": "فری لانسنگ: پہلا قدم",
+        "en": "Freelancing: First Step"
+       },
+       "desc": {
+        "ur": "آسان سبق، کوئز اور عملی ٹاسک کے ساتھ فری لانسنگ کی بنیاد۔ مفت۔ کمائی کی ضمانت نہیں۔",
+        "en": "The basics of freelancing with simple lessons, quizzes and tasks. Free. No earnings guaranteed."
+       },
+       "url": {
+        "ur": "https://mansoorkhanacademy.github.io/courses/freelancing/",
+        "en": "https://mansoorkhanacademy.github.io/courses/freelancing/"
+       }
       }
      ]
     }
