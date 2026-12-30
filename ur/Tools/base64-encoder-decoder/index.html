@@ -132,8 +132,8 @@ summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0;color:var(--mute
   });
 
   /* base64 */
-  actions.b6_enc=function(){var m=$('b6_msg');try{var u=new Textانکوڈ کریںr().encode($('b6_in').value),s='';u.forEach(function(x){s+=String.fromCharCode(x)});$('b6_out').value=btoa(s);m.textContent=''}catch(e){m.className='msg bad';m.textContent='Could not encode'}};
-  actions.b6_dec=function(){var m=$('b6_msg');try{var s=atob($('b6_in').value.trim()),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);$('b6_out').value=new Textڈیکوڈ کریںr().decode(u);m.textContent=''}catch(e){m.className='msg bad';m.textContent='Not valid Base64';$('b6_out').value=''}};
+  actions.b6_enc=function(){var m=$('b6_msg');try{var u=new TextEncoder().encode($('b6_in').value),s='';u.forEach(function(x){s+=String.fromCharCode(x)});$('b6_out').value=btoa(s);m.textContent=''}catch(e){m.className='msg bad';m.textContent='Could not encode'}};
+  actions.b6_dec=function(){var m=$('b6_msg');try{var s=atob($('b6_in').value.trim()),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);$('b6_out').value=new TextDecoder().decode(u);m.textContent=''}catch(e){m.className='msg bad';m.textContent='Not valid Base64';$('b6_out').value=''}};
 
   
 })();
