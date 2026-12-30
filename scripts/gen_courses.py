@@ -77,7 +77,7 @@ def page_hub(lang):
     for k in cats:
         n = sum(1 for c in COURSES if c["cat"] == k)
         h += '<a class="cat" href="/%s"><span class="em">%s</span><b>%s</b><span>%s</span><small>%s</small></a>' % (pth(lang, k), CATS[k]["em"], E(CATS[k][lang]), E(CATS[k][lang + "_d"]), ("%d کورس" % n) if lang == "ur" else ("%d course%s" % (n, "" if n == 1 else "s")))
-    h += '</div>\n</body></html>\n'
+    h += '</div>\n<script src="/courses/cards.js" defer></script>\n</body></html>\n'
     return path, h
 
 def page_cat(lang, k):
@@ -93,7 +93,7 @@ def page_cat(lang, k):
     h += '<h1>%s</h1>\n<p class="lead">%s</p>\n' % (E(name), E(desc))
     for c in cs:
         h += '<h2><a href="/%s">%s</a></h2>\n<p>%s</p>\n<p><a class="btn" href="/%s">%s</a></p>\n' % (course_path(c, lang), E(c[lang]["title"]), E(c[lang]["desc"]), course_path(c, lang), "کورس کھولیں" if lang == "ur" else "Open the course")
-    h += '</body></html>\n'
+    h += '<script src="/courses/cards.js" defer></script>\n</body></html>\n'
     return path, h
 
 def page_course(lang, c):
