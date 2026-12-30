@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ur" dir="rtl" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں</title><meta name="description" content="Quran recitation practice: listen to the reciter, record your own recitation, and send the video to your teacher. قرآن تلاوت کی مشق۔"><link rel="canonical" href="https://mansoorkhanacademy.github.io/ur/tilawat/"><script>var LANG=(function(){var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ur")return q;try{return localStorage.getItem("lang")==="en"?"en":"ur"}catch(e){return "ur"}})();if(LANG==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.js"></script>
+<style>
+:root{--bg:#f3f7f5;--ink:#102a27;--line:#b9cec7;--accent:#0f6b5c;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1f1d;--ink:#e6f0ec;--line:#2d4a45;--accent:#4fbfa8}}
+body{margin:0 auto;max-width:36rem;padding:1rem;background:var(--bg);color:var(--ink);font-family:'Noto Nastaliq Urdu',serif;line-height:2.2}
+h1{font-size:1.2rem}
+.q{font-family:'Amiri Quran',serif;font-size:2rem;line-height:2.4;text-align:center;border-block:1px solid var(--line);padding:1rem 0}
+input,select,button,audio{font:inherit;box-sizing:border-box;width:100%;margin:.4rem 0;padding:.5rem;border-radius:8px;border:1px solid var(--accent);background:var(--bg);color:var(--ink)}
+audio{padding:0;border:0}
+video{width:100%}
+button{background:var(--accent);color:var(--bg)}button:disabled{opacity:.4}
+html[lang=en] body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.7}html[lang=en] .q{direction:rtl}#t1,#t2{display:none}.two{display:flex;gap:.4rem}.two select{flex:1;min-width:0}@media(max-width:600px){body{padding:.5rem .7rem;line-height:1.8;font-size:15px}h1{font-size:1.05rem;margin:.1rem 0 .2rem;line-height:1.8}input,select,button{padding:.3rem .5rem;margin:.2rem 0;font-size:15px}.q{font-size:1.55rem;line-height:2.1;padding:.3rem 0;margin:.2rem 0}p{margin:.25rem 0}.hint{font-size:.9rem;line-height:1.75}ol.steps{margin:.2rem 0;padding-inline-start:1.2rem}ol.steps li{margin:0}audio{height:40px}#status:not(:empty){padding:.4rem .6rem;line-height:1.7}}#status:not(:empty){padding:.6rem .8rem;border:1px solid var(--accent);border-radius:10px;line-height:1.9}#status.go{background:var(--accent);color:var(--bg);font-weight:bold}ol.steps{padding-inline-start:1.4rem;margin:.4rem 0}.tabs{display:flex;gap:.4rem}.tabs button{opacity:.55;margin:.4rem 0}.tabs button.on{opacity:1}input[type=checkbox]{width:auto;margin:0 .5rem}.row{display:flex;align-items:center}.hint{font-size:.95rem;opacity:.9}
+</style><meta property="og:title" content="تجوید کورس | منصور خان اکیڈمی"><meta property="og:description" content="قاری کو سنیں، خود پڑھیں اور ویڈیو اپنے استاد کو بھیجیں۔"><meta property="og:image" content="https://mansoorkhanacademy.github.io/og-image.png">
+<link rel="alternate" hreflang="ur" href="https://mansoorkhanacademy.github.io/ur/tilawat/"><link rel="alternate" hreflang="en" href="https://mansoorkhanacademy.github.io/tilawat/"><link rel="alternate" hreflang="x-default" href="https://mansoorkhanacademy.github.io/tilawat/"></head><body>
+<h1 id="h1">قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں</h1>
+<details id="about-course"><summary id="about-sum" style="cursor:pointer;color:var(--accent)"></summary><div id="about-body" class="hint"></div><button id="share-course" type="button"></button></details>
+<details id="help" open><summary id="helpsum" style="cursor:pointer;color:var(--accent)"></summary><p id="pinfo" class="hint"></p><p id="rinfo" class="hint" hidden></p></details>
+<div class="tabs"><button id="tabP" class="on"></button><button id="tabR"></button></div>
+<div class="two"><select id="sur" aria-label="سورت"></select>
+<select id="sel" aria-label="آیت"></select></div>
+<p id="bism"></p>
+<div class="q" id="ayah"></div>
+<p id="status"></p>
+
+<section id="panP">
+<p id="t1">۱۔ سنیں اور بار بار دہرائیں</p>
+
+<audio id="qari" controls crossorigin="anonymous"></audio>
+<label class="row"><input type="checkbox" id="rep" checked><span id="replbl"></span></label>
+<select id="spd" aria-label="speed"><option value="0.75"></option><option value="1" selected></option></select>
+<p id="repc"></p>
+<button id="goRec"></button>
+<button id="next">اگلی آیت</button>
+</section>
+<section id="panR" hidden>
+<p id="t2">۲۔ تیار ہوں تو ریکارڈ کریں</p>
+
+<input id="name" placeholder="آپ کا نام">
+<label class="row"><input type="checkbox" id="lead" checked><span id="leadlbl"></span></label>
+<button id="rec">ریکارڈ شروع کریں</button>
+<button id="more" hidden></button>
+<canvas id="cv" width="720" height="720" hidden></canvas>
+<video id="mine" controls playsinline hidden></video>
+<p id="t3">۳۔ استاد کو بھیجیں</p>
+<button id="send" disabled>واٹس ایپ پر بھیجیں</button>
+</section>
+
+
+<p><small id="cr">متن: Tanzil، بذریعہ alquran.cloud۔ تلاوت: قاری حصری، بذریعہ everyayah.com</small></p>
+<p><small id="ver">ورژن 5</small></p>
+<script>
+let AYAT=[], SUR="", S=1;
+const API="https://api.alquran.cloud/v1/surah", pad=n=>String(n).padStart(3,"0");
+const $=id=>document.getElementById(id), say=t=>{$("status").textContent=t;$("status").className=""};
+let file=null, mr;
+const BRAND_URL="https://mansoorkhanacademy.github.io/courses/"+(LANG==="en"?"en/":"")+"tajweed/";
+const T=({
+ur:{title:"قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں",h1:"قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں",name:"آپ کا نام",sur:"سورت",sel:"آیت",
+t1:"۱۔ سنیں اور مشق کریں",t2:"۲۔ تیار ہوں تو ریکارڈ کریں",t3:"۳۔ استاد کو بھیجیں",rec:"ریکارڈ شروع کریں",rec2:"دوبارہ ریکارڈ کریں",stop:"ریکارڈ روکیں",
+send:"واٹس ایپ پر بھیجیں",next:"اگلی آیت",cr:"متن: Tanzil، بذریعہ alquran.cloud۔ تلاوت: قاری حصری، بذریعہ everyayah.com",ver:"ورژن 14",
+ayah:"آیت",tabP:"سنیں اور مشق کریں",tabR:"ریکارڈ کریں اور بھیجیں",pinfo:"<ol class=\"steps\"><li>قاری کی تلاوت سنیں۔</li><li>اسی انداز میں خود پڑھنے کی کوشش کریں۔ «خود بخود دہرانا» آن ہو تو آیت بار بار چلتی رہے گی۔</li><li>مشکل لفظ ہو تو آہستہ رفتار سے سنیں۔</li><li>جب آپ کو لگے کہ آپ استاد کی طرح بالکل ٹھیک پڑھ رہے ہیں، تو «ریکارڈ کریں اور بھیجیں» میں جا کر ویڈیو بنائیں۔</li></ol>",rinfo:"<ol class=\"steps\"><li>«ریکارڈ شروع کریں» دبائیں۔</li><li>ابھی صرف سنیں۔ قاری پڑھ رہے ہوں گے۔</li><li>قاری کے ختم کرتے ہی ایک آواز آئے گی اور لکھا آئے گا «اب آپ پڑھیں»۔ تب آپ آیت پڑھیں۔</li><li>پڑھ کر «ریکارڈ روکیں» دبائیں۔</li><li>ویڈیو بن جائے تو «واٹس ایپ پر بھیجیں» دبا کر اپنے استاد کو بھیجیں۔</li></ol>",goRec:"ریکارڈنگ پر جائیں",rep:"آیت بار بار چلتی رہے",slow:"آہستہ رفتار (0.75)",normal:"عام رفتار",lead:"ریکارڈنگ سے پہلے قاری کی تلاوت سنائیں",leadMsg:"🎧 ابھی صرف سنیں۔ قاری پڑھ رہے ہیں۔ ان کے ختم ہونے پر آپ کو بتایا جائے گا کہ اب آپ پڑھیں۔",heard:n=>`آپ یہ آیت ${n} بار سن چکے ہیں`,brand:"یہ ویڈیو منصور خان اکیڈمی کے تجوید کورس سے بنائی گئی ہے",loadS:"سورت لوڈ ہو رہی ہے…",errS:"سورت لوڈ نہیں ہوئی۔ انٹرنیٹ چیک کر کے صفحہ reload کریں۔",errL:"سورتوں کی فہرست لوڈ نہیں ہوئی۔ صفحہ reload کریں۔",
+errA:"قاری کی آڈیو نہیں چلی۔ انٹرنیٹ چیک کریں۔",errChrome:"Chrome اپڈیٹ کریں اور انٹرنیٹ چیک کریں",errQ:"قاری کی آڈیو نہیں ملی",
+reciter:"قاری کی تلاوت",student:"طالب علم: ",who:"طالب",making:"ویڈیو بن رہی ہے، یہ صفحہ کھلا رکھیں…",ready:"✅ ریکارڈنگ بند ہو گئی۔ ویڈیو دیکھ لیں۔ ٹھیک ہو تو نیچے «واٹس ایپ پر بھیجیں» دبا کر اپنے استاد کو بھیجیں۔ ٹھیک نہ لگے تو «دوبارہ ریکارڈ کریں» دبائیں۔",failV:"ویڈیو نہیں بنی: ",
+recording:"🎙️ اب آپ پڑھیں۔ ریکارڈنگ ہو رہی ہے۔ پڑھ کر «ریکارڈ روکیں» دبائیں۔",mic:"مائیک کی اجازت دیں۔",failS:"بھیجا نہیں جا سکا: ",dl:"فائل ڈاؤن لوڈ ہو گئی، واٹس ایپ میں استاد کو attach کریں۔",
+msg:(s,n,t)=>`السلام علیکم استاد صاحب، ${s}، آیت ${n}:\n${t}\n براہِ کرم تلاوت چیک کر دیں۔\n${BRAND_URL}`},
+en:{title:"Quran Recitation Practice: Listen, Recite, Send to Your Teacher",h1:"Quran recitation practice: listen, recite, send to your teacher",name:"Your name",sur:"Surah",sel:"Verse",
+t1:"1. Listen and practise",t2:"2. Record when you are ready",t3:"3. Send it to your teacher",rec:"Start recording",rec2:"Record again",stop:"Stop recording",
+send:"Send on WhatsApp",next:"Next verse",cr:"Text: Tanzil, via alquran.cloud. Recitation: Qari Husary, via everyayah.com",ver:"Version 14",
+ayah:"Verse",tabP:"Listen and practise",tabR:"Record and send",pinfo:"<ol class=\"steps\"><li>Listen to the reciter.</li><li>Try to recite it the same way yourself. With \"Repeat automatically\" on, the verse keeps playing again and again.</li><li>For a difficult word, listen at the slow speed.</li><li>When you feel you are reciting exactly as your teacher would, go to \"Record and send\" and make your video.</li></ol>",rinfo:"<ol class=\"steps\"><li>Press \"Start recording\".</li><li>For now, just listen. The reciter is reading.</li><li>When the reciter finishes, you will hear a beep and see \"Now recite\". Then recite the verse.</li><li>When you are done, press \"Stop recording\".</li><li>When the video is ready, press \"Send on WhatsApp\" to send it to your teacher.</li></ol>",goRec:"Go to recording",rep:"Repeat automatically",slow:"Slow (0.75)",normal:"Normal speed",lead:"Play the reciter before recording",leadMsg:"🎧 Just listen for now. The reciter is reading. You will be told when it is your turn.",heard:n=>`You have listened to this verse ${n} time${n==1?"":"s"}`,brand:"This video was made with the Tajweed course of Mansoor Khan Academy",loadS:"Loading the surah…",errS:"The surah did not load. Check your internet and reload the page.",errL:"The list of surahs did not load. Reload the page.",
+errA:"The reciter's audio did not play. Check your internet.",errChrome:"Update Chrome and check your internet",errQ:"The reciter's audio was not found",
+reciter:"Reciter",student:"Student: ",who:"student",making:"Making the video. Keep this page open…",ready:"✅ Recording stopped. Watch the video. If it is good, press \"Send on WhatsApp\" below to send it to your teacher. If not, press \"Record again\".",failV:"The video could not be made: ",
+recording:"🎙️ Now it is your turn. Recording. When you finish, press \"Stop recording\".",mic:"Please allow the microphone.",failS:"Could not send: ",dl:"The file was downloaded. Attach it for your teacher in WhatsApp.",
+msg:(s,n,t)=>`Assalamu alaikum teacher, ${s}, verse ${n}:\n${t}\nPlease check my recitation.\n${BRAND_URL}`}
+})[LANG];
+document.title=T.title;
+let rc=0,leading=false,leadCancel=null;
+function updc(){$("repc").textContent=rc?T.heard(rc):""}
+{
+  const L=[["tabP","tabP"],["tabR","tabR"],["pinfo","pinfo"],["rinfo","rinfo"],["goRec","goRec"],["replbl","rep"],["leadlbl","lead"]];
+  L.forEach(([id,k])=>{$(id).innerHTML=T[k]});
+  $("helpsum").textContent=LANG==="en"?"How to use":"استعمال کا طریقہ";
+  try{if(localStorage.getItem("help")==="0")$("help").open=false}catch(e){}
+  $("help").ontoggle=()=>{try{localStorage.setItem("help",$("help").open?"1":"0")}catch(e){}};
+  $("spd").options[0].text=T.slow;$("spd").options[1].text=T.normal;
+  const tab=p=>{$("panP").hidden=!p;$("panR").hidden=p;$("pinfo").hidden=!p;$("rinfo").hidden=p;$("tabP").classList.toggle("on",p);$("tabR").classList.toggle("on",!p);if(!p)$("qari").pause()};
+  $("tabP").onclick=()=>tab(true);$("tabR").onclick=()=>tab(false);$("goRec").onclick=()=>tab(false);
+  $("qari").onended=()=>{if(leading)return;rc++;updc();if($("rep").checked){$("qari").currentTime=0;$("qari").play().catch(()=>{})}};
+  $("spd").onchange=()=>{$("qari").defaultPlaybackRate=$("qari").playbackRate=+$("spd").value};
+}
+{const set=(id,k)=>{$(id).textContent=T[k]};
+set("h1","h1");set("t1","t1");set("t2","t2");set("t3","t3");set("rec","rec");set("send","send");set("next","next");
+$("name").placeholder=T.name;$("sur").setAttribute("aria-label",T.sur);$("sel").setAttribute("aria-label",T.sel);
+$("cr").textContent=T.cr;$("ver").textContent=T.ver;
+window.mkaSwitch=function(l){try{localStorage.setItem("lang",l)}catch(x){}if(window.parent!==window){try{var a=parent.document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){parent.location.href=a.href;return}}catch(x){}}location.search="?lang="+l};}
+
+try{$("name").value=localStorage.getItem("name")||""}catch(e){}
+$("name").onchange=()=>{try{localStorage.setItem("name",$("name").value)}catch(e){}};
+const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const recall=(k,d)=>{try{return +localStorage.getItem(k)||d}catch(e){return d}};
+function show(){
+  const i=+$("sel").value;
+  $("ayah").textContent=AYAT[i]; $("qari").src=`https://everyayah.com/data/Husary_128kbps/${pad(S)}${pad(i+1)}.mp3`;
+  keep("ayah",i+1);
+  file=null; $("send").disabled=true; $("mine").hidden=true; say(""); rc=0; updc();
+}
+async function loadSurah(n,a){
+  S=n; keep("surah",n); say(T.loadS); $("rec").disabled=true;
+  try{
+    const d=(await (await fetch(`${API}/${n}/quran-uthmani`)).json()).data;
+    if(n!==S) return;
+    SUR=d.name;
+    AYAT=d.ayahs.map(x=>x.text.replace(/\uFEFF/g,"").trim());
+    let b="";
+    if(n!==1&&n!==9){const w=AYAT[0].split(" ");b=w.slice(0,4).join(" ");AYAT[0]=w.slice(4).join(" ");}
+    $("bism").textContent=b;
+    $("sel").length=0; AYAT.forEach((_,i)=>$("sel").add(new Option(T.ayah+" "+(i+1),i)));
+    $("sel").value=Math.min(a,AYAT.length)-1; show(); $("rec").disabled=false;
+  }catch(e){say(T.errS);}
+}
+$("sel").onchange=show;
+$("sur").onchange=()=>loadSurah(+$("sur").value,1);
+$("next").onclick=()=>{
+  if($("rec").disabled||$("sel").disabled) return;
+  const i=+$("sel").value+1;
+  if(i<AYAT.length){$("sel").value=i;show();}
+  else if(S<114){$("sur").value=S+1;loadSurah(S+1,1);}
+};
+(async()=>{
+  const n=recall("surah",1), a=recall("ayah",1);
+  try{
+    const list=(await (await fetch(API)).json()).data;
+    list.forEach(x=>$("sur").add(new Option(x.number+". "+(LANG==="en"?x.englishName+" - "+x.name:x.name),x.number)));
+    $("sur").value=n; await loadSurah(n,a);
+  }catch(e){say(T.errL);}
+})();
+$("qari").onerror=()=>say(T.errA);
+
+// ایک ویڈیو: آیت لکھی ہوئی، پہلے قاری، پھر طالب علم
+function draw(label,text){
+  const c=$("cv"),g=c.getContext("2d");
+  g.fillStyle="#0d1f1d";g.fillRect(0,0,720,720);
+  g.direction=LANG==="en"?"ltr":"rtl";g.textAlign="center";g.textBaseline="middle";
+  g.fillStyle="#4fbfa8";g.font=LANG==="en"?"32px system-ui,sans-serif":"34px 'Noto Nastaliq Urdu',serif";
+  g.fillText(label,360,90);g.fillText(LANG==="en"?SUR+" · "+T.ayah+" "+(+$("sel").value+1):SUR+"، آیت "+(+$("sel").value+1),360,640);
+  g.fillStyle="#fff";g.direction="rtl";
+  let size=54,lines;
+  do{
+    size-=2;g.font=size+"px 'Amiri Quran',serif";
+    lines=[];let line="";
+    for(const w of text.split(" ")){
+      const t=line?line+" "+w:w;
+      if(line&&g.measureText(t).width>660){lines.push(line);line=w}else line=t;
+    }
+    lines.push(line);
+  }while(lines.length*size*2>470&&size>12);
+  lines.forEach((l,i)=>g.fillText(l,360,365+(i-(lines.length-1)/2)*size*2));
+}
+// صرف شروع اور آخر کی خاموشی کاٹیں، تلاوت کے اندر کے وقفے برقرار رہیں
+function trim(ctx,buf){
+  const d=buf.getChannelData(0), R=buf.sampleRate, w=Math.round(R*0.02), e=[];
+  for(let i=0;i+w<=d.length;i+=w){let s=0;for(let j=i;j<i+w;j++)s+=d[j]*d[j];e.push(Math.sqrt(s/w));}
+  const thr=Math.max(0.004,e.reduce((m,x)=>Math.max(m,x),0)*0.08);
+  // آواز کے ٹکڑے ڈھونڈیں؛ 0.3 سیکنڈ سے چھوٹے (بٹن کی ٹک وغیرہ) نظرانداز کریں
+  const seg=[];
+  e.forEach((x,i)=>{
+    if(x<=thr) return;
+    const l=seg[seg.length-1];
+    if(l&&i-l[1]<=10) l[1]=i; else seg.push([i,i]);
+  });
+  const real=seg.filter(g=>g[1]-g[0]+1>=15);
+  if(!real.length) return buf;
+  const from=Math.max(0,real[0][0]*w-Math.round(R*0.15)), to=Math.min(d.length,(real[real.length-1][1]+1)*w+Math.round(R*0.25));
+  const out=ctx.createBuffer(1,to-from,R); out.copyToChannel(d.slice(from,to),0);
+  return out;
+}
+function loadLogo(){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src="/favicon-192.png"})}
+function wrapText(g,text,maxW){const out=[];let line="";for(const w of text.split(" ")){const t=line?line+" "+w:w;if(line&&g.measureText(t).width>maxW){out.push(line);line=w}else line=t}out.push(line);return out}
+// ویڈیو کے آخر میں برانڈنگ: آئیکون، جملہ اور لنک
+function outro(logo){
+  const c=$("cv"),g=c.getContext("2d");
+  g.fillStyle="#0d1f1d";g.fillRect(0,0,720,720);
+  g.textAlign="center";g.textBaseline="middle";
+  if(logo){g.save();g.beginPath();g.arc(360,170,85,0,Math.PI*2);g.clip();g.drawImage(logo,275,85,170,170);g.restore();}
+  g.direction=LANG==="en"?"ltr":"rtl";
+  g.fillStyle="#fff";g.font=LANG==="en"?"38px system-ui,sans-serif":"38px 'Noto Nastaliq Urdu',serif";
+  const ls=wrapText(g,T.brand,600),lh=LANG==="en"?54:80;
+  ls.forEach((l,i)=>g.fillText(l,360,340+i*lh));
+  g.direction="ltr";g.fillStyle="#4fbfa8";g.font="24px system-ui,sans-serif";
+  g.fillText(BRAND_URL.replace("https://",""),360,340+ls.length*lh+50);
+}
+async function makeVideo(segs,who){
+  if(!window.VideoEncoder||!window.AudioEncoder||!window.Mp4Muxer) throw Error(T.errChrome);
+  const text=segs.map(x=>AYAT[x.i]).join(" "), R=48000;
+  await document.fonts.load("52px 'Amiri Quran'",text);await document.fonts.load("38px 'Noto Nastaliq Urdu'",T.brand);const logo=await loadLogo();
+  const dec=new OfflineAudioContext(1,1,R), clips=[], parts=[];
+  let t=0;
+  for(const g of segs){
+    const res=await fetch(`https://everyayah.com/data/Husary_128kbps/${pad(S)}${pad(g.i+1)}.mp3`);
+    if(!res.ok) throw Error(T.errQ);
+    const q=trim(dec,await dec.decodeAudioData(await res.arrayBuffer()));
+    const me=trim(dec,await dec.decodeAudioData(await g.blob.arrayBuffer()));
+    clips.push([q,t]); parts.push({from:t,i:g.i,label:T.reciter}); t+=q.duration+0.1;
+    clips.push([me,t]); parts.push({from:t,i:g.i,label:T.student+who}); t+=me.duration+0.5;
+  }
+  const speechEnd=t, total=speechEnd+3;
+  const mix=new OfflineAudioContext(1,Math.ceil(total*R),R);
+  for(const [buf,at] of clips){
+    const n=mix.createBufferSource();n.buffer=buf;n.connect(mix.destination);n.start(at);
+  }
+  const pcm=(await mix.startRendering()).getChannelData(0);
+
+  const target=new Mp4Muxer.ArrayBufferTarget();
+  const mux=new Mp4Muxer.Muxer({target,fastStart:"in-memory",
+    video:{codec:"avc",width:720,height:720},
+    audio:{codec:"aac",numberOfChannels:1,sampleRate:R}});
+  let failed=null;
+  const venc=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error:e=>failed=e});
+  venc.configure({codec:"avc1.42001f",width:720,height:720,bitrate:200000,framerate:10});
+  const aenc=new AudioEncoder({output:(c,m)=>mux.addAudioChunk(c,m),error:e=>failed=e});
+  aenc.configure({codec:"mp4a.40.2",sampleRate:R,numberOfChannels:1,bitrate:96000});
+
+  for(let i=0;i<pcm.length;i+=4800){
+    const part=pcm.slice(i,i+4800);
+    const d=new AudioData({format:"f32-planar",sampleRate:R,numberOfChannels:1,
+      numberOfFrames:part.length,timestamp:Math.round(i/R*1e6),data:part});
+    aenc.encode(d);d.close();
+  }
+  const frames=Math.ceil(total*10);
+  for(let i=0;i<frames&&!failed;i++){
+    if(i/10>=speechEnd) outro(logo); else { const c=parts.filter(x=>x.from<=i/10).pop(); $("sel").value=c.i; draw(c.label,AYAT[c.i]); }
+    const f=new VideoFrame($("cv"),{timestamp:i*100000,duration:100000});
+    venc.encode(f,{keyFrame:i%20===0});f.close();
+    if(venc.encodeQueueSize>10) await new Promise(r=>setTimeout(r,20));
+  }
+  await venc.flush();await aenc.flush();
+  if(failed) throw failed;
+  mux.finalize();venc.close();aenc.close();
+  return new File([target.buffer],`${who}-surah-${S}-ayat-${segs[0].i+1}-${segs[segs.length-1].i+1}.mp4`,{type:"video/mp4"});
+}
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.25);try{navigator.vibrate&&navigator.vibrate(200)}catch(x){}return new Promise(r=>setTimeout(()=>{try{c.close()}catch(x){}r()},450))}catch(e){return Promise.resolve()}}
+const MAX=5;
+let phase="idle", segs=[], parts=[], stream=null, sent=null;
+const moreText=()=>LANG==="en"?"Next verse (same video)":"اگلی آیت (اسی ویڈیو میں)";
+function buttons(){
+  $("more").textContent=moreText();
+  $("more").hidden=!(phase==="rec"&&segs.length<MAX-1&&+$("sel").value+1<AYAT.length);
+  $("rec").disabled=phase==="busy";
+}
+const stopRec=()=>new Promise(r=>{mr.onstop=()=>r({i:+$("sel").value,blob:new Blob(parts)});mr.stop()});
+async function turn(){
+  if($("lead").checked){
+    const a=$("qari");
+    phase="lead"; leading=true; buttons(); $("rec").textContent=T.stop; say(T.leadMsg);
+    const ok=await new Promise(res=>{
+      const end=()=>res(true);
+      leadCancel=()=>{a.removeEventListener("ended",end);a.pause();res(false)};
+      a.addEventListener("ended",end,{once:true});
+      a.pause();a.currentTime=0;a.playbackRate=1;
+      a.play().catch(end);
+    });
+    leading=false;leadCancel=null;a.playbackRate=+$("spd").value;
+    if(!ok) return finish();
+    phase="busy"; buttons(); say(T.recording); await beep();
+  }
+  parts=[]; mr=new MediaRecorder(stream);
+  mr.ondataavailable=e=>parts.push(e.data);
+  mr.start(); phase="rec"; buttons();
+  $("rec").textContent=T.stop; say(T.recording); $("status").className="go";
+}
+async function finish(){
+  stream.getTracks().forEach(t=>t.stop());
+  if(!segs.length){phase="idle";buttons();$("rec").textContent=T.rec;$("sel").disabled=$("sur").disabled=false;say("");return}
+  phase="busy"; buttons(); $("rec").textContent=T.rec2; $("mine").hidden=false; say(T.making);
+  const list=segs.map(x=>x.i), last=list[list.length-1];
+  try{
+    file=await makeVideo(segs,$("name").value.trim()||T.who);
+    sent={n:list.length>1?(list[0]+1)+"-"+(last+1):last+1, t:list.map(i=>AYAT[i]).join(" ۝ ")};
+    $("mine").src=URL.createObjectURL(file); $("send").disabled=false; say(T.ready);
+  }catch(e){say(T.failV+e.message);}
+  $("sel").value=last; phase="idle"; buttons(); $("sel").disabled=$("sur").disabled=false;
+}
+$("rec").onclick=async()=>{
+  if(phase==="lead") return leadCancel();
+  if(phase==="rec"){phase="busy";buttons();segs.push(await stopRec());return finish();}
+  if(phase!=="idle") return;
+  phase="busy"; buttons();
+  try{
+    $("qari").pause();
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    segs=[]; file=null; $("send").disabled=true; $("mine").hidden=true;
+    $("sel").disabled=$("sur").disabled=true;
+    await turn();
+  }catch(e){stream?.getTracks().forEach(t=>t.stop());phase="idle";buttons();$("sel").disabled=$("sur").disabled=false;say(T.mic);}
+};
+$("more").onclick=async()=>{
+  if(phase!=="rec"||$("more").hidden) return;
+  phase="busy"; buttons(); segs.push(await stopRec());
+  $("sel").value=+$("sel").value+1; show();
+  try{await turn();}catch(e){finish();}
+};
+$("send").onclick=async()=>{
+  const data={files:[file],text:T.msg(SUR,sent.n,sent.t)};
+  if(window.MKAApp?.shareVideo){
+    const r=new FileReader();
+    r.onload=()=>window.MKAApp.shareVideo(r.result.split(",").pop(),file.name,data.text);
+    r.onerror=()=>say(T.failS+r.error.message);
+    r.readAsDataURL(file);
+  }else if(navigator.canShare?.(data)){
+    try{await navigator.share(data);}catch(e){if(e.name!=="AbortError") say(T.failS+e.message);}
+  }else{
+    const a=document.createElement("a"); a.href=$("mine").src; a.download=file.name; a.click();
+    say(T.dl);
+  }
+};
+</script><script>
+(function(){
+var en=typeof LANG!=="undefined"&&LANG==="en";
+var url="https://mansoorkhanacademy.github.io/courses/"+(en?"en/":"")+"tajweed/";
+var A=en?{sum:"About this course",btn:"Share this course",
+title:"Tajweed Course | Mansoor Khan Academy",
+text:"Free Quran recitation practice: listen to the reciter, recite, and send the video to your teacher.",
+body:"<p><b>What:</b> Tajweed lessons and recitation practice. You listen, recite, and send one video to your teacher.</p><p><b>Why:</b> so students who cannot sit with a teacher every day can practise at home and still be corrected.</p><p><b>Made by:</b> Mansoor Khan, Mansoor Khan Academy, Dargai, Malakand.</p><p>This course supports a teacher and does not replace one.</p>"}
+:{sum:"تعارف: یہ کیا ہے اور کس نے بنایا؟",btn:"کورس دوسروں کے ساتھ شیئر کریں",
+title:"تجوید کورس | منصور خان اکیڈمی",
+text:"مفت قرآنی مشق: قاری کو سنیں، خود پڑھیں اور ویڈیو اپنے استاد کو بھیجیں۔",
+body:"<p><b>کیا ہے:</b> تجوید کے اسباق اور تلاوت کی مشق۔ آپ سنتے ہیں، پڑھتے ہیں اور ایک ویڈیو استاد کو بھیجتے ہیں۔</p><p><b>کیوں:</b> تاکہ جو طالب علم ہر روز استاد کے پاس نہیں بیٹھ سکتے، وہ گھر پر مشق کریں اور اصلاح لیں۔</p><p><b>کس نے بنایا:</b> منصور خان، منصور خان اکیڈمی، درگئی، ملاکنڈ۔</p><p>یہ استاد کا بدل نہیں، اس کا مددگار ہے۔</p>"};
+var $$=function(i){return document.getElementById(i)};
+$$("about-sum").textContent=A.sum;$$("about-body").innerHTML=A.body;$$("share-course").textContent=A.btn;
+$$("share-course").onclick=function(){
+  if(navigator.share) navigator.share({title:A.title,text:A.text,url:url}).catch(function(){});
+  else location.href="https://wa.me/?text="+encodeURIComponent(A.text+"\n"+url);
+};
+})();
+</script>
+<script id="layout-v17">
+["rec","more"].forEach(function(id){
+  document.getElementById(id).addEventListener("click",function(){
+    setTimeout(function(){document.getElementById("status").scrollIntoView({block:"center",behavior:"smooth"})},300);
+  });
+});
+</script>
+
+</body></html>
