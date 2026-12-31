@@ -164,6 +164,11 @@ const all=()=>lang=='en'?EN:LESSONS, t=()=>U[lang];
 /* ===== PLAYER ===== */
 const $=id=>document.getElementById(id);
 let L=0,S=0,solved={},ticked={};
+const PROGRESS_KEY='mka-ecommerce-progress-v1';
+function saveProgress(){try{localStorage.setItem(PROGRESS_KEY,JSON.stringify({version:1,L,S,solved,ticked,updatedAt:Date.now()}))}catch(e){}}
+function loadProgress(){try{const p=JSON.parse(localStorage.getItem(PROGRESS_KEY)||'null');if(!p||p.version!==1)return;const max=all().length-1;L=Math.max(0,Math.min(max,Number(p.L)||0));S=Math.max(0,Math.min(all()[L].screens.length-1,Number(p.S)||0));solved=p.solved&&typeof p.solved==='object'?p.solved:{};ticked=p.ticked&&typeof p.ticked==='object'?p.ticked:{}}catch(e){}}
+loadProgress();
+
 const d=i=>`style="--d:${i*.5}s"`;
 const tick='<svg class="tick" viewBox="0 0 30 30"><path d="M4 16l8 8L26 7"/></svg>';
 const T={
@@ -179,6 +184,7 @@ const T={
 };
 
 function show(){
+ saveProgress();
  stopVoice();
  const les=all()[L],s=les.screens[S];
  $('stage').innerHTML=`<div class="scene">${T[s.type](s)}</div>`;
@@ -232,22 +238,22 @@ $('stage').onclick=e=>{
  if(b.dataset.opt){
   const o=s.options[b.dataset.opt];
   b.classList.remove('pop','wrong');void b.offsetWidth;
-  if(o.ok){b.classList.add('right');solved[L]=true;$('next').disabled=false;$('hint').textContent=t().right;confetti()}
+  if(o.ok){b.classList.add('right');solved[L]=true;saveProgress();$('next').disabled=false;$('hint').textContent=t().right;confetti()}
   else if(!solved[L]){b.classList.add('wrong');$('hint').textContent=t().hint+o.hint}
  }
  if(b.dataset.tick){
   const k=L+'-'+b.dataset.tick;ticked[k]=!ticked[k];
-  b.classList.remove('pop');b.classList.toggle('on',ticked[k]);b.setAttribute('aria-pressed',ticked[k]);
+  b.classList.remove('pop');b.classList.toggle('on',ticked[k]);b.setAttribute('aria-pressed',ticked[k]);saveProgress();
  }
  if(b.dataset.rate){
   document.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',x==b));calc(s);
  }
  if(b.id=='nextLesson'){
-  if(all()[L+1]){L++}else if(s.last){L=0;solved={};ticked={}}else{$('soon').textContent=t().soon;return}S=0;show();
+  if(all()[L+1]){L++}else if(s.last){L=0;solved={};ticked={}}else{$('soon').textContent=t().soon;return}S=0;show();saveProgress();
  }
 };
-$('next').onclick=()=>{S++;show()};
-$('back').onclick=()=>{if(S)S--;else{L--;S=all()[L].screens.length-1}show()};
+$('next').onclick=()=>{S++;show();saveProgress()};
+$('back').onclick=()=>{if(S)S--;else{L--;S=all()[L].screens.length-1}show();saveProgress()};
 
 /* ===== LISTEN (Text to Speech) ===== */
 const tts=window.speechSynthesis;
