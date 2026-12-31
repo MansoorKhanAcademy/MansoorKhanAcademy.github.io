@@ -290,6 +290,7 @@ const T={
 };
 
 function show(){
+ progressStore.save({version:1,L,S,solved,ticked});
  stopVoice();
  const les=all()[L],s=les.screens[S];
  $('stage').innerHTML=`<div class="scene">${T[s.type](s)}</div>`;
@@ -341,7 +342,7 @@ $('stage').onclick=e=>{
   else if(!solved[L]){b.classList.add('wrong');$('hint').textContent=t().hint+o.hint}
  }
  if(b.dataset.tick){
-  const k=L+'-'+b.dataset.tick;ticked[k]=!ticked[k];
+  const k=L+'-'+b.dataset.tick;ticked[k]=!ticked[k];progressStore.save({version:1,L,S,solved,ticked});
   b.classList.remove('pop');b.classList.toggle('on',ticked[k]);b.setAttribute('aria-pressed',ticked[k]);
  }
  if(b.dataset.rate){
