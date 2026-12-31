@@ -55,7 +55,7 @@ html.fixpos #app{height:auto;min-height:100vh}
 html.fixpos #stage{display:block;overflow:visible}
 html.fixpos .scene{margin:0 auto}
 html.noanim .arrow{stroke-dashoffset:0}
-#mkamsg{position:fixed;left:12px;right:12px;bottom:80px;background:#111;color:#fff;padding:12px 14px;border-radius:12px;text-align:center;z-index:99;font-size:15px}
+#mkamsg{position:fixed;left:12px;right:12px;top:130px;background:#111;color:#fff;padding:12px 14px;border-radius:12px;text-align:center;z-index:99;font-size:15px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 html[lang=en] body{font-family:system-ui,sans-serif;line-height:1.6}
 header{gap:8px;margin:4px 0}
@@ -352,6 +352,7 @@ const NAT=window.mkaNative&&window.mkaNative.postMessage?window.mkaNative:null;
 function msg(x){let d=document.getElementById('mkamsg');if(!d){d=document.createElement('div');d.id='mkamsg';document.body.appendChild(d)}d.textContent=x;d.hidden=false;clearTimeout(d._t);d._t=setTimeout(()=>d.hidden=true,4000)}
 function stopVoice(){if(NAT)NAT.postMessage(JSON.stringify({type:'stop'}));else if(tts)tts.cancel()}
 $('listen').onclick=()=>{
+ if(window.mkaNative)msg('Listen pressed, app='+(NAT?1:0));
  const voices=tts?tts.getVoices():[];
  const v=voices.find(x=>x.lang.toLowerCase().startsWith(lang));
  if(!NAT&&(!tts||(voices.length&&!v))){msg(t().voice);return}
@@ -362,7 +363,7 @@ $('listen').onclick=()=>{
  if(n)text=text.replace(/^\s*\d+\s*$/m,n.dataset.to);
  const u=new SpeechSynthesisUtterance(text.replace(/\p{Extended_Pictographic}/gu,''));
  u.lang=lang=='en'?'en-US':'ur-PK';u.rate=.9;if(v)u.voice=v;
- if(NAT){NAT.postMessage(JSON.stringify({type:'speak',text:u.text,lang:lang}));return}
+ if(NAT){try{NAT.postMessage(JSON.stringify({type:'speak',text:u.text,lang:lang}));if(window.mkaNative)msg('sent to app: '+u.text.length+' chars')}catch(e){msg('send failed: '+e)}return}
  tts.speak(u);
 };
 function setLang(){
