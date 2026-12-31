@@ -14,6 +14,9 @@
   function toggleLang() {
     var to = urdu ? 'en' : 'ur';
     document.cookie = 'googtrans=; path=/; max-age=0';
+    /* PAIR-v1: pages whose real twin differs from the hreflang alternate */
+    var PAIR = { '/personalized-printables/': '/ur/personalized-printables/editor/' };
+    if (!urdu && PAIR[path]) { location.href = PAIR[path]; return; }
     var alt = document.querySelector('link[rel="alternate"][hreflang="' + to + '"]');
     if (alt && alt.getAttribute('href')) { location.href = new URL(alt.href, location.href).pathname; return; }
     var home = urdu ? '/' : '/ur/';
