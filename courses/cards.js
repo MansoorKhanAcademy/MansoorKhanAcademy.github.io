@@ -54,6 +54,6 @@ Array.prototype.forEach.call(document.querySelectorAll('a.cat'),function(a){
   i.alt='';
   i.style.cssText='display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:8px';
   i.onload=function(){var e=a.querySelector('.em');if(e)e.style.display='none';a.insertBefore(i,a.firstChild);};
-  i.src='/courses/img/cat-'+k+(k==='business'?'.svg':'.jpg');
+  i.src='/courses/img/cat-'+k+(k==='business'?'.svg?v=20261231':'.jpg');
 });
 })();
