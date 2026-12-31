@@ -698,7 +698,8 @@ Object.assign(D,{
 "Personalized printables on a table: a birthday poster, a certificate and a name tracing sheet, each with a child's name on it. Make yours in the studio above.":"میز پر رکھے ذاتی پرنٹ ایبلز کی مثال: سالگرہ کا پوسٹر، سرٹیفکیٹ اور نام لکھنے کی مشق کی شیٹ، ہر ایک پر بچے کا نام درج ہے۔ اوپر موجود اسٹوڈیو میں اپنا ڈیزائن بنائیں۔",
 "Every category and every template has its own page with details, a preview and answers to common questions.":"ہر کیٹیگری اور ہر ٹیمپلیٹ کا اپنا صفحہ ہے، جس میں تفصیلات، پیش منظر اور عام سوالات کے جوابات موجود ہیں۔"
 });
-const canvasText=s=>D[s]||String(s).replace(/^Name: /,'نام: ').replace(/^Origin: /,'اصل: ').replace(/^Focus: /,'توجہ: ').replace(/^Goal: /,'مقصد: ');\nconst _fillText=CanvasRenderingContext2D.prototype.fillText;
+const canvasText=s=>D[s]||String(s).replace(/^Name: /,'نام: ').replace(/^Origin: /,'اصل: ').replace(/^Focus: /,'توجہ: ').replace(/^Goal: /,'مقصد: ');
+const _fillText=CanvasRenderingContext2D.prototype.fillText;
 CanvasRenderingContext2D.prototype.fillText=function(t,...a){const s=String(t);return _fillText.call(this,canvasText(s),...a);};
 const _strokeText=CanvasRenderingContext2D.prototype.strokeText;
 CanvasRenderingContext2D.prototype.strokeText=function(t,...a){const s=String(t);return _strokeText.call(this,canvasText(s),...a);};
