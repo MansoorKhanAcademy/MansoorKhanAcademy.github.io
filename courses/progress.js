@@ -49,8 +49,9 @@
   function attachStatic(options) {
     options = options || {};
     const id = options.id || normalizedCourseId();
-    const store = open({ id });
-    const headings = Array.from(document.querySelectorAll('h2,h3')).filter(h =>
+    const legacyPath = location.pathname.replace(/\\/+$/, '') || '/';
+    const store = open({ id, legacyKey: 'mka-course-progress-v1:' + legacyPath });
+    const headings = Array.from(document.querySelectorAll('h3')).filter(h =>
       /^(?:day|lesson|week|دن|سبق|ہفتہ)\s*[0-9۰-۹١-٩]+/i.test((h.textContent || '').trim())
     );
     if (!headings.length) return null;
