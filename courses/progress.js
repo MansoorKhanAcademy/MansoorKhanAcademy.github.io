@@ -118,14 +118,22 @@
         headings.forEach((heading, index) => {
           if (heading.getBoundingClientRect().top < window.innerHeight * .45) best = index;
         });
-        if (best !== state.last) { state.last = best; persist(); }
+        if (best > state.last) { state.last = best; persist(); }
         ticking = false;
       });
     }, { passive: true });
     paint();
     return { store, state, headings };
   }
-  global.MKAProgress = Object.freeze({ open, attachStatic, version: 2 });
+  let player = null;
+  function openPlayer(options) { player = open(options); return player; }
+  document.addEventListener('click', () => {
+    if (!player || typeof L !== 'number' || typeof S !== 'number') return;
+    player.save({ version: 1, L, S,
+      solved: typeof solved === 'object' ? solved : {},
+      ticked: typeof ticked === 'object' ? ticked : {} });
+  });
+  global.MKAProgress = Object.freeze({ open: openPlayer, attachStatic, version: 2 });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => attachStatic(), { once: true });
   else attachStatic();
 })(window);
