@@ -52,7 +52,7 @@
     const legacyPath = location.pathname.replace(/\\/+$/, '') || '/';
     const store = open({ id, legacyKey: 'mka-course-progress-v1:' + legacyPath });
     const headings = Array.from(document.querySelectorAll('h3')).filter(h =>
-      /^(?:day|lesson|week|دن|سبق|ہفتہ)\s*[0-9۰-۹١-٩]+/i.test((h.textContent || '').trim())
+      /^(?:day|lesson|دن|سبق)\s*[0-9۰-۹١-٩]+/i.test((h.textContent || '').trim())
     );
     if (!headings.length) return null;
     const saved = store.load() || {};
