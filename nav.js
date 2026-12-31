@@ -119,6 +119,16 @@
 
   function mount() {
     document.body.insertBefore(host, document.body.firstChild);
+    var mkaOneLang = function () {
+      if (!host.getClientRects().length || document.getElementById('mka-one-lang')) return;
+      var course = /^\/(ur\/)?courses\/(affiliate-marketing|ecommerce|freelancing)\//.test(location.pathname);
+      var st = document.createElement('style');
+      st.id = 'mka-one-lang';
+      st.textContent = '#mka-lang' + (course ? ',#lang' : '') + '{display:none!important}';
+      document.head.appendChild(st);
+    };
+    mkaOneLang();
+    window.addEventListener('load', mkaOneLang);
     var cs = getComputedStyle(document.body);
     document.body.style.boxSizing = 'border-box';
     document.body.style.paddingTop = (parseFloat(cs.paddingTop) || 0) + 52 + 'px';
