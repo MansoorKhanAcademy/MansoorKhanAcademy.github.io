@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1"><script>
+(function(){
+try{
+ const from=new URL(document.referrer);
+ if(from.origin===location.origin&&from.pathname.indexOf('/ur/personalized-printables/')===0){
+  location.replace('/ur/personalized-printables/editor/'+location.search+location.hash);
+ }
+}catch(e){}
+})();
+</script>
+
 <title>Personalized Printables: Planners, Cards and Games</title>
 <meta name="description" content="Edit and print personalized calendars, planners, trackers, party games, cards and certificates. Add your name or photo and download PNG or PDF.">
 <meta property="og:type" content="website"><meta property="og:title" content="Personalized Printables: Planners, Cards and Games"><meta property="og:description" content="Edit and print personalized calendars, planners, trackers, party games, cards and certificates. Add your name or photo and download PNG or PDF."><meta property="og:url" content="https://mansoorkhanacademy.github.io/personalized-printables/"><meta property="og:image" content="https://mansoorkhanacademy.github.io/personalized-printables/media/promo-poster.webp"><meta name="twitter:card" content="summary_large_image">
