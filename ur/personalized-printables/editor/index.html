@@ -765,6 +765,21 @@ Object.assign(D,{
 "Who am I?":"میں کون ہوں؟","Guess Who":"پہچانو کون؟","Yes or No":"ہاں یا نہیں","Umrah":"عمرہ","Trip":"سفر","Menu":"مینو","Packing list":"سامان کی فہرست"
 });
 
+
+Object.assign(D,{
+"Be kind and respectful":"مہربان اور باادب رہیں","Listen when others speak":"جب کوئی بات کرے تو توجہ سے سنیں","Raise your hand to talk":"بات کرنے کے لیے ہاتھ اٹھائیں","Keep our class clean":"اپنی جماعت صاف رکھیں","Do your best every day":"ہر روز بہترین کوشش کریں","Be on time":"وقت پر آئیں",
+"# Ingredients":"# اجزا","# Method":"# طریقہ","# Starters":"# ابتدائی پکوان","Chicken soup":"چکن سوپ","Seekh kebab":"سیخ کباب","# Main course":"# مرکزی کھانا","Chicken karahi":"چکن کڑاہی","Mutton pulao":"مٹن پلاؤ","Naan and raita":"نان اور رائتہ","# Dessert":"# میٹھا","Kheer":"کھیر","Gulab jamun":"گلاب جامن","# Drinks":"# مشروبات","Mint lemonade":"پودینے کی لیمونیڈ",
+"# Documents":"# دستاویزات","IDs and tickets":"شناختی کارڈ اور ٹکٹ","Hotel bookings":"ہوٹل کی بکنگ","Cash and cards":"نقد رقم اور کارڈز","# Clothes":"# کپڑے","Shirts and trousers":"قمیضیں اور پتلونیں","Underwear and socks":"زیرجامہ اور موزے","Jacket":"جیکٹ","Sleepwear":"سونے کے کپڑے","# Toiletries":"# ذاتی استعمال کی اشیا","Toothbrush and paste":"دانتوں کا برش اور پیسٹ","Soap and shampoo":"صابن اور شیمپو","Medicines":"ادویات","# Electronics":"# الیکٹرانکس","Phone and charger":"فون اور چارجر","Power bank":"پاور بینک","Headphones":"ہیڈفون","Passport and visa":"پاسپورٹ اور ویزا","Flight tickets":"فضائی ٹکٹ","Copies of IDs":"شناختی دستاویزات کی نقول","Vaccination papers if required":"ضرورت کے مطابق ویکسینیشن کے کاغذات","# Clothing":"# لباس","Ihram (men)":"احرام (مردوں کے لیے)","Modest clothing (women)":"باوقار لباس (خواتین کے لیے)","Comfortable sandals":"آرام دہ چپل","Belt bag":"بیلٹ بیگ","# Worship":"# عبادت","Dua book":"دعاؤں کی کتاب","Prayer mat":"جائے نماز","Tasbeeh":"تسبیح","# Health and comfort":"# صحت اور آرام","Personal medicines":"ذاتی ادویات","Unscented soap":"بغیر خوشبو کا صابن","Water bottle":"پانی کی بوتل","Travel adapter":"ٹریول اڈاپٹر",
+"Ali":"علی","Sara":"سارہ","Zainab":"زینب","Bilal":"بلال","Fatima":"فاطمہ","Omar":"عمر","Maryam":"مریم","Usman":"عثمان","Hira":"حرا","Talha":"طلحہ","Noor":"نور","Ahmed":"احمد","Khadija":"خدیجہ","Ibrahim":"ابراہیم","Amna":"آمنہ","Yousuf":"یوسف","Laiba":"لائبہ","Danish":"دانش","Sana":"ثنا","Fahad":"فہد","Rabia":"رابعہ","Hassan":"حسن",
+"Ayesha | I love painting | I have a red bag | My name starts with A":"عائشہ | مجھے مصوری پسند ہے | میرے پاس سرخ بیگ ہے | میرا نام ع سے شروع ہوتا ہے",
+"Ali | I play cricket | I wear glasses | I am the tallest":"علی | میں کرکٹ کھیلتا ہوں | میں عینک پہنتا ہوں | میں سب سے لمبا ہوں",
+"Sara | I bake cakes | I have a cat | I was born in June":"سارہ | میں کیک بناتی ہوں | میرے پاس بلی ہے | میری پیدائش جون میں ہوئی",
+"Hamza | I love football | I have a bicycle | I am the youngest":"حمزہ | مجھے فٹ بال پسند ہے | میرے پاس سائیکل ہے | میں سب سے چھوٹا ہوں",
+"Zainab | I sing well | I wear a scarf | I love chai":"زینب | میں اچھا گاتی ہوں | میں اسکارف پہنتی ہوں | مجھے چائے پسند ہے",
+"Bilal | I am a chef | I have a moustache | I love travel":"بلال | میں باورچی ہوں | میری مونچھیں ہیں | مجھے سفر پسند ہے",
+"Team Red":"سرخ ٹیم","Team Blue":"نیلی ٹیم","Team Green":"سبز ٹیم","Team Gold":"سنہری ٹیم"
+});
+
 const canvasText=s=>D[s]||String(s).replace(/^Name: /,'نام: ').replace(/^Origin: /,'اصل: ').replace(/^Focus: /,'توجہ: ').replace(/^Goal: /,'مقصد: ');
 const _fillText=CanvasRenderingContext2D.prototype.fillText;
 CanvasRenderingContext2D.prototype.fillText=function(t,...a){const s=String(t);return _fillText.call(this,canvasText(s),...a);};
