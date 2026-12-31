@@ -284,7 +284,7 @@ function show(){
  stopVoice();
  const les=all()[L],s=les.screens[S];
  $('stage').innerHTML=`<div class="scene">${T[s.type](s)}</div>`;
- clearTimeout(window._sf);window._sf=setTimeout(()=>{if([...document.querySelectorAll('#stage .scene,#stage .pop')].some(e=>parseFloat(getComputedStyle(e).opacity)<.1))document.documentElement.classList.add('noanim')},2500);setTimeout(()=>{const st=$('stage'),sc=st.querySelector('.scene');if(!sc)return;const r=sc.getBoundingClientRect(),q=st.getBoundingClientRect();const bad=r.height<5||r.bottom<0||r.top>innerHeight;if(bad)document.documentElement.classList.add('fixpos');if(window.mkaNative)msg('v3 app='+(NAT?1:0)+' win='+innerWidth+'x'+innerHeight+' stage='+Math.round(q.top)+'/'+Math.round(q.height)+' scene='+Math.round(r.top)+'/'+Math.round(r.height)+' op='+getComputedStyle(sc).opacity+' fix='+(bad?1:0))},3200);
+ clearTimeout(window._sf);window._sf=setTimeout(()=>{if([...document.querySelectorAll('#stage .scene,#stage .pop')].some(e=>parseFloat(getComputedStyle(e).opacity)<.1))document.documentElement.classList.add('noanim')},2500);setTimeout(()=>{const st=$('stage'),sc=st.querySelector('.scene');if(!sc)return;const r=sc.getBoundingClientRect(),q=st.getBoundingClientRect();const bad=q.height<5||r.height<5||r.bottom<0||r.top>innerHeight;if(bad)document.documentElement.classList.add('fixpos');if(window.mkaNative)msg('v3 app='+(NAT?1:0)+' win='+innerWidth+'x'+innerHeight+' stage='+Math.round(q.top)+'/'+Math.round(q.height)+' scene='+Math.round(r.top)+'/'+Math.round(r.height)+' op='+getComputedStyle(sc).opacity+' fix='+(bad?1:0))},700);
  $('stage').scrollTop=0;
  $('title').textContent=les.title;
  $('count').textContent=`${S+1} / ${les.screens.length}`;
