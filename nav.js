@@ -7,37 +7,45 @@
   var self = document.currentScript;
   var hideHeader = !!(self && self.hasAttribute('data-hide-header'));
   var path = decodeURIComponent(location.pathname).toLowerCase().replace(/index\.html$/, '');
-  var urdu = /^ur(?:-|$)/i.test(document.documentElement.lang || '');
-  var own = document.documentElement.getAttribute('translate') === 'no' && /^(ur|en)/.test(document.documentElement.lang || '');
-  if (own) urdu = /^ur/.test(document.documentElement.lang);
-  var UR = { 'Home': 'ہوم', 'Tools': 'ٹولز', 'All tools': 'تمام ٹولز', 'On this page': 'اس صفحے پر', 'Apps': 'ایپس', 'Blog': 'بلاگ', 'Printables': 'پرنٹ ایبلز', 'Websites': 'ویب سائٹس', 'Contact': 'رابطہ', 'Courses': 'کورسز', 'Prompt Book': 'پرامپٹ بک', 'Mansoor Khan Academy': 'منصور خان اکیڈمی' };
+  var en = /\/courses\/en\//.test(path);
+  var urdu = !en && (path === '/ur' || path.indexOf('/ur/') === 0 || /^ur(?:-|$)/i.test(document.documentElement.lang || ''));
+  var UR = { 'Mansoor Khan Academy': 'منصور خان اکیڈمی', 'Home': 'ہوم', 'Tools': 'ٹولز', 'All tools': 'تمام ٹولز', 'On this page': 'اس صفحے پر', 'More': 'مزید', 'Menu': 'مینیو' };
   function tr(s) { return urdu && UR[s] ? UR[s] : s; }
   function toggleLang() {
     var to = urdu ? 'en' : 'ur';
-    var alt = document.querySelector(
-      'link[rel="alternate"][hreflang="' + to + '"]'
-    );
-
-    if (alt && alt.href) {
-      location.href = alt.href;
-      return;
-    }
-
-    location.href = to === 'ur' ? '/ur/' : '/';
+    document.cookie = 'googtrans=; path=/; max-age=0';
+    var alt = document.querySelector('link[rel="alternate"][hreflang="' + to + '"]');
+    if (alt && alt.getAttribute('href')) { location.href = new URL(alt.href, location.href).pathname; return; }
+    var home = urdu ? '/' : '/ur/';
+    var other = urdu ? location.pathname.replace(/^\/ur(?=\/)/, '') : '/ur' + location.pathname;
+    fetch(other, { method: 'HEAD' }).then(function (r) { location.href = r.ok ? other : home; }).catch(function () { location.href = home; });
   }
-  var FALLBACK = {
-    extraLinks: [['Prompt Book', 'https://promptbookapp.github.io/'], ['Contact', 'mailto:mansoorkhan8185@gmail.com']],
-    pages: [
-      { url: '/Tools/Video-to-Audio-Converter/', label: 'Video to Audio Converter', group: 'tools', menu: true },
-      { url: '/Tools/Video-%26-Audio-to-Text/', label: 'Video & Audio to Text', group: 'tools', menu: true },
-      { url: '/Tools/video-editor/', label: 'AI Video Editor', group: 'tools', menu: true },
-      { url: '/personalized-printables/', label: 'Printables', group: 'page', menu: true }
-    ]
-  };
+  /* [English label, English url, Urdu label, Urdu url] */
+  var TOOLS = [
+    ['All tools', '/Tools/', 'تمام ٹولز', '/ur/tools/'],
+    ['AI Video Editor', '/Tools/video-editor/', 'اے آئی ویڈیو ایڈیٹر', '/ur/Tools/video-editor/'],
+    ['Video to Audio', '/Tools/Video-to-Audio-Converter/', 'ویڈیو سے آڈیو', '/ur/Tools/Video-to-Audio-Converter/'],
+    ['Video & Audio to Text', '/Tools/Video-%26-Audio-to-Text/', 'ویڈیو اور آڈیو سے متن', '/ur/Tools/Video-%26-Audio-to-Text/'],
+    ['Image Compressor', '/Tools/image-compressor/', 'تصویر کمپریسر', '/ur/Tools/image-compressor/']
+  ];
+  var MAIN = [
+    ['Courses', '/courses/en/', 'کورسز', '/courses/'],
+    ['Apps', '/apps/', 'ایپس', '/ur/apps/'],
+    ['Printables', '/personalized-printables/', 'پرنٹ ایبلز', '/ur/personalized-printables/'],
+    ['Websites', '/Websites/', 'ویب سائٹس', '/ur/Websites/'],
+    ['Blog', '/blog/', 'بلاگ', '/ur/blog/']
+  ];
+  var MORE = [
+    ['Quran Tilawat', '/tilawat/', 'قرآن تلاوت', '/ur/tilawat/'],
+    ['About', '/about/', 'تعارف', '/ur/about/'],
+    ['Contact', '/contact/', 'رابطہ', '/ur/contact/'],
+    ['Privacy Policy', '/privacy-policy/', 'رازداری کی پالیسی', '/ur/privacy-policy/'],
+    ['Terms', '/terms/', 'شرائط', '/ur/terms/']
+  ];
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
   function on(h) { try { return decodeURIComponent(h).toLowerCase() === path; } catch (e) { return false; } }
   function a(label, href) {
-    return '<a ' + (on(href) ? 'class="on" ' : '') + 'href="' + esc(href) + '"' + (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(tr(label)) + '</a>';
+    return '<a ' + (on(href) ? 'class="on" ' : '') + 'href="' + esc(href) + '"' + (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(label) + '</a>';
   }
   var CSS = '<style>' +
     ':host{display:block;position:fixed;top:0;left:0;right:0;width:100%;z-index:2147483000;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
@@ -53,13 +61,15 @@
     '.menu{display:none;position:absolute;top:100%;left:0;min-width:240px;margin-top:6px;padding:6px;background:#0d1428;border:1px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.5)}' +
     '.dd.open .menu{display:block}.menu a{display:block;padding:10px 12px}' +
     '.burger{display:none;width:42px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font-size:1.2rem;cursor:pointer}' +
-    '@media(max-width:860px){.burger{display:block}nav{display:none;position:absolute;left:0;right:0;top:52px;max-height:calc(100vh - 52px);overflow:auto;flex-direction:column;align-items:stretch;gap:2px;padding:10px 14px 14px;background:#0a0f20;border-bottom:1px solid rgba(255,255,255,.14)}' +
+    '@media(max-width:1020px){.burger{display:block}nav{display:none;position:absolute;left:0;right:0;top:52px;max-height:calc(100vh - 52px);overflow:auto;flex-direction:column;align-items:stretch;gap:2px;padding:10px 14px 14px;background:#0a0f20;border-bottom:1px solid rgba(255,255,255,.14)}' +
     '.bar.open nav{display:flex}nav a,.dd>button{padding:12px;text-align:left;width:100%}.dd .menu{display:block;position:static;margin:0 0 0 10px;padding:0;background:none;border:0;box-shadow:none}}' +
-    '@media(min-width:861px){.dd>button::after{content:" \\25BE"}}' +
+    '@media(min-width:1021px){.dd>button::after{content:" \\25BE"}}' +
     '.lg{order:3;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:.85rem;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}.lg:hover{background:rgba(255,255,255,.18)}' +
     'nav{order:2;margin-inline-start:auto}.burger{order:4}' +
     '.bar[dir=rtl] .menu{left:auto;right:0}' +
-    '@media(max-width:860px){.lg{margin-inline-start:auto}nav{margin:0}.bar[dir=rtl] nav a,.bar[dir=rtl] .dd>button{text-align:right}.bar[dir=rtl] .dd .menu{margin:0 10px 0 0}}' +
+    '.bar[dir=rtl]{font-family:"Noto Sans Arabic",Tahoma,system-ui,sans-serif}' +
+    '@media(max-width:400px){.logo{font-size:.82rem}.lg{padding:6px 10px}}' +
+    '@media(max-width:1020px){.lg{margin-inline-start:auto}nav{margin:0}.bar[dir=rtl] nav a,.bar[dir=rtl] .dd>button{text-align:right}.bar[dir=rtl] .dd .menu{margin:0 10px 0 0}}' +
     '</style>';
 
   var host = document.createElement('div');
@@ -67,39 +77,33 @@
   host.style.cssText = 'display:block;position:fixed;top:0;left:0;right:0;width:100%;z-index:2147483000;margin:0';
   var root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
 
-  function render(data) {
-    var isUrPage = location.pathname.indexOf('/ur/') === 0 || location.pathname === '/ur';
-    var pages = (data.pages || []).filter(function (p) {
-      if (p.menu === false || !p.url) return false;
-      var isUrItem = p.url.indexOf('/ur/') === 0 || p.url === '/ur/';
-      if (isUrPage !== isUrItem) return false;
-      var slashes = (p.url.match(/\//g) || []).length;
-      return slashes <= 3 || p.group === 'tools';
-    });
-    var tools = pages.filter(function (p) { return p.group === 'tools'; }).sort(function (x, y) { return x.label.localeCompare(y.label); });
-    var other = pages.filter(function (p) { return p.group !== 'tools'; }).sort(function (x, y) { return x.label.localeCompare(y.label); });
-    var toolsOn = path.indexOf('/tools/') === 0;
-    var secs = hideHeader ? [].slice.call(document.querySelectorAll('body section[id]')).map(function (s) { var h = s.querySelector('h2'); return h ? [h.textContent.trim(), '#' + s.id] : null; }).filter(Boolean) : [];
-    root.innerHTML = CSS +
-      '<div class="bar" id="bar"' + (urdu ? ' dir="rtl"' : '') + '><div class="in">' +
-      '<a class="logo" href="/"><img src="/logo-mansoor.png" alt="" width="30" height="30"><span>' + tr('Mansoor Khan Academy') + '</span></a>' +
-      '<button class="lg notranslate" id="lg" translate="no" type="button" aria-label="Language">' + (urdu ? 'English' : 'اردو') + '</button>' +
-      '<button class="burger" id="bg" aria-label="Menu" aria-expanded="false">&#9776;</button>' +
-      '<nav aria-label="Site menu">' + a('Home', '/') +
-      '<div class="dd" id="dd"><button type="button" id="ddb" class="' + (toolsOn ? 'on' : '') + '" aria-haspopup="true" aria-expanded="false">' + tr('Tools') + '</button><div class="menu">' +
-      a('All tools', '/Tools/') + tools.map(function (p) { return a(p.label, p.url); }).join('') + '</div></div>' +
-      (secs.length ? '<div class="dd" id="dd2"><button type="button" id="ddb2" aria-haspopup="true" aria-expanded="false">' + tr('On this page') + '</button><div class="menu">' + secs.map(function (s) { return '<a href="' + esc(s[1]) + '">' + esc(s[0]) + '</a>'; }).join('') + '</div></div>' : '') +
-      other.map(function (p) { return a(p.label, p.url); }).join('') +
-      (data.extraLinks || []).map(function (l) { return a(l[0], l[1]); }).join('') + '</nav></div></div>';
-    var q = function (id) { return root.querySelector('#' + id); };
-    var bar = q('bar'), dd = q('dd');
-    q('lg').addEventListener('click', toggleLang);
-    q('bg').addEventListener('click', function () { var o = bar.classList.toggle('open'); this.setAttribute('aria-expanded', o); });
-    q('ddb').addEventListener('click', function (e) { e.stopPropagation(); var d2 = q('dd2'); if (d2) d2.classList.remove('open'); var o = dd.classList.toggle('open'); this.setAttribute('aria-expanded', o); });
-    if (q('ddb2')) q('ddb2').addEventListener('click', function (e) { e.stopPropagation(); dd.classList.remove('open'); var o = q('dd2').classList.toggle('open'); this.setAttribute('aria-expanded', o); });
+  function links(list) { return list.map(function (i) { return a(urdu ? i[2] : i[0], urdu ? i[3] : i[1]); }).join(''); }
+  function drop(id, label, html) {
+    return '<div class="dd" id="' + id + '"><button type="button" aria-haspopup="true" aria-expanded="false">' + tr(label) + '</button><div class="menu">' + html + '</div></div>';
   }
-  document.addEventListener('click', function () { ['#dd', '#dd2'].forEach(function (s) { var d = root.querySelector(s); if (d) d.classList.remove('open'); }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { ['#dd', '#dd2'].forEach(function (s) { var d = root.querySelector(s); if (d) d.classList.remove('open'); }); var b = root.querySelector('#bar'); if (b) b.classList.remove('open'); } });
+  function render() {
+    var secs = hideHeader ? [].slice.call(document.querySelectorAll('body section[id]')).map(function (s) { var h = s.querySelector('h2'); return h ? [h.textContent.trim(), '#' + s.id] : null; }).filter(Boolean) : [];
+    var home = urdu ? '/ur/' : '/';
+    root.innerHTML = CSS +
+      '<div class="bar" id="bar" dir="' + (urdu ? 'rtl' : 'ltr') + '"><div class="in">' +
+      '<a class="logo" href="' + home + '"><img src="/logo-mansoor.png" alt="" width="30" height="30"><span>' + tr('Mansoor Khan Academy') + '</span></a>' +
+      '<button class="lg notranslate" id="lg" translate="no" type="button">\uD83C\uDF10 ' + (urdu ? 'English' : 'اردو') + '</button>' +
+      '<button class="burger" id="bg" aria-label="' + tr('Menu') + '" aria-expanded="false">&#9776;</button>' +
+      '<nav aria-label="' + tr('Menu') + '">' + a(tr('Home'), home) + drop('dd', 'Tools', links(TOOLS)) + links(MAIN) + drop('dd3', 'More', links(MORE)) +
+      (secs.length ? drop('dd2', 'On this page', secs.map(function (s) { return '<a href="' + esc(s[1]) + '">' + esc(s[0]) + '</a>'; }).join('')) : '') +
+      '</nav></div></div>';
+    var bar = root.querySelector('#bar');
+    root.querySelector('#lg').addEventListener('click', toggleLang);
+    root.querySelector('#bg').addEventListener('click', function () { var o = bar.classList.toggle('open'); this.setAttribute('aria-expanded', o); });
+    [].slice.call(root.querySelectorAll('.dd')).forEach(function (d) {
+      d.querySelector('button').addEventListener('click', function (e) {
+        e.stopPropagation(); var o = !d.classList.contains('open'); closeAll(); d.classList.toggle('open', o); this.setAttribute('aria-expanded', o);
+      });
+    });
+  }
+  function closeAll() { [].slice.call(root.querySelectorAll('.dd')).forEach(function (d) { d.classList.remove('open'); }); }
+  document.addEventListener('click', closeAll);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(); var b = root.querySelector('#bar'); if (b) b.classList.remove('open'); } });
 
   function mount() {
     document.body.insertBefore(host, document.body.firstChild);
@@ -121,9 +125,6 @@
       }
     }
   }
-  render(FALLBACK);
+  render();
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
-  try {
-    fetch('/pages.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.pages) render(d); }).catch(function () {});
-  } catch (e) {}
 })();
