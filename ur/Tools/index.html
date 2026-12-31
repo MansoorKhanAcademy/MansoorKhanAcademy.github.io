@@ -46,4 +46,5 @@
 <script>
 const q=document.getElementById('toolSearch'),cards=[...document.querySelectorAll('.tool')],count=document.getElementById('count'),empty=document.getElementById('empty');
 q.addEventListener('input',()=>{const s=q.value.trim().toLocaleLowerCase();let n=0;cards.forEach(c=>{const ok=!s||(c.textContent+' '+c.dataset.search).toLocaleLowerCase().includes(s);c.hidden=!ok;if(ok)n++;});count.textContent=n+' ٹولز';empty.style.display=n?'none':'block';});
-</script></body></html>
+</script><script src="/lang.js" defer></script>
+</body></html>
