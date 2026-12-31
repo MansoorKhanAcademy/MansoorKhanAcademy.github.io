@@ -12,6 +12,7 @@
   var UR = { 'Mansoor Khan Academy': 'منصور خان اکیڈمی', 'Home': 'ہوم', 'Tools': 'ٹولز', 'All tools': 'تمام ٹولز', 'On this page': 'اس صفحے پر', 'More': 'مزید', 'Menu': 'مینیو' };
   function tr(s) { return urdu && UR[s] ? UR[s] : s; }
   function toggleLang() {
+    if (window.mkaPageLang) { window.mkaPageLang(); return; }
     var to = urdu ? 'en' : 'ur';
     document.cookie = 'googtrans=; path=/; max-age=0';
     /* PAIR-v1: pages whose real twin differs from the hreflang alternate */
