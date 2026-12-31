@@ -80,6 +80,7 @@ footer a{color:var(--brand);overflow-wrap:anywhere}
   </nav>
   <footer><a href="https://mansoorkhanacademy.github.io/" target="_blank" rel="noopener" dir="ltr">mansoorkhanacademy.github.io</a></footer>
 </div>
+<script src="/courses/progress.js?v=20261231"></script>
 <script>
 /* ===== LESSONS: naya lesson yahan add karein ===== */
 const LESSONS=[
@@ -113,8 +114,17 @@ const all=()=>lang=='en'?EN:LESSONS, t=()=>U[lang];
 const $=id=>document.getElementById(id);
 let L=0,S=0,solved={},ticked={};
 const PROGRESS_KEY='mka-freelancing-progress-v1';
-function saveProgress(){try{localStorage.setItem(PROGRESS_KEY,JSON.stringify({version:1,L,S,solved,ticked,updatedAt:Date.now()}))}catch(e){}}
-function loadProgress(){try{const p=JSON.parse(localStorage.getItem(PROGRESS_KEY)||'null');if(!p||p.version!==1)return;const max=all().length-1;L=Math.max(0,Math.min(max,Number(p.L)||0));S=Math.max(0,Math.min(all()[L].screens.length-1,Number(p.S)||0));solved=p.solved&&typeof p.solved==='object'?p.solved:{};ticked=p.ticked&&typeof p.ticked==='object'?p.ticked:{}}catch(e){}}
+const progressStore=window.MKAProgress.open({id:'freelancing',legacyKey:PROGRESS_KEY});
+function saveProgress(){progressStore.save({version:1,L,S,solved,ticked,updatedAt:Date.now()});}
+function loadProgress(){
+ const p=progressStore.load();
+ if(!p||p.version!==1)return;
+ const max=all().length-1;
+ L=Math.max(0,Math.min(max,Number(p.L)||0));
+ S=Math.max(0,Math.min(all()[L].screens.length-1,Number(p.S)||0));
+ solved=p.solved&&typeof p.solved==='object'?p.solved:{};
+ ticked=p.ticked&&typeof p.ticked==='object'?p.ticked:{}
+}
 loadProgress();
 
 const d=i=>`style="--d:${i*.5}s"`;
