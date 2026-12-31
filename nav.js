@@ -115,10 +115,29 @@
       if (r.cssRules) walk(r.cssRules);
     });
   }
+  /* Tool pages were written dark-only: these are their light colors */
+  var L = 'html.mka-tool[data-theme="light"]';
+  var LIGHT = L + '{--bg:#f7f8fc;--card:#ffffff;--line:rgba(15,23,42,.14);--ink:#111827;--muted:#4b5563;color-scheme:light}' +
+    L + ' a{color:#6d28d9}' + L + ' .b{color:#fff}' + L + ' .b.alt{color:#111827;background:#eef0f6}' +
+    L + ' header{background:rgba(255,255,255,.85)}' + L + ' nav a:hover,' + L + ' .chipnav a:hover{color:#111827}' +
+    L + ' .crumb a,' + L + ' .chipnav a,' + L + ' footer a{color:#4b5563}' + L + ' .logo,' + L + ' .rel a{color:#111827}' +
+    L + ' .glow{opacity:.35}' + L + ' .grad{background-image:linear-gradient(90deg,#6d28d9,#be185d,#0e7490)}' +
+    L + ' input[type=text],' + L + ' input[type=number],' + L + ' input[type=date],' + L + ' select,' + L + ' textarea,' + L + ' .res{background:#f1f3f9}' +
+    L + ' .chips button{background:#eef0f6}' + L + ' .msg.ok{color:#15803d}' + L + ' .msg.bad{color:#b91c1c}';
   function applyTheme() {
+    var html = document.documentElement;
+    if (getComputedStyle(html).getPropertyValue('--bg').trim() === '#070b18') {
+      html.classList.add('mka-tool');
+      if (!document.getElementById('mka-light')) {
+        var st = document.createElement('style');
+        st.id = 'mka-light';
+        st.textContent = LIGHT;
+        document.head.appendChild(st);
+      }
+    }
+    html.setAttribute('data-theme', isDark() ? 'dark' : 'light');
     if (!saved) return;
-    document.documentElement.setAttribute('data-theme', saved);
-    document.documentElement.style.colorScheme = saved;
+    html.style.colorScheme = saved;
     [].slice.call(document.styleSheets).forEach(function (sh) { try { walk(sh.cssRules); } catch (e) {} });
   }
   applyTheme();
