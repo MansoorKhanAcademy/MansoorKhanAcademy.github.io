@@ -218,7 +218,7 @@ async function decodeEncode(f,onP,setStage){
   let buf; try{buf=await new OfflineAudioContext(2,1,rate).decodeAudioData(ab)}
   catch(e){throw new Error('This browser could not decode the audio. If it is a very long video, try MP4 with “Original” mode.')}
   ab=null; setStage('Encoding…',0);
-  const n=buf.length, L=buf.getChannelData(0), R=buf.numberOfچینلز>1?buf.getChannelData(1):L;
+  const n=buf.length, L=buf.getChannelData(0), R=buf.numberOfChannels>1?buf.getChannelData(1):L;
   const outCh=mono?1:2, BLK=1152*100, parts=[];
   const i16=(a,b,s,e,m)=>{const o=new Int16Array(e-s);for(let i=s;i<e;i++){let v=m?(a[i]+b[i])/2:a[i];v=v<-1?-1:v>1?1:v;o[i-s]=v<0?v*32768:v*32767}return o};
   let enc=null;
