@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="105 65 302 302">
+  <defs><clipPath id="c"><circle cx="256" cy="216" r="151"/></clipPath></defs>
+  <circle cx="256" cy="216" r="151" fill="#fff"/>
+  <image href="/logo-mansoor.png" x="0" y="0" width="512" height="512" preserveAspectRatio="none" clip-path="url(#c)"/>
+</svg>

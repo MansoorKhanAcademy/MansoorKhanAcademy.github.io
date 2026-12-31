@@ -57,7 +57,8 @@
     '.bar{background:rgba(8,12,26,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.14);color:#f4f6ff}' +
     '.in{max-width:1180px;margin:0 auto;padding:0 14px;height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px}' +
     '.logo{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-weight:800;font-size:.95rem;white-space:nowrap}' +
-    '.logo img{width:30px;height:30px;border-radius:50%;background:#fff}' +
+    '.logo .avatar{width:38px;height:38px;flex:0 0 38px;display:block;overflow:hidden;border-radius:50%;background:#fff;border:1px solid rgba(255,255,255,.55)}' +
+    '.logo .avatar img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;transform:scale(1.62)}' +
     'nav{display:flex;align-items:center;gap:4px}' +
     'nav a,.dd>button{color:#c3cbe3;text-decoration:none;font:600 .9rem inherit;font-family:inherit;padding:8px 12px;border-radius:10px;background:none;border:0;cursor:pointer;white-space:nowrap}' +
     'nav a:hover,.dd>button:hover,nav a.on,.dd>button.on{color:#fff;background:rgba(255,255,255,.1)}' +
@@ -81,6 +82,10 @@
     '@media(min-width:1021px){.tile i{display:none}}' +
     '</style>';
 
+  var favicon = document.createElement('link');
+  favicon.rel = 'icon'; favicon.type = 'image/svg+xml'; favicon.href = '/favicon.svg';
+  document.head.appendChild(favicon);
+
   var host = document.createElement('div');
   host.id = 'mka-nav';
   host.style.cssText = 'display:block;position:fixed;top:0;left:0;right:0;width:100%;z-index:2147483000;margin:0';
@@ -95,7 +100,7 @@
     var home = urdu ? '/ur/' : '/';
     root.innerHTML = CSS +
       '<div class="bar" id="bar" dir="' + (urdu ? 'rtl' : 'ltr') + '"><div class="in">' +
-      '<a class="logo" href="' + home + '"><img src="/logo-mansoor.png" alt="" width="30" height="30"><span>' + tr('Mansoor Khan Academy') + '</span></a>' +
+      '<a class="logo" href="' + home + '"><span class="avatar"><img src="/logo-mansoor.png" alt="" width="38" height="38"></span><span>' + tr('Mansoor Khan Academy') + '</span></a>' +
       '<button class="lg notranslate" id="lg" translate="no" type="button">\uD83C\uDF10 ' + (urdu ? 'English' : 'اردو') + '</button>' +
       '<button class="burger" id="bg" aria-label="' + tr('Menu') + '" aria-expanded="false">&#9776;</button>' +
       '<nav aria-label="' + tr('Menu') + '">' + [
