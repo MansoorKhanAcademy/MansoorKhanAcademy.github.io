@@ -202,6 +202,7 @@ const tts=window.speechSynthesis;
 if(tts)tts.getVoices();
 const NAT=window.mkaNative&&window.mkaNative.postMessage?window.mkaNative:null;
 function msg(x){let d=document.getElementById('mkamsg');if(!d){d=document.createElement('div');d.id='mkamsg';document.body.appendChild(d)}d.textContent=x;d.hidden=false;clearTimeout(d._t);d._t=setTimeout(()=>d.hidden=true,4000)}
+window.addEventListener('error',e=>{if(window.mkaNative)msg('JS error: '+e.message)});
 function stopVoice(){if(NAT)NAT.postMessage(JSON.stringify({type:'stop'}));else if(tts)tts.cancel()}
 $('listen').onclick=()=>{
  if(window.mkaNative)msg('Listen pressed, app='+(NAT?1:0));
@@ -213,7 +214,10 @@ $('listen').onclick=()=>{
  let text=$('stage').innerText;
  const n=document.querySelector('[data-to]');
  if(n)text=text.replace(/^\s*\d+\s*$/m,n.dataset.to);
- const u=new SpeechSynthesisUtterance(text.replace(/\p{Extended_Pictographic}/gu,''));
+ const clean=text.replace(/\p{Extended_Pictographic}/gu,'');
+ if(NAT){try{NAT.postMessage(JSON.stringify({type:'speak',text:clean,lang:lang}));if(window.mkaNative)msg('sent to app: '+clean.length+' chars')}catch(e){msg('send failed: '+e)}return}
+ if(typeof SpeechSynthesisUtterance==='undefined'){msg(t().voice);return}
+ const u=new SpeechSynthesisUtterance(clean);
  u.lang=lang=='en'?'en-US':'ur-PK';u.rate=.9;if(v)u.voice=v;
  if(NAT){try{NAT.postMessage(JSON.stringify({type:'speak',text:u.text,lang:lang}));if(window.mkaNative)msg('sent to app: '+u.text.length+' chars')}catch(e){msg('send failed: '+e)}return}
  tts.speak(u);
