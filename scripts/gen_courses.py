@@ -129,6 +129,8 @@ def page_course(lang, c):
     h += '<h2>%s</h2>\n' % ("اکثر پوچھے جانے والے سوال" if ur else "Frequently asked questions")
     for q, a in faq: h += '<details><summary><h3>%s</h3></summary><p>%s</p></details>\n' % (E(q), E(a))
     if c.get("video_apps"): h += '<p><a href="/apps/">%s</a></p>\n' % ("ویڈیو بنانے کے لیے ہماری ایپس دیکھیں" if ur else "See our apps for making videos")
+    # Every generated course automatically receives the shared progress engine.
+    h += '<script src="/courses/progress.js?v=20261231b" defer></script>\n'
     h += '</body></html>\n'
     return path, h
 
