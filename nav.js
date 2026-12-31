@@ -8,7 +8,8 @@
   var hideHeader = !!(self && self.hasAttribute('data-hide-header'));
   var path = decodeURIComponent(location.pathname).toLowerCase().replace(/index\.html$/, '');
   var en = /\/courses\/en\//.test(path);
-  var urdu = !en && (path === '/ur' || path.indexOf('/ur/') === 0 || /^ur(?:-|$)/i.test(document.documentElement.lang || ''));
+  var queryLang = new URLSearchParams(location.search).get('lang');
+  var urdu = !en && (queryLang === 'ur' || path === '/ur' || path.indexOf('/ur/') === 0 || /^ur(?:-|$)/i.test(document.documentElement.lang || ''));
   var UR = { 'Mansoor Khan Academy': 'منصور خان اکیڈمی', 'Home': 'ہوم', 'Tools': 'ٹولز', 'All tools': 'تمام ٹولز', 'On this page': 'اس صفحے پر', 'More': 'مزید', 'Menu': 'مینیو' };
   function tr(s) { return urdu && UR[s] ? UR[s] : s; }
   function toggleLang() {
