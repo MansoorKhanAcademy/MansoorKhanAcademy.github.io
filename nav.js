@@ -75,6 +75,7 @@
     '.bar[dir=rtl]{font-family:"Noto Sans Arabic",Tahoma,system-ui,sans-serif}' +
     '@media(max-width:400px){.logo{font-size:.82rem}.lg{padding:6px 10px}}' +
     '@media(max-width:1020px){.lg{margin-inline-start:auto}nav{margin:0}.bar[dir=rtl] nav a,.bar[dir=rtl] .dd>button{text-align:right}.bar[dir=rtl] .dd .menu{margin:0 10px 0 0}}' +
+    '.bar .th{margin-inline-start:0}' +
     '.tile{display:flex;align-items:center;gap:5px}.tile i{font-style:normal}.small{display:none}' +
     '@media(max-width:1020px){.bar.open nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}' +
     '.bar nav a.tile,.bar[dir] nav a.tile{flex-direction:column;justify-content:center;text-align:center;padding:12px 4px;white-space:normal;font-size:.82rem;background:#151d36;border:1px solid rgba(255,255,255,.1);border-radius:14px}' +
@@ -95,6 +96,35 @@
   function drop(id, label, html) {
     return '<div class="dd" id="' + id + '"><button type="button" aria-haspopup="true" aria-expanded="false">' + tr(label) + '</button><div class="menu">' + html + '</div></div>';
   }
+  /* Light / dark switch: follows the device until the visitor picks one */
+  var saved = null;
+  try { saved = localStorage.getItem('mka-theme'); } catch (e) {}
+  if (saved !== 'light' && saved !== 'dark') saved = null;
+  function isDark() { return saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; }
+  function walk(rules) {
+    [].slice.call(rules).forEach(function (r) {
+      if (r.media) {
+        var orig = r.mkaMedia || r.media.mediaText;
+        if (/prefers-color-scheme/.test(orig)) {
+          r.mkaMedia = orig;
+          r.media.mediaText = orig.replace(/\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/g, function (m, mode) {
+            return mode === saved ? '(min-width: 0px)' : '(max-width: 0px)';
+          });
+        }
+      }
+      if (r.cssRules) walk(r.cssRules);
+    });
+  }
+  function applyTheme() {
+    if (!saved) return;
+    document.documentElement.setAttribute('data-theme', saved);
+    document.documentElement.style.colorScheme = saved;
+    [].slice.call(document.styleSheets).forEach(function (sh) { try { walk(sh.cssRules); } catch (e) {} });
+  }
+  applyTheme();
+  document.addEventListener('DOMContentLoaded', applyTheme);
+  window.addEventListener('load', applyTheme);
+
   function render() {
     var secs = hideHeader ? [].slice.call(document.querySelectorAll('body section[id]')).map(function (s) { var h = s.querySelector('h2'); return h ? [h.textContent.trim(), '#' + s.id] : null; }).filter(Boolean) : [];
     var home = urdu ? '/ur/' : '/';
@@ -102,6 +132,7 @@
       '<div class="bar" id="bar" dir="' + (urdu ? 'rtl' : 'ltr') + '"><div class="in">' +
       '<a class="logo" href="' + home + '"><span class="avatar"><img src="/logo-mansoor.png" alt="" width="38" height="38"></span><span>' + tr('Mansoor Khan Academy') + '</span></a>' +
       '<button class="lg notranslate" id="lg" translate="no" type="button">\uD83C\uDF10 ' + (urdu ? 'English' : 'اردو') + '</button>' +
+      '<button class="lg th notranslate" id="th" translate="no" type="button" aria-label="Light / dark">' + (isDark() ? '\u2600\uFE0F' : '\uD83C\uDF19') + '</button>' +
       '<button class="burger" id="bg" aria-label="' + tr('Menu') + '" aria-expanded="false">&#9776;</button>' +
       '<nav aria-label="' + tr('Menu') + '">' + [
         ['🏠', ['Home', '/', 'ہوم', '/ur/']], ['🛠️', ['Tools', '/Tools/', 'ٹولز', '/ur/Tools/']], ['🎓', MAIN[0]],
@@ -111,6 +142,12 @@
       '</nav></div></div>';
     var bar = root.querySelector('#bar');
     root.querySelector('#lg').addEventListener('click', toggleLang);
+    root.querySelector('#th').addEventListener('click', function () {
+      saved = isDark() ? 'light' : 'dark';
+      try { localStorage.setItem('mka-theme', saved); } catch (e) {}
+      applyTheme();
+      this.textContent = saved === 'dark' ? '\u2600\uFE0F' : '\uD83C\uDF19';
+    });
     root.querySelector('#bg').addEventListener('click', function () { var o = bar.classList.toggle('open'); this.setAttribute('aria-expanded', o); });
     [].slice.call(root.querySelectorAll('.dd')).forEach(function (d) {
       d.querySelector('button').addEventListener('click', function (e) {
