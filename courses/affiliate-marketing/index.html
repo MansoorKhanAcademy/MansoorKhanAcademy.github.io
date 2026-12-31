@@ -50,6 +50,9 @@ nav{display:grid;grid-template-columns:1fr auto 2fr;gap:8px;flex:none}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 @keyframes fall{to{transform:translateY(105vh) rotate(600deg)}}
+html.noanim *{animation:none!important}
+html.noanim .arrow{stroke-dashoffset:0}
+#mkamsg{position:fixed;left:12px;right:12px;bottom:80px;background:#111;color:#fff;padding:12px 14px;border-radius:12px;text-align:center;z-index:99;font-size:15px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 html[lang=en] body{font-family:system-ui,sans-serif;line-height:1.6}
 header{gap:8px;margin:4px 0}
@@ -278,6 +281,7 @@ function show(){
  stopVoice();
  const les=all()[L],s=les.screens[S];
  $('stage').innerHTML=`<div class="scene">${T[s.type](s)}</div>`;
+ clearTimeout(window._sf);window._sf=setTimeout(()=>{if([...document.querySelectorAll('#stage .scene,#stage .pop')].some(e=>parseFloat(getComputedStyle(e).opacity)<.1))document.documentElement.classList.add('noanim')},2500);
  $('stage').scrollTop=0;
  $('title').textContent=les.title;
  $('count').textContent=`${S+1} / ${les.screens.length}`;
@@ -341,11 +345,13 @@ $('back').onclick=()=>{if(S)S--;else{L--;S=all()[L].screens.length-1}show()};
 /* ===== LISTEN (Text to Speech) ===== */
 const tts=window.speechSynthesis;
 if(tts)tts.getVoices();
-function stopVoice(){if(tts)tts.cancel()}
+const NAT=window.mkaNative&&window.mkaNative.postMessage?window.mkaNative:null;
+function msg(x){let d=document.getElementById('mkamsg');if(!d){d=document.createElement('div');d.id='mkamsg';document.body.appendChild(d)}d.textContent=x;d.hidden=false;clearTimeout(d._t);d._t=setTimeout(()=>d.hidden=true,4000)}
+function stopVoice(){if(NAT)NAT.postMessage(JSON.stringify({type:'stop'}));else if(tts)tts.cancel()}
 $('listen').onclick=()=>{
  const voices=tts?tts.getVoices():[];
  const v=voices.find(x=>x.lang.toLowerCase().startsWith(lang));
- if(!tts||(voices.length&&!v)){alert(t().voice);return}
+ if(!NAT&&(!tts||(voices.length&&!v))){msg(t().voice);return}
  stopVoice();
  document.querySelectorAll('[data-to]').forEach(el=>setTimeout(()=>el.textContent=el.dataset.to,1600));
  let text=$('stage').innerText;
@@ -353,6 +359,7 @@ $('listen').onclick=()=>{
  if(n)text=text.replace(/^\s*\d+\s*$/m,n.dataset.to);
  const u=new SpeechSynthesisUtterance(text.replace(/\p{Extended_Pictographic}/gu,''));
  u.lang=lang=='en'?'en-US':'ur-PK';u.rate=.9;if(v)u.voice=v;
+ if(NAT){NAT.postMessage(JSON.stringify({type:'speak',text:u.text,lang:lang}));return}
  tts.speak(u);
 };
 function setLang(){
