@@ -121,10 +121,7 @@ dialog .x{display:block;margin:0 auto 10px;font:inherit;font-weight:700;backgrou
 
 <div class="top">
   <nav class="bc" aria-label="Breadcrumb"><a href="https://mansoorkhanacademy.github.io/">Home</a> / <a href="https://mansoorkhanacademy.github.io/apps/">Apps</a> / Invoice Stock Khata</nav>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-set="en" aria-pressed="true">English</button>
-    <button type="button" data-set="ur" aria-pressed="false">اردو</button>
-  </div>
+  
 </div>
 
 <header class="hero">
@@ -270,7 +267,6 @@ dialog .x{display:block;margin:0 auto 10px;font:inherit;font-weight:700;backgrou
     try{localStorage.setItem('iskLang',l)}catch(e){}
   }
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set)})});
-  try{var s=localStorage.getItem('iskLang');if(s==='ur'||s==='en')setLang(s)}catch(e){}
 
   var dlg=document.getElementById('viewer'),big=document.getElementById('big');
   document.querySelectorAll('#gallery button').forEach(function(b){
