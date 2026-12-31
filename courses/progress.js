@@ -42,14 +42,14 @@
     };
   }
   function normalizedCourseId() {
-    let path = location.pathname.replace(/\\/+$/, '') || '/';
+    let path = location.pathname.replace(/\/+$/, '') || '/';
     path = path.replace(/^\/courses\/en(?=\/)/, '/courses');
     return path.replace(/^\//, '').replace(/\//g, ':') || 'course';
   }
   function attachStatic(options) {
     options = options || {};
     const id = options.id || normalizedCourseId();
-    const legacyPath = location.pathname.replace(/\\/+$/, '') || '/';
+    const legacyPath = location.pathname.replace(/\/+$/, '') || '/';
     const store = open({ id, legacyKey: 'mka-course-progress-v1:' + legacyPath });
     const headings = Array.from(document.querySelectorAll('h3')).filter(h =>
       /^(?:day|lesson|دن|سبق)\s*[0-9۰-۹١-٩]+/i.test((h.textContent || '').trim())
