@@ -68,7 +68,14 @@
   var root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
 
   function render(data) {
-    var pages = (data.pages || []).filter(function (p) { return p.menu !== false; });
+    var isUrPage = location.pathname.indexOf('/ur/') === 0 || location.pathname === '/ur';
+    var pages = (data.pages || []).filter(function (p) {
+      if (p.menu === false || !p.url) return false;
+      var isUrItem = p.url.indexOf('/ur/') === 0 || p.url === '/ur/';
+      if (isUrPage !== isUrItem) return false;
+      var slashes = (p.url.match(/\//g) || []).length;
+      return slashes <= 3 || p.group === 'tools';
+    });
     var tools = pages.filter(function (p) { return p.group === 'tools'; }).sort(function (x, y) { return x.label.localeCompare(y.label); });
     var other = pages.filter(function (p) { return p.group !== 'tools'; }).sort(function (x, y) { return x.label.localeCompare(y.label); });
     var toolsOn = path.indexOf('/tools/') === 0;
