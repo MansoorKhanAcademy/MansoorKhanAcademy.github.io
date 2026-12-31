@@ -70,6 +70,11 @@
     '.bar[dir=rtl]{font-family:"Noto Sans Arabic",Tahoma,system-ui,sans-serif}' +
     '@media(max-width:400px){.logo{font-size:.82rem}.lg{padding:6px 10px}}' +
     '@media(max-width:1020px){.lg{margin-inline-start:auto}nav{margin:0}.bar[dir=rtl] nav a,.bar[dir=rtl] .dd>button{text-align:right}.bar[dir=rtl] .dd .menu{margin:0 10px 0 0}}' +
+    '.tile{display:flex;align-items:center;gap:5px}.tile i{font-style:normal}.small{display:none}' +
+    '@media(max-width:1020px){.bar.open nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}' +
+    '.bar nav a.tile,.bar[dir] nav a.tile{flex-direction:column;justify-content:center;text-align:center;padding:12px 4px;white-space:normal;font-size:.82rem;background:#151d36;border:1px solid rgba(255,255,255,.1);border-radius:14px}' +
+    '.tile i{font-size:1.5rem}.small{display:flex;grid-column:1/-1;justify-content:center;border-top:1px solid rgba(255,255,255,.12);padding-top:6px}.bar[dir] .small a{width:auto;padding:6px 10px;font-size:.78rem}}' +
+    '@media(min-width:1021px){.tile i{display:none}}' +
     '</style>';
 
   var host = document.createElement('div');
@@ -89,8 +94,11 @@
       '<a class="logo" href="' + home + '"><img src="/logo-mansoor.png" alt="" width="30" height="30"><span>' + tr('Mansoor Khan Academy') + '</span></a>' +
       '<button class="lg notranslate" id="lg" translate="no" type="button">\uD83C\uDF10 ' + (urdu ? 'English' : 'اردو') + '</button>' +
       '<button class="burger" id="bg" aria-label="' + tr('Menu') + '" aria-expanded="false">&#9776;</button>' +
-      '<nav aria-label="' + tr('Menu') + '">' + a(tr('Home'), home) + drop('dd', 'Tools', links(TOOLS)) + links(MAIN) + drop('dd3', 'More', links(MORE)) +
-      (secs.length ? drop('dd2', 'On this page', secs.map(function (s) { return '<a href="' + esc(s[1]) + '">' + esc(s[0]) + '</a>'; }).join('')) : '') +
+      '<nav aria-label="' + tr('Menu') + '">' + [
+        ['🏠', ['Home', '/', 'ہوم', '/ur/']], ['🛠️', ['Tools', '/Tools/', 'ٹولز', '/ur/tools/']], ['🎓', MAIN[0]],
+        ['📱', MAIN[1]], ['🖨️', MAIN[2]], ['🌐', MAIN[3]], ['📝', MAIN[4]], ['📖', ['Tilawat', '/tilawat/', 'تلاوت', '/ur/tilawat/']], ['👤', MORE[1]]
+      ].map(function (t) { return '<a class="tile" href="' + (urdu ? t[1][3] : t[1][1]) + '"><i aria-hidden="true">' + t[0] + '</i>' + (urdu ? t[1][2] : t[1][0]) + '</a>'; }).join('') +
+      '<div class="small">' + links(MORE.slice(2)) + '</div>' +
       '</nav></div></div>';
     var bar = root.querySelector('#bar');
     root.querySelector('#lg').addEventListener('click', toggleLang);
