@@ -266,23 +266,15 @@ const all=()=>lang=='en'?EN:LESSONS, t=()=>U[lang];
 
 /* ===== PLAYER ===== */
 const $=id=>document.getElementById(id);
-const PROGRESS_KEY='mka-affiliate-progress-v1';
 let L=0,S=0,solved={},ticked={};
-const progressStore=window.MKAProgress.open({id:'affiliate-marketing',legacyKey:PROGRESS_KEY});
-function saveProgress(){progressStore.save({version:1,L,S,solved,ticked,updatedAt:Date.now()});}
-function loadProgress(){
- const p=progressStore.load();
- if(!p||p.version!==1)return;
- const lessons=all();
- if(Number.isInteger(p.L)&&p.L>=0&&p.L<lessons.length){
-  L=p.L;
-  const screens=lessons[L].screens;
-  S=Number.isInteger(p.S)?Math.max(0,Math.min(p.S,screens.length-1)):0;
-  solved=p.solved&&typeof p.solved==='object'?p.solved:{};
-  ticked=p.ticked&&typeof p.ticked==='object'?p.ticked:{};
- }
+const progressStore=window.MKAProgress.open({id:'affiliate-marketing',legacyKey:'mka-affiliate-progress-v1'});
+const savedProgress=progressStore.load();
+if(savedProgress&&savedProgress.version===1&&Number.isInteger(savedProgress.L)&&savedProgress.L>=0&&savedProgress.L<all().length){
+ L=savedProgress.L;
+ S=Number.isInteger(savedProgress.S)?Math.max(0,Math.min(savedProgress.S,all()[L].screens.length-1)):0;
+ solved=savedProgress.solved&&typeof savedProgress.solved==='object'?savedProgress.solved:{};
+ ticked=savedProgress.ticked&&typeof savedProgress.ticked==='object'?savedProgress.ticked:{};
 }
-loadProgress();
 const d=i=>`style="--d:${i*.5}s"`;
 const tick='<svg class="tick" viewBox="0 0 30 30"><path d="M4 16l8 8L26 7"/></svg>';
 const T={
@@ -345,7 +337,7 @@ $('stage').onclick=e=>{
  if(b.dataset.opt){
   const o=s.options[b.dataset.opt];
   b.classList.remove('pop','wrong');void b.offsetWidth;
-  if(o.ok){b.classList.add('right');solved[L]=true;saveProgress();$('next').disabled=false;$('hint').textContent=t().right;confetti()}
+  if(o.ok){b.classList.add('right');solved[L]=true;progressStore.save({version:1,L,S,solved,ticked});$('next').disabled=false;$('hint').textContent=t().right;confetti()}
   else if(!solved[L]){b.classList.add('wrong');$('hint').textContent=t().hint+o.hint}
  }
  if(b.dataset.tick){
@@ -356,7 +348,7 @@ $('stage').onclick=e=>{
   document.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',x==b));calc(s);
  }
  if(b.id=='nextLesson'){
-  if(all()[L+1]){L++}else{L=0;solved={};ticked={}}S=0;show();saveProgress();
+  if(all()[L+1]){L++}else{L=0;solved={};ticked={}}S=0;show();progressStore.save({version:1,L,S,solved,ticked});
  }
 };
 $('next').onclick=()=>{S++;show();saveProgress()};
