@@ -25,7 +25,7 @@
   }
   /* [English label, English url, Urdu label, Urdu url] */
   var TOOLS = [
-    ['All tools', '/Tools/', 'تمام ٹولز', '/ur/tools/'],
+    ['All tools', '/Tools/', 'تمام ٹولز', '/ur/Tools/'],
     ['AI Video Editor', '/Tools/video-editor/', 'اے آئی ویڈیو ایڈیٹر', '/ur/Tools/video-editor/'],
     ['Video to Audio', '/Tools/Video-to-Audio-Converter/', 'ویڈیو سے آڈیو', '/ur/Tools/Video-to-Audio-Converter/'],
     ['Video & Audio to Text', '/Tools/Video-%26-Audio-to-Text/', 'ویڈیو اور آڈیو سے متن', '/ur/Tools/Video-%26-Audio-to-Text/'],
@@ -98,7 +98,7 @@
       '<button class="lg notranslate" id="lg" translate="no" type="button">\uD83C\uDF10 ' + (urdu ? 'English' : 'اردو') + '</button>' +
       '<button class="burger" id="bg" aria-label="' + tr('Menu') + '" aria-expanded="false">&#9776;</button>' +
       '<nav aria-label="' + tr('Menu') + '">' + [
-        ['🏠', ['Home', '/', 'ہوم', '/ur/']], ['🛠️', ['Tools', '/Tools/', 'ٹولز', '/ur/tools/']], ['🎓', MAIN[0]],
+        ['🏠', ['Home', '/', 'ہوم', '/ur/']], ['🛠️', ['Tools', '/Tools/', 'ٹولز', '/ur/Tools/']], ['🎓', MAIN[0]],
         ['📱', MAIN[1]], ['🖨️', MAIN[2]], ['🌐', MAIN[3]], ['📝', MAIN[4]], ['📖', ['Tilawat', '/tilawat/', 'تلاوت', '/ur/tilawat/']], ['👤', MORE[1]]
       ].map(function (t) { return '<a class="tile" href="' + (urdu ? t[1][3] : t[1][1]) + '"><i aria-hidden="true">' + t[0] + '</i>' + (urdu ? t[1][2] : t[1][0]) + '</a>'; }).join('') +
       '<div class="small">' + links(MORE.slice(2)) + '</div>' +
