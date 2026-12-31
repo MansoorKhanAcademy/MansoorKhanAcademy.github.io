@@ -683,7 +683,7 @@ Object.assign(D,{
 const exact=s=>D[s]||s;
 function translate(){
 document.querySelectorAll('h1,p,label,button,.tpl span,.cat,h2,summary,small,a,option').forEach(el=>{
- if(el.children.length===0){const v=el.textContent.trim();if(D[v])el.textContent=D[v];}
+ if(el.children.length===0){const v=el.textContent.trim();if(D[v]){if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.setAttribute('value',v);el.textContent=D[v];}}
 });
 document.querySelectorAll('input,select,textarea').forEach(el=>{
  if(el.placeholder&&D[el.placeholder])el.placeholder=D[el.placeholder];
