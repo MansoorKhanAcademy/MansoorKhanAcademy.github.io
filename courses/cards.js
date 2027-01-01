@@ -70,7 +70,7 @@ fetch('/app-catalog.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw ne
   img.decoding='async';
   img.width=640;
   img.height=360;
-  img.style.cssText='display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:0;margin:0 0 10px';
+  img.style.cssText='display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:linear-gradient(135deg,#0f766e,#164e63);border-radius:0;margin:0 0 10px';
   img.onerror=function(){img.remove();if(fallback)fallback.style.display='flex';};
   img.onload=function(){if(fallback)fallback.style.display='none';};
   if(fallback)fallback.style.display='flex';
