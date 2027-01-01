@@ -1,0 +1,51 @@
+name: Course voice
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "courses/_data/**"
+      - "scripts/publish_courses.py"
+      - ".github/workflows/course-voice.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: course-voice
+  cancel-in-progress: false
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install edge-tts
+      - name: Build courses and voice
+        run: |
+          set -o pipefail
+          python scripts/publish_courses.py | tee /tmp/voice.log
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add courses app-catalog.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Auto: course pages and voice"
+            git pull --rebase
+            git push
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
+      - name: Check voice errors
+        run: grep -q "Done, 0 failed" /tmp/voice.log
