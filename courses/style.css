@@ -65,3 +65,19 @@ pre.pr{white-space:pre-wrap;border:1px solid var(--line);border-radius:10px;padd
 @media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.course-page{padding:14px 12px 32px}.course-hero{border-radius:20px}.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cat{border-radius:15px}.cat .em{height:90px}.cat b,.cat>span:not(.em),.cat small,.cat-action{margin-inline:11px}.cat>span:not(.em){font-size:.8rem;min-height:4.5em}.section-heading{align-items:start;flex-direction:column;gap:4px}.mc-list{grid-template-columns:1fr}.mc-body p{min-height:0}.course-search{gap:7px}.course-search span{font-size:.82rem}}
 @media(prefers-color-scheme:dark){.cat,.mc{background:#142522;color:#e6f0ec}.course-search{background:#142522}.mc-body p{color:#b8cbc5}.section-count{background:#142522}}
+
+
+/* category-cards-match-course-cards-2027 */
+.cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cat{display:flex;flex-direction:column;min-width:0;min-height:100%;padding:0 0 16px;border:1px solid var(--line);border-radius:22px;background:var(--card,#fff);box-shadow:0 8px 25px rgba(15,45,40,.08);line-height:1.8;transition:transform .18s,box-shadow .18s}
+.cat:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(15,45,40,.14)}
+.cat>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center;background:linear-gradient(135deg,#0f766e,#164e63);margin:0 0 12px!important;border-radius:0!important}
+.cat .em{display:none!important}
+.cat b,.cat>span:not(.em),.cat small,.cat-action{margin-inline:18px}
+.cat b{font-size:1.2rem;line-height:1.6;margin-top:0}
+.cat>span:not(.em){font-size:.92rem;line-height:1.8;min-height:4.8em;opacity:.82}
+.cat small{align-self:flex-start;margin-top:12px;padding:2px 12px;border-radius:99px;background:rgba(15,118,110,.1);color:var(--accent);font-weight:700}
+.cat .cat-action{margin-top:auto;padding-top:12px;color:var(--accent);font-weight:700;font-size:.92rem}
+@media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cats{grid-template-columns:1fr;gap:16px}.cat{border-radius:20px}.cat b,.cat>span:not(.em),.cat small,.cat-action{margin-inline:16px}.cat>span:not(.em){min-height:0}}
+@media(prefers-color-scheme:dark){.cat{background:#142522;color:#e6f0ec}}
