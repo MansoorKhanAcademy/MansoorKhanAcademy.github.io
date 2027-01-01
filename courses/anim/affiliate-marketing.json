@@ -1,0 +1,8 @@
+{
+ "1": [
+  {"icon": "🙋", "ur": "آپ اپنا affiliate لنک شیئر کرتے ہیں", "en": "You share your affiliate link"},
+  {"icon": "👤", "ur": "گاہک لنک پر کلک کرتا ہے", "en": "A customer clicks the link"},
+  {"icon": "🛒", "ur": "گاہک بیچنے والے سے چیز خریدتا ہے", "en": "The customer buys from the seller"},
+  {"icon": "💰", "ur": "بیچنے والا آپ کو کمیشن دیتا ہے", "en": "The seller pays you a commission"}
+ ]
+}

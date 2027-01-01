@@ -27,3 +27,8 @@ Create the JSON (both `ur` and `en`), commit, push. The workflow does the rest. 
 ## Exceptions
 - Tajweed (`custom: true`): never add AI voice to Quran text.
 - AI Tools (`courses/ai-tools/`, custom slides page): lessons are `LESSONS` and `EN` inside `index.html`. Its voice is made by `scripts/make_voice.py courses/ai-tools/index.html`; the workflow runs this automatically.
+
+## Animated maps
+- `courses/anim/<course-slug>.json` shows an animated flow map (`courses/motion.js`).
+- Format: {"<number>": [{"icon": "..", "ur": "..", "en": ".."}, ...]}. Number = lesson (slide courses) or day (day courses), starting at 1. Use 3-5 short, factually correct steps.
+- Every new course gets this file with a map for each lesson/day that describes a process. To add to an old course, create the file only; do not edit the page.
