@@ -48,3 +48,55 @@
   bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
  },{passive:true});
 })();
+
+/* Naqsha animation: /courses/anim/<course>.json se */
+(function(){
+ if(window.__mkaMap)return;window.__mkaMap=1;
+ var slug=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean).pop();
+ fetch('/courses/anim/'+slug+'.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(data){
+  if(!data)return;
+  var css=document.createElement('style');
+  css.textContent=
+  '.mka-map{max-width:420px;margin:14px auto;padding:12px;border:2px solid #0f766e;border-radius:18px;background:#fff;color:#0f172a;text-align:center}'+
+  '.mka-node{border:2px solid #cbd5e1;border-radius:14px;padding:8px;opacity:.5;animation:mkaLit var(--t) infinite;animation-delay:var(--d)}'+
+  '.mka-node b{display:block;font-size:30px;line-height:1.4}'+
+  '.mka-link{position:relative;height:30px;width:4px;margin:auto;background:#cbd5e1}'+
+  '.mka-link i{position:absolute;left:-5px;top:0;width:14px;height:14px;border-radius:50%;background:#f4a818;opacity:0;animation:mkaRun var(--t) linear infinite;animation-delay:var(--d)}'+
+  '@keyframes mkaLit{0%,24%{opacity:1;border-color:#f4a818;transform:scale(1.04)}30%,100%{opacity:.5}}'+
+  '@keyframes mkaRun{0%{top:0;opacity:1}24%{top:18px;opacity:1}25%,100%{opacity:0}}'+
+  '@media (prefers-reduced-motion:reduce){.mka-node{animation:none;opacity:1}.mka-link i{animation:none}}';
+  document.head.appendChild(css);
+  function make(steps){
+   var en=(document.documentElement.lang||'').indexOf('en')===0,box=document.createElement('div');
+   box.className='mka-map';box.dir=en?'ltr':'rtl';
+   var step=1.6,total=steps.length*step+'s';
+   steps.forEach(function(s,i){
+    var n=document.createElement('div');n.className='mka-node';
+    var icon=document.createElement('b');icon.textContent=s.icon;
+    var text=document.createElement('span');text.textContent=en?s.en:s.ur;
+    n.appendChild(icon);n.appendChild(text);
+    n.style.setProperty('--t',total);n.style.setProperty('--d',i*step+'s');box.appendChild(n);
+    if(i<steps.length-1){
+     var link=document.createElement('div');link.className='mka-link';
+     var dot=document.createElement('i');dot.style.setProperty('--t',total);dot.style.setProperty('--d',(i*step+step*.6)+'s');
+     link.appendChild(dot);box.appendChild(link);
+    }
+   });
+   return box;
+  }
+  var stage=document.getElementById('stage');
+  if(stage){
+   /* slide course: har sabaq ki pehli slide ke neeche */
+   var draw=function(){
+    var scene=stage.querySelector('.scene');
+    if(scene&&S===0&&data[L+1]&&!scene.querySelector('.mka-map'))scene.appendChild(make(data[L+1]));
+   };
+   new MutationObserver(draw).observe(stage,{childList:true});draw();
+  }else{
+   /* din wala course: key = din ka number */
+   Array.prototype.forEach.call(document.querySelectorAll('details'),function(d,i){
+    if(data[i+1])d.appendChild(make(data[i+1]));
+   });
+  }
+ }).catch(function(){});
+})();
