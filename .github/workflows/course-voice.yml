@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "courses/_data/**"
+      - "courses/**/index.html"
       - "scripts/publish_courses.py"
       - ".github/workflows/course-voice.yml"
   workflow_dispatch:

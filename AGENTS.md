@@ -26,4 +26,4 @@ Create the JSON (both `ur` and `en`), commit, push. The workflow does the rest. 
 
 ## Exceptions
 - Tajweed (`custom: true`): never add AI voice to Quran text.
-- AI Tools (`courses/ai-tools/`, custom slides page): lessons are `LESSONS` and `EN` inside `index.html`. Its voice is made by `scripts/make_voice.py courses/ai-tools/index.html`; the workflow does not cover it.
+- AI Tools (`courses/ai-tools/`, custom slides page): lessons are `LESSONS` and `EN` inside `index.html`. Its voice is made by `scripts/make_voice.py courses/ai-tools/index.html`; the workflow runs this automatically.

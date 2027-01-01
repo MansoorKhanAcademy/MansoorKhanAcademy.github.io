@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Courses banata hai aur un mein awaz dalta hai. Repo root se: python scripts/publish_courses.py
 Tajweed aur doosre custom pages ko nahi chherta."""
-import asyncio, hashlib, json, os, subprocess, sys
+import asyncio, glob, hashlib, json, os, re, subprocess, sys
 from html.parser import HTMLParser
 
 VOICES = {"ur": "ur-PK-UzmaNeural", "en": "en-US-JennyNeural"}
@@ -57,6 +57,98 @@ def write(p, s):
 def add_tag(html, tag):
     return html if tag in html else html.replace("</body>", tag + "\n</body>")
 
+SLIDES_CODE = '''/* Slide courses: recorded MP3 voice; na mile to phone wali awaz */
+(function(){
+ var map={},player=null;
+ fetch('audio/map.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{};}).then(function(m){map=m;}).catch(function(){});
+ var button=document.getElementById('listen'),oldStop=stopVoice,oldListen=button.onclick;
+ stopVoice=function(){if(player){player.onerror=null;player.pause();player=null;}oldStop();};
+ button.onclick=function(e){
+  var f=map[(lang=='en'?'en-':'')+L+'-'+S];
+  if(!f)return oldListen(e);
+  stopVoice();
+  var a=player=new Audio('audio/'+f),done=false;
+  var back=function(){if(done||player!==a)return;done=true;player=null;oldListen(e);};
+  a.onerror=back;
+  a.play().catch(back);
+ };
+})();
+'''
+
+# JS object ya JSON, dono ko node se parhte hain
+EXTRACT = '''
+const s=require('fs').readFileSync(process.argv[1],'utf8'),out={};
+for(const n of ['LESSONS','EN']){
+ const m='const '+n+'=',i=s.indexOf(m);
+ if(i<0)continue;
+ const a=i+m.length;
+ for(let j=s.indexOf(']',a);j>0;j=s.indexOf(']',j+1)){
+  try{out[n]=new Function('return ('+s.slice(a,j+1)+')')();break}catch(e){}
+ }
+}
+process.stdout.write(JSON.stringify(out));
+'''
+
+def slide_text(s, lang):
+    t = [s.get("h", ""), s.get("p", "")]
+    if s.get("type") == "counter":
+        t.append(f'{s.get("to", "")} {s.get("unit", "")}')
+    for x in s.get("items", []):
+        t.append(x[1] if isinstance(x, list) else x)
+    if "bad" in s:
+        t += ["غلط طریقہ" if lang == "ur" else "Wrong way"] + s["bad"] + ["صحیح طریقہ" if lang == "ur" else "Right way"] + s["good"]
+    t += [o["t"] for o in s.get("options", [])]
+    for key in ("sliders", "profit", "conv"):
+        v = s.get(key)
+        if isinstance(v, list):
+            t += [x for x in v if isinstance(x, str)]
+    if "price" in s:
+        t.append(f'چیز کی قیمت: {s["price"]} روپے')
+    t.append(s.get("note", ""))
+    parts = [re.sub(r"<[^>]+>", " ", str(x)).strip() for x in t if x]
+    end = "۔" if lang == "ur" else "."
+    return (end + " ").join(x.rstrip(end) for x in parts if x)
+
+async def slides(edge_tts):
+    failed = 0
+    for page in sorted(glob.glob("courses/*/index.html")):
+        html = read(page)
+        if "const LESSONS=" not in html or "const EN=" not in html:
+            continue
+        folder = os.path.dirname(page) + "/"
+        data = json.loads(subprocess.run(["node", "-e", EXTRACT, page], check=True, capture_output=True, text=True).stdout)
+        if "LESSONS" not in data or "EN" not in data:
+            print("FAIL (data nahi parha)", page)
+            failed += 1
+            continue
+        own = "const base='audio/ai-tools/'" in html
+        audio = folder + ("audio/ai-tools/" if own else "audio/")
+        os.makedirs(audio, exist_ok=True)
+        names = {}
+        for lang, const, prefix in (("ur", "LESSONS", ""), ("en", "EN", "en-")):
+            if data["LESSONS"] == data["EN"] and lang == "en":
+                continue
+            for L, lesson in enumerate(data[const]):
+                for S, screen in enumerate(lesson["screens"]):
+                    text = slide_text(screen, lang)
+                    name = hashlib.md5((VOICES[lang] + text).encode()).hexdigest()[:12] + ".mp3"
+                    if not os.path.exists(audio + name):
+                        try:
+                            await edge_tts.Communicate(text, VOICES[lang], rate="-8%").save(audio + name + ".part")
+                            os.replace(audio + name + ".part", audio + name)
+                        except Exception as e:
+                            print("FAIL", page, lang, L + 1, S + 1, e)
+                            failed += 1
+                            continue
+                    names[f"{prefix}{L}-{S}"] = name
+        write(audio + "map.json", json.dumps(names))
+        tag = '<script src="/courses/slides-voice.js"></script>'
+        if not own and tag not in html:
+            write(page, html.replace("</body>", tag + "\n</body>") if "</body>" in html else html + "\n" + tag + "\n")
+        print("OK", folder, len(names))
+    write("courses/slides-voice.js", SLIDES_CODE)
+    return failed
+
 async def main():
     import edge_tts
     menu = {l: "/lang.js" in read(p) for l, p in (("ur", "courses/index.html"), ("en", "courses/en/index.html"))}
@@ -107,6 +199,7 @@ async def main():
                 names.append(name)
             write(path + "audio/map.json", json.dumps(names))
             print("OK", path, len(names))
+    failed += await slides(edge_tts)
     print("Done,", failed, "failed")
 
 asyncio.run(main())
