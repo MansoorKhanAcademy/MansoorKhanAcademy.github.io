@@ -11,7 +11,7 @@ on:
 
 permissions:
   contents: write
-  pages: write
+  actions: write
 
 concurrency:
   group: course-voice
@@ -45,7 +45,7 @@ jobs:
             git commit -m "Auto: course pages and voice"
             git pull --rebase
             git push
-            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+            gh workflow run pages.yml --ref main
           fi
       - name: Check voice errors
         run: grep -q "Done, 0 failed" /tmp/voice.log
