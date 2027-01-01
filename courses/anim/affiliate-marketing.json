@@ -1,8 +1,134 @@
 {
  "1": [
-  {"icon": "🙋", "ur": "آپ اپنا affiliate لنک شیئر کرتے ہیں", "en": "You share your affiliate link"},
-  {"icon": "👤", "ur": "گاہک لنک پر کلک کرتا ہے", "en": "A customer clicks the link"},
-  {"icon": "🛒", "ur": "گاہک بیچنے والے سے چیز خریدتا ہے", "en": "The customer buys from the seller"},
-  {"icon": "💰", "ur": "بیچنے والا آپ کو کمیشن دیتا ہے", "en": "The seller pays you a commission"}
+  {
+   "icon": "🙋",
+   "ur": "آپ اپنا affiliate لنک شیئر کرتے ہیں",
+   "en": "You share your affiliate link"
+  },
+  {
+   "icon": "👤",
+   "ur": "گاہک لنک پر کلک کرتا ہے",
+   "en": "A customer clicks the link"
+  },
+  {
+   "icon": "🛒",
+   "ur": "گاہک بیچنے والے سے چیز خریدتا ہے",
+   "en": "The customer buys from the seller"
+  },
+  {
+   "icon": "💰",
+   "ur": "بیچنے والا آپ کو کمیشن دیتا ہے",
+   "en": "The seller pays you a commission"
+  }
+ ],
+ "2": [
+  {
+   "icon": "❤️",
+   "ur": "آپ کی دلچسپی",
+   "en": "Your interest"
+  },
+  {
+   "icon": "🙋",
+   "ur": "لوگوں کا مسئلہ",
+   "en": "People's problem"
+  },
+  {
+   "icon": "📦",
+   "ur": "اسے حل کرنے والی چیز",
+   "en": "A product that solves it"
+  },
+  {
+   "icon": "🎯",
+   "ur": "آپ کا Niche",
+   "en": "Your niche"
+  }
+ ],
+ "3": [
+  {
+   "icon": "🎯",
+   "ur": "اپنا Niche دیکھیں",
+   "en": "Start from your niche"
+  },
+  {
+   "icon": "📦",
+   "ur": "بھروسے والی چیز چنیں",
+   "en": "Pick a reliable product"
+  },
+  {
+   "icon": "📜",
+   "ur": "Program کی شرطیں پڑھیں",
+   "en": "Read the program terms"
+  },
+  {
+   "icon": "✅",
+   "ur": "پھر Join کریں",
+   "en": "Then join"
+  }
+ ],
+ "4": [
+  {
+   "icon": "📝",
+   "ur": "Program میں account بنائیں",
+   "en": "Create a program account"
+  },
+  {
+   "icon": "📦",
+   "ur": "Product چنیں",
+   "en": "Choose a product"
+  },
+  {
+   "icon": "🔗",
+   "ur": "اپنا لنک copy کریں",
+   "en": "Copy your link"
+  },
+  {
+   "icon": "📱",
+   "ur": "خود کھول کر آزمائیں",
+   "en": "Open it to test"
+  }
+ ],
+ "5": [
+  {
+   "icon": "🙋",
+   "ur": "ایک سوال چنیں",
+   "en": "Pick a question"
+  },
+  {
+   "icon": "💡",
+   "ur": "آسان جواب دیں",
+   "en": "Give a simple answer"
+  },
+  {
+   "icon": "📦",
+   "ur": "مدد کرنے والی چیز بتائیں",
+   "en": "Suggest a helpful product"
+  },
+  {
+   "icon": "🔗",
+   "ur": "لنک اور سچی اطلاع دیں",
+   "en": "Add the link and disclose it"
+  }
+ ],
+ "6": [
+  {
+   "icon": "📤",
+   "ur": "Post کریں",
+   "en": "Post"
+  },
+  {
+   "icon": "👀",
+   "ur": "Clicks اور sales دیکھیں",
+   "en": "Check clicks and sales"
+  },
+  {
+   "icon": "🔧",
+   "ur": "ایک چیز بدلیں",
+   "en": "Change one thing"
+  },
+  {
+   "icon": "🔁",
+   "ur": "دوبارہ آزمائیں",
+   "en": "Try again"
+  }
  ]
 }

@@ -1,0 +1,134 @@
+{
+ "1": [
+  {
+   "icon": "🙋",
+   "ur": "آپ سوال پوچھتے ہیں",
+   "en": "You ask a question"
+  },
+  {
+   "icon": "🤖",
+   "ur": "AI جواب بناتا ہے",
+   "en": "AI writes an answer"
+  },
+  {
+   "icon": "🔍",
+   "ur": "آپ جواب جانچتے ہیں",
+   "en": "You check the answer"
+  },
+  {
+   "icon": "✅",
+   "ur": "درست بات استعمال کرتے ہیں",
+   "en": "You use what is correct"
+  }
+ ],
+ "2": [
+  {
+   "icon": "🙋",
+   "ur": "بتائیں آپ کون ہیں",
+   "en": "Say who you are"
+  },
+  {
+   "icon": "📝",
+   "ur": "صاف کام بتائیں",
+   "en": "State the task clearly"
+  },
+  {
+   "icon": "📏",
+   "ur": "شکل اور لمبائی بتائیں",
+   "en": "Give format and length"
+  },
+  {
+   "icon": "✨",
+   "ur": "بہتر جواب ملنے کا امکان",
+   "en": "A better answer is likelier"
+  }
+ ],
+ "3": [
+  {
+   "icon": "✍️",
+   "ur": "پہلے خود کوشش کریں",
+   "en": "Try it yourself first"
+  },
+  {
+   "icon": "🤖",
+   "ur": "AI سے غلطیاں پوچھیں",
+   "en": "Ask AI about mistakes"
+  },
+  {
+   "icon": "📚",
+   "ur": "بات سمجھیں",
+   "en": "Understand it"
+  },
+  {
+   "icon": "🔁",
+   "ur": "دوبارہ خود کریں",
+   "en": "Do it again yourself"
+  }
+ ],
+ "4": [
+  {
+   "icon": "🎯",
+   "ur": "موضوع بتائیں",
+   "en": "Name the subject"
+  },
+  {
+   "icon": "🎨",
+   "ur": "انداز اور رنگ بتائیں",
+   "en": "Describe style and colours"
+  },
+  {
+   "icon": "📐",
+   "ur": "سائز بتائیں",
+   "en": "Give the size"
+  },
+  {
+   "icon": "🖼️",
+   "ur": "تصویر دیکھ کر بہتر کریں",
+   "en": "Review and improve the image"
+  }
+ ],
+ "5": [
+  {
+   "icon": "🤖",
+   "ur": "AI کا جواب",
+   "en": "The AI answer"
+  },
+  {
+   "icon": "🔍",
+   "ur": "دو جگہ سے جانچیں",
+   "en": "Check two sources"
+  },
+  {
+   "icon": "👨‍⚕️",
+   "ur": "اہم معاملے میں ماہر سے پوچھیں",
+   "en": "Ask an expert if it matters"
+  },
+  {
+   "icon": "🔐",
+   "ur": "ذاتی معلومات محفوظ رکھیں",
+   "en": "Keep personal data private"
+  }
+ ],
+ "6": [
+  {
+   "icon": "🧩",
+   "ur": "چھوٹا مسئلہ چنیں",
+   "en": "Pick a small problem"
+  },
+  {
+   "icon": "🤖",
+   "ur": "AI سے پہلا مسودہ لیں",
+   "en": "Get a first draft"
+  },
+  {
+   "icon": "🔍",
+   "ur": "جانچیں",
+   "en": "Check it"
+  },
+  {
+   "icon": "🏁",
+   "ur": "اپنے الفاظ میں بہتر کریں",
+   "en": "Improve it in your words"
+  }
+ ]
+}

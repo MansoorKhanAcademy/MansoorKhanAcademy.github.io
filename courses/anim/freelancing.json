@@ -1,0 +1,134 @@
+{
+ "1": [
+  {
+   "icon": "🙋",
+   "ur": "کلائنٹ کام دیتا ہے",
+   "en": "A client offers work"
+  },
+  {
+   "icon": "📝",
+   "ur": "کام کی شرطیں طے ہوتی ہیں",
+   "en": "Terms are agreed"
+  },
+  {
+   "icon": "💻",
+   "ur": "آپ کام کرتے ہیں",
+   "en": "You do the work"
+  },
+  {
+   "icon": "💵",
+   "ur": "آپ کو ادائیگی ملتی ہے",
+   "en": "You get paid"
+  }
+ ],
+ "2": [
+  {
+   "icon": "❤️",
+   "ur": "اپنی دلچسپی دیکھیں",
+   "en": "Look at your interests"
+  },
+  {
+   "icon": "🙋",
+   "ur": "لوگوں کی ضرورت سمجھیں",
+   "en": "Learn what people need"
+  },
+  {
+   "icon": "🧪",
+   "ur": "چھوٹی آزمائش کریں",
+   "en": "Try a small test"
+  },
+  {
+   "icon": "🎯",
+   "ur": "ایک ہنر چنیں",
+   "en": "Choose one skill"
+  }
+ ],
+ "3": [
+  {
+   "icon": "💡",
+   "ur": "ایک فرضی کام سوچیں",
+   "en": "Imagine a sample job"
+  },
+  {
+   "icon": "🛠️",
+   "ur": "خود بنائیں",
+   "en": "Make it yourself"
+  },
+  {
+   "icon": "🔍",
+   "ur": "غلطیاں ٹھیک کریں",
+   "en": "Fix the mistakes"
+  },
+  {
+   "icon": "📁",
+   "ur": "Portfolio میں رکھیں",
+   "en": "Add it to your portfolio"
+  }
+ ],
+ "4": [
+  {
+   "icon": "🔎",
+   "ur": "کام کی ویب سائٹ چنیں",
+   "en": "Choose a platform"
+  },
+  {
+   "icon": "📜",
+   "ur": "اصول اور عمر کی حد پڑھیں",
+   "en": "Read the rules and age limit"
+  },
+  {
+   "icon": "✍️",
+   "ur": "Profile بنائیں",
+   "en": "Create your profile"
+  },
+  {
+   "icon": "📁",
+   "ur": "نمونے لگائیں",
+   "en": "Add your samples"
+  }
+ ],
+ "5": [
+  {
+   "icon": "📖",
+   "ur": "کام غور سے پڑھیں",
+   "en": "Read the job carefully"
+  },
+  {
+   "icon": "💡",
+   "ur": "حل بتائیں",
+   "en": "Explain your solution"
+  },
+  {
+   "icon": "📁",
+   "ur": "متعلقہ نمونہ دیں",
+   "en": "Share a relevant sample"
+  },
+  {
+   "icon": "📅",
+   "ur": "وقت اور قیمت لکھیں",
+   "en": "State time and price"
+  }
+ ],
+ "6": [
+  {
+   "icon": "📝",
+   "ur": "شرطیں لکھ لیں",
+   "en": "Write down the terms"
+  },
+  {
+   "icon": "🔐",
+   "ur": "Payment محفوظ ہونا دیکھیں",
+   "en": "Check the payment is secured"
+  },
+  {
+   "icon": "💻",
+   "ur": "وقت پر کام دیں",
+   "en": "Deliver on time"
+  },
+  {
+   "icon": "✅",
+   "ur": "تصدیق لیں",
+   "en": "Get confirmation"
+  }
+ ]
+}
