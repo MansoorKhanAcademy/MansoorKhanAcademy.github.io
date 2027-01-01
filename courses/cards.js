@@ -61,10 +61,20 @@ fetch('/app-catalog.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw ne
 })();
 (function(){
  Array.prototype.forEach.call(document.querySelectorAll('a.cat'),function(a){
-  var k=a.getAttribute('href').split('/').filter(Boolean).pop(),i=new Image();i.alt='';i.loading='lazy';
-  i.style.cssText='display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:8px';
-  i.onload=function(){var e=a.querySelector('.em');if(e)e.style.display='none';a.insertBefore(i,a.firstChild);};
-  i.onerror=function(){i.remove();};
-  i.src='/courses/img/cat-'+k+((k==='business'||k==='ai-tech')?'.svg?v=20270101':'.jpg');
+  var k=(a.getAttribute('href')||'').split('/').filter(Boolean).pop();
+  var ext=(k==='business'||k==='ai-tech')?'svg':'jpg';
+  var fallback=a.querySelector('.em');
+  var img=document.createElement('img');
+  img.alt='';
+  img.loading='eager';
+  img.decoding='async';
+  img.width=640;
+  img.height=360;
+  img.style.cssText='display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:0;margin:0 0 10px';
+  img.onerror=function(){img.remove();if(fallback)fallback.style.display='flex';};
+  img.onload=function(){if(fallback)fallback.style.display='none';};
+  if(fallback)fallback.style.display='flex';
+  a.insertBefore(img,a.firstChild);
+  img.src='/courses/img/cat-'+k+'.'+ext+'?v=20270101';
  });
 })();
