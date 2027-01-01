@@ -1,0 +1,16 @@
+{
+ "slug": "tilawat-practice",
+ "cat": "islamic",
+ "custom": true,
+ "path_ur": "tilawat/?v=15&lang=ur",
+ "path_en": "tilawat/?v=15&lang=en",
+ "ur": {
+  "title": "قرآن تلاوت کی مشق",
+  "desc": "قاری حصری کی تلاوت سنیں، آیات کے ساتھ اپنی تلاوت ریکارڈ کریں، ویڈیو بنائیں اور استاد کو بھیجیں۔ مفت عملی مشق۔"
+ },
+ "en": {
+  "title": "Quran Recitation Practice",
+  "desc": "Listen to Sheikh Husary, record your recitation alongside the verses, create a video and share it with your teacher. Free practice."
+ },
+ "order": 20
+}
