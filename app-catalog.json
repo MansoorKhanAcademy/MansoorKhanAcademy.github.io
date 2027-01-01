@@ -38,6 +38,21 @@
         "ur": "https://mansoorkhanacademy.github.io/courses/tajweed/",
         "en": "https://mansoorkhanacademy.github.io/courses/en/tajweed/"
        }
+      },
+      {
+       "id": "tilawat-practice",
+       "title": {
+        "ur": "قرآن تلاوت کی مشق",
+        "en": "Quran Recitation Practice"
+       },
+       "desc": {
+        "ur": "قاری حصری کی تلاوت سنیں، آیات کے ساتھ اپنی تلاوت ریکارڈ کریں، ویڈیو بنائیں اور استاد کو بھیجیں۔ مفت عملی مشق۔",
+        "en": "Listen to Sheikh Husary, record your recitation alongside the verses, create a video and share it with your teacher. Free practice."
+       },
+       "url": {
+        "ur": "https://mansoorkhanacademy.github.io/tilawat/?v=15&lang=ur",
+        "en": "https://mansoorkhanacademy.github.io/tilawat/?v=15&lang=en"
+       }
       }
      ]
     },
