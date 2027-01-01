@@ -1,0 +1,139 @@
+{
+ "1": [
+  {
+   "icon": "📱",
+   "ur": "گاہک چیز دیکھتا ہے",
+   "en": "The customer sees the item"
+  },
+  {
+   "icon": "📝",
+   "ur": "آرڈر دیتا ہے",
+   "en": "Places an order"
+  },
+  {
+   "icon": "📦",
+   "ur": "آپ packing کرتے ہیں",
+   "en": "You pack it"
+  },
+  {
+   "icon": "🚚",
+   "ur": "Delivery ہوتی ہے",
+   "en": "It is delivered"
+  },
+  {
+   "icon": "💵",
+   "ur": "آپ کو پیسے ملتے ہیں",
+   "en": "You get paid"
+  }
+ ],
+ "2": [
+  {
+   "icon": "🙋",
+   "ur": "لوگوں کی ضرورت دیکھیں",
+   "en": "Look at what people need"
+  },
+  {
+   "icon": "💡",
+   "ur": "تین چیزیں سوچیں",
+   "en": "Think of three products"
+  },
+  {
+   "icon": "🔎",
+   "ur": "معیار اور قیمت دیکھیں",
+   "en": "Check quality and price"
+  },
+  {
+   "icon": "🧪",
+   "ur": "تھوڑے مال سے آزمائیں",
+   "en": "Test with a small stock"
+  }
+ ],
+ "3": [
+  {
+   "icon": "📦",
+   "ur": "چیز کی لاگت",
+   "en": "Product cost"
+  },
+  {
+   "icon": "🎁",
+   "ur": "Packing اور delivery",
+   "en": "Packing and delivery"
+  },
+  {
+   "icon": "➕",
+   "ur": "آپ کا profit",
+   "en": "Your profit"
+  },
+  {
+   "icon": "🏷️",
+   "ur": "بیچنے کی قیمت",
+   "en": "Selling price"
+  }
+ ],
+ "4": [
+  {
+   "icon": "📱",
+   "ur": "WhatsApp Business یا marketplace چنیں",
+   "en": "Choose WhatsApp Business or a marketplace"
+  },
+  {
+   "icon": "🖼️",
+   "ur": "Catalog بنائیں",
+   "en": "Build a catalog"
+  },
+  {
+   "icon": "✍️",
+   "ur": "سچی تفصیل لکھیں",
+   "en": "Write honest details"
+  },
+  {
+   "icon": "🔗",
+   "ur": "دکان share کریں",
+   "en": "Share your shop"
+  }
+ ],
+ "5": [
+  {
+   "icon": "📢",
+   "ur": "آپ Post کرتے ہیں",
+   "en": "You post"
+  },
+  {
+   "icon": "❓",
+   "ur": "گاہک سوال کرتا ہے",
+   "en": "The customer asks"
+  },
+  {
+   "icon": "💬",
+   "ur": "آپ صاف جواب دیتے ہیں",
+   "en": "You answer clearly"
+  },
+  {
+   "icon": "✅",
+   "ur": "آرڈر آتا ہے",
+   "en": "An order arrives"
+  }
+ ],
+ "6": [
+  {
+   "icon": "📝",
+   "ur": "نام اور پتہ لیں",
+   "en": "Take name and address"
+  },
+  {
+   "icon": "☎️",
+   "ur": "Order confirm کریں",
+   "en": "Confirm the order"
+  },
+  {
+   "icon": "📦",
+   "ur": "Pack کر کے بھیجیں",
+   "en": "Pack and send"
+  },
+  {
+   "icon": "🔎",
+   "ur": "Tracking دیکھیں",
+   "en": "Follow the tracking"
+  }
+ ]
+}
