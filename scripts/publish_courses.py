@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Courses banata hai aur un mein awaz dalta hai. Repo root se: python scripts/publish_courses.py
+Tajweed aur doosre custom pages ko nahi chherta."""
+import asyncio, hashlib, json, os, subprocess, sys
+from html.parser import HTMLParser
+
+VOICES = {"ur": "ur-PK-UzmaNeural", "en": "en-US-JennyNeural"}
+LANG_JS = '<script src="/lang.js" defer></script>'
+VOICE_JS = '<script src="/courses/voice.js" defer></script>'
+
+VOICE_CODE = """/* Course awaz: har details box mein Listen button */
+(function(){
+var en=(document.documentElement.lang||'').indexOf('en')===0,player=null,active=null;
+var play=en?'\\ud83d\\udd0a Listen':'\\ud83d\\udd0a \\u0633\\u0646\\u06cc\\u06ba';
+var stop=en?'\\u23f9 Stop':'\\u23f9 \\u0631\\u0648\\u06a9\\u06cc\\u06ba';
+var base=location.pathname.replace(/[^\\/]*$/,'')+'audio/';
+function halt(){if(player)player.pause();if(active)active.textContent=play;player=active=null;}
+fetch(base+'map.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(map){
+ Array.prototype.forEach.call(document.querySelectorAll('details'),function(d,i){
+  if(!map[i])return;
+  var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=play;
+  b.onclick=function(){
+   var same=active===b;halt();if(same)return;
+   active=b;b.textContent=stop;player=new Audio(base+map[i]);player.onended=halt;player.play().catch(halt);
+  };
+  d.insertBefore(b,d.querySelector('summary').nextSibling);
+ });
+}).catch(function(){});
+})();
+"""
+
+class Boxes(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.boxes, self.inside = [], False
+    def handle_starttag(self, tag, attrs):
+        if tag == "details":
+            self.inside = True
+            self.boxes.append([])
+    def handle_endtag(self, tag):
+        if tag == "details":
+            self.inside = False
+        elif self.inside and tag in ("summary", "p", "h3", "li"):
+            self.boxes[-1].append("\n")
+    def handle_data(self, data):
+        if self.inside:
+            self.boxes[-1].append(data)
+
+def read(p):
+    with open(p, encoding="utf-8") as f:
+        return f.read()
+
+def write(p, s):
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(s)
+
+def add_tag(html, tag):
+    return html if tag in html else html.replace("</body>", tag + "\n</body>")
+
+async def main():
+    import edge_tts
+    menu = {l: "/lang.js" in read(p) for l, p in (("ur", "courses/index.html"), ("en", "courses/en/index.html"))}
+    # Pehle se bane course pages mehfooz rakhen (un mein haath se ki gayi tabdeeliyan hain)
+    sys.path.insert(0, "scripts")
+    import gen_courses as before
+    keep = {}
+    for l in ("ur", "en"):
+        for c in before.COURSES:
+            p = before.course_path(c, l) + "index.html"
+            if not c.get("custom") and os.path.isfile(p):
+                keep[p] = read(p)
+    subprocess.run([sys.executable, "scripts/gen_courses.py"], check=True)
+    for p, old in keep.items():
+        write(p, old)
+    import gen_courses as g
+    write("courses/voice.js", VOICE_CODE)
+    failed = 0
+    for lang in ("ur", "en"):
+        pages = [(g.pth(lang), False)] + [(g.pth(lang, k), False) for k in g.used_cats()]
+        pages += [(g.course_path(c, lang), True) for c in g.COURSES if not c.get("custom")]
+        for path, is_course in pages:
+            html = read(path + "index.html")
+            html = html.replace('/courses/cards.js"', '/courses/cards.js?v=20261231"')
+            if menu[lang]:
+                html = add_tag(html, LANG_JS)
+            if is_course:
+                html = add_tag(html, VOICE_JS)
+            write(path + "index.html", html)
+            if not is_course:
+                continue
+            parser = Boxes()
+            parser.feed(html)
+            os.makedirs(path + "audio", exist_ok=True)
+            names = []
+            for i, box in enumerate(parser.boxes):
+                text = " ".join("".join(box).split())
+                name = hashlib.md5((VOICES[lang] + text).encode()).hexdigest()[:12] + ".mp3"
+                f = path + "audio/" + name
+                if not os.path.exists(f):
+                    try:
+                        await edge_tts.Communicate(text, VOICES[lang], rate="-8%").save(f + ".part")
+                        os.replace(f + ".part", f)
+                    except Exception as e:
+                        print("FAIL", path, i + 1, e)
+                        failed += 1
+                        name = None
+                names.append(name)
+            write(path + "audio/map.json", json.dumps(names))
+            print("OK", path, len(names))
+    print("Done,", failed, "failed")
+
+asyncio.run(main())
