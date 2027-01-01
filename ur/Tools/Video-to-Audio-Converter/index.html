@@ -55,6 +55,9 @@ audio{width:100%;margin-bottom:12px}
 a.dl{display:block;text-decoration:none;text-align:center}
 .ghost{background:none;border:1px solid var(--line);color:var(--text);box-shadow:none;margin-top:10px}
 .err{color:var(--err);font-size:.9rem;margin-top:12px;text-align:center}
+.cancel{width:100%;margin-top:10px;padding:11px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.cancel:disabled{opacity:.55;cursor:wait}
+.estimate{font-size:.82rem;color:var(--mute);line-height:1.6;margin:8px 0 0}
 .foot{text-align:center;color:var(--mute);font-size:.78rem;margin-top:16px}
 [hidden]{display:none!important}
 </style>
@@ -132,6 +135,7 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 </div>
 </div>
 <p id="hint" class="st" style="margin-top:12px;display:block"></p>
+<p id="estimate" class="estimate" aria-live="polite"></p>
 <button class="go" id="go">آڈیو نکالیں</button>
 </div>
 
@@ -140,6 +144,7 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 <div style="font-weight:600" id="stage">Working…</div>
 <div class="bar" id="bar"><i id="fill"></i></div>
 <div class="st"><span id="pct">0%</span><span id="spd"></span></div>
+<button class="cancel" id="cancel" type="button">عمل روکیں</button>
 </div>
 
 <!-- Step 4 -->
@@ -159,17 +164,34 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 
 <script>
 const $=s=>document.querySelector(s), show=(id,v=true)=>$(id).hidden=!v;
-let file=null, fmt='fast';
+let file=null, fmt='fast', cancelRequested=false, activeProbeUrl=null, fileDuration=null;
 const fmtSize=b=>b>1e9?(b/1e9).toFixed(2)+' GB':b>1e6?(b/1e6).toFixed(1)+' MB':(b/1e3|0)+' KB';
 const fmtDur=s=>{s=Math.round(s);const h=s/3600|0,m=s%3600/60|0,x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 const tick=()=>new Promise(r=>setTimeout(r));
 
 function step(n){['#s1','#s2','#s3','#s4'].forEach((s,i)=>show(s,i===n-1));show('#err',false)}
 function setFile(f){
-  if(!f)return; file=f; $('#fn').textContent=f.name; $('#fs').textContent=fmtSize(f.size);
+  if(!f)return;
+  file=f; cancelRequested=false; fileDuration=null;
+  $('#fn').textContent=f.name; $('#fs').textContent=fmtSize(f.size);
   const mp4=/\.(mp4|m4v|mov|m4a|3gp)$/i.test(f.name);
-  $('#hint').textContent=mp4?'✓ Container supports instant extraction.':'ℹ This format will be decoded and re-encoded (Original mode works with MP4/MOV only).';
+  $('#hint').textContent=mp4?'✓ MP4/MOV: Original موڈ براہِ راست AAC نکالنے کی کوشش کرے گا۔':'ℹ اس فائل کو decode اور دوبارہ encode کرنا ہوگا؛ Original موڈ اس container کے لیے دستیاب نہیں۔';
+  $('#estimate').textContent='ویڈیو کی مدت معلوم کی جا رہی ہے…';
   setFmt(mp4?'fast':'mp3'); step(2);
+  if(activeProbeUrl)URL.revokeObjectURL(activeProbeUrl);
+  activeProbeUrl=URL.createObjectURL(f);
+  const v=document.createElement('video'); v.preload='metadata'; v.muted=true;
+  v.onloadedmetadata=()=>{
+    const d=v.duration;
+    if(Number.isFinite(d)&&d>0){
+      fileDuration=d;
+      const mins=Math.floor(d/60),secs=Math.round(d%60);
+      $('#estimate').textContent='ویڈیو کی مدت: '+(mins?mins+' منٹ ':'')+secs+' سیکنڈ۔ Original (AAC) عموماً تیز ترین ہے؛ MP3/WAV کا وقت ڈیوائس اور ویڈیو کی مدت پر منحصر ہوگا۔';
+    }else $('#estimate').textContent='مدت معلوم نہیں ہو سکی؛ بڑی فائل میں MP3/WAV کو زیادہ وقت اور میموری درکار ہو سکتی ہے۔';
+    URL.revokeObjectURL(activeProbeUrl); activeProbeUrl=null;
+  };
+  v.onerror=()=>{ $('#estimate').textContent='ویڈیو کی مدت معلوم نہیں ہو سکی۔'; if(activeProbeUrl){URL.revokeObjectURL(activeProbeUrl);activeProbeUrl=null;} };
+  v.src=activeProbeUrl;
 }
 function setFmt(f){fmt=f;document.querySelectorAll('#fmt button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));show('#opts',f!=='fast');
   $('#br').parentElement.hidden=f!=='mp3'}
@@ -180,7 +202,8 @@ drop.onclick=()=>inp.click(); inp.onchange=()=>setFile(inp.files[0]);
 ['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
 ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
-$('#rm').onclick=$('#again').onclick=()=>{file=null;inp.value='';if($('#aud').src)URL.revokeObjectURL($('#aud').src);step(1)};
+$('#rm').onclick=$('#again').onclick=()=>{cancelRequested=true;file=null;fileDuration=null;inp.value='';if(activeProbeUrl){URL.revokeObjectURL(activeProbeUrl);activeProbeUrl=null;}if($('#aud').src)URL.revokeObjectURL($('#aud').src);step(1)};
+$('#cancel').onclick=()=>{cancelRequested=true;$('#cancel').disabled=true;$('#cancel').textContent='روکا جا رہا ہے…';$('#stage').textContent='عمل روکا جا رہا ہے…'};
 
 function progress(p,t0,label){
   $('#bar').classList.toggle('ind',p==null);
@@ -193,7 +216,7 @@ function fastExtract(f,onP){
   return new Promise((resolve,reject)=>{
     const mp4=MP4Box.createFile(), parts=[]; let total=1,count=0,cfg=null,rate=44100,done=false;
     const FREQ=[96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000,7350];
-    mp4.onError=()=>reject(new Error('Could not read this MP4 file.'));
+    mp4.onError=()=>reject(new Error('MP4 فائل پڑھنے میں مسئلہ آیا۔'));
     mp4.onReady=info=>{
       const a=info.audioTracks[0];
       if(!a)return reject(new Error('This video has no audio track.'));
@@ -207,6 +230,7 @@ function fastExtract(f,onP){
       mp4.setExtractionOptions(a.id,null,{nbSamples:2000}); mp4.start();
     };
     mp4.onSamples=(id,u,samples)=>{
+      if(cancelRequested)return reject(new Error('CANCELLED'));
       for(const s of samples){
         const L=s.data.length+7,h=new Uint8Array(7);
         h[0]=0xFF;h[1]=0xF1;h[2]=((cfg.obj-1)<<6)|(cfg.idx<<2)|(cfg.ch>>2);
@@ -220,6 +244,7 @@ function fastExtract(f,onP){
     (async()=>{
       const CH=16*1024*1024; let off=0;
       while(off<f.size&&!done){
+        if(cancelRequested)throw new Error('CANCELLED');
         const b=await f.slice(off,off+CH).arrayBuffer(); b.fileStart=off;
         const n=mp4.appendBuffer(b); off=(typeof n==='number'&&n>off)?n:off+b.byteLength;
         await tick();
@@ -233,14 +258,24 @@ function fastExtract(f,onP){
 /* ---------- Decode + encode path (any format the browser can play) ---------- */
 async function decodeEncode(f,onP,setStage){
   const rate=+$('#sr').value, mono=$('#ch').value==='1';
-  setStage('Reading file…',null);
+  if(cancelRequested)throw new Error('CANCELLED');
+  if(fmt==='mp3'&&!window.lamejs)throw new Error('MP3 encoder library load نہیں ہوئی۔ انٹرنیٹ کنکشن چیک کرکے دوبارہ کوشش کریں۔');
+  const mobile=matchMedia('(max-width: 768px)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const maxInput=mobile?300*1024*1024:1024*1024*1024;
+  const pcmLimit=mobile?160*1024*1024:512*1024*1024;
+  if(fileDuration&&fileDuration*rate*2*4>pcmLimit)throw new Error('اس ویڈیو کی آڈیو ڈیوائس کی میموری کے لیے بہت بڑی ہو سکتی ہے۔ وقت ضائع ہونے سے بچانے کے لیے MP3/WAV شروع نہیں کیا گیا۔ MP4/MOV کی AAC آڈیو ہو تو Original موڈ استعمال کریں۔');
+  if(f.size>maxInput)throw new Error('یہ فائل اس ڈیوائس کے لیے بہت بڑی ہے۔ وقت ضائع ہونے سے بچانے کے لیے کنورژن شروع نہیں کیا گیا۔ MP4/MOV میں Original (AAC) موڈ آزمائیں۔');
+  setStage('فائل پڑھی جا رہی ہے…',null);
   let ab; try{ab=await f.arrayBuffer()}catch(e){throw new Error('File is too large to decode in memory. Try an MP4/MOV file with “Original” mode.')}
-  setStage('Decoding audio…',null);
+  setStage('آڈیو ڈی کوڈ ہو رہی ہے…',null);
   let buf; try{buf=await new OfflineAudioContext(2,1,rate).decodeAudioData(ab)}
-  catch(e){throw new Error('This browser could not decode the audio. If it is a very long video, try MP4 with “Original” mode.')}
-  ab=null; setStage('Encoding…',0);
+  catch(e){throw new Error('یہ براؤزر اس ویڈیو کی آڈیو نہیں پڑھ سکا۔ MP4/MOV فائل پر Original موڈ آزمائیں۔')}
+  ab=null;
+  if(cancelRequested)throw new Error('CANCELLED');
+  if(buf.duration*rate*2*4>pcmLimit){buf=null;throw new Error('ڈی کوڈ شدہ آڈیو ڈیوائس کی میموری کے لیے بہت بڑی ہے۔ MP4/MOV کی AAC آڈیو ہو تو Original موڈ استعمال کریں۔')}
+  setStage('آڈیو انکوڈ ہو رہی ہے…',0);
   const n=buf.length, L=buf.getChannelData(0), R=buf.numberOfChannels>1?buf.getChannelData(1):L;
-  const outCh=mono?1:2, BLK=1152*100, parts=[];
+  const outCh=mono?1:2, BLK=1152*10, parts=[];
   const i16=(a,b,s,e,m)=>{const o=new Int16Array(e-s);for(let i=s;i<e;i++){let v=m?(a[i]+b[i])/2:a[i];v=v<-1?-1:v>1?1:v;o[i-s]=v<0?v*32768:v*32767}return o};
   let enc=null;
   if(fmt==='mp3')enc=new lamejs.Mp3Encoder(outCh,rate,+$('#br').value);
@@ -251,6 +286,7 @@ async function decodeEncode(f,onP,setStage){
     parts.push(h.buffer);
   }
   for(let s=0;s<n;s+=BLK){
+    if(cancelRequested)throw new Error('CANCELLED');
     const e=Math.min(s+BLK,n);
     if(enc){
       const out=mono?enc.encodeBuffer(i16(L,R,s,e,true)):enc.encodeBuffer(i16(L,R,s,e,false),i16(R,R,s,e,false));
@@ -267,19 +303,26 @@ async function decodeEncode(f,onP,setStage){
 }
 
 $('#go').onclick=async()=>{
-  step(3); const t0=performance.now(); let dur=0;
+  if(!file)return;
+  cancelRequested=false; $('#cancel').disabled=false; $('#cancel').textContent='عمل روکیں';
+  step(3); const t0=performance.now();
   const onP=p=>{progress(p,t0,'Extracting audio…');const el=(performance.now()-t0)/1000;$('#spd').textContent=el>1?'Elapsed '+fmtDur(el):''};
   const setStage=(l,p)=>progress(p,t0,l);
   try{
     let r;
     if(fmt==='fast'){
-      progress(0,t0,'Copying audio stream…');
+      if(!window.MP4Box)throw new Error('MP4 processing library load نہیں ہوئی۔ انٹرنیٹ کنکشن چیک کریں۔');
+      progress(0,t0,'AAC آڈیو نکالی جا رہی ہے…');
       try{r=await fastExtract(file,onP)}
       catch(e){
         if(e.message!=='NOT_AAC')throw e;
-        setFmt('mp3'); r=await decodeEncode(file,onP,setStage);
+        if(cancelRequested)throw new Error('CANCELLED');
+        setFmt('mp3');
+        $('#stage').textContent='AAC دستیاب نہیں؛ MP3 میں تبدیل کیا جا رہا ہے…';
+        r=await decodeEncode(file,onP,setStage);
       }
     }else r=await decodeEncode(file,onP,setStage);
+    if(cancelRequested)throw new Error('CANCELLED');
     const el=(performance.now()-t0)/1000, url=URL.createObjectURL(r.blob);
     const name=file.name.replace(/\.[^.]+$/,'')+'.'+r.ext;
     $('#aud').src=url; $('#dl').href=url; $('#dl').download=name; $('#rn').textContent=name;
@@ -287,7 +330,12 @@ $('#go').onclick=async()=>{
     $('#r3').textContent=el<60?el.toFixed(1)+'s':fmtDur(el);
     step(4);
   }catch(e){
-    step(2); const m=$('#err'); m.textContent=e.message==='NOT_AAC'?'Could not extract audio from this file.':e.message; m.hidden=false;
+    step(2);
+    const m=$('#err');
+    m.textContent=e.message==='CANCELLED'?'کنورژن روک دیا گیا۔ آپ دوبارہ کوشش کر سکتے ہیں۔':e.message;
+    m.hidden=false;
+  }finally{
+    $('#cancel').disabled=false; $('#cancel').textContent='عمل روکیں';
   }
 };
 </script>
