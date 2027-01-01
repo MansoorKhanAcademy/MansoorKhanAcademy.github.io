@@ -29,6 +29,11 @@ fetch(base+'map.json',{cache:'no-cache'}).then(function(r){return r.json();}).th
 })();
 """
 
+EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2190-\u21FF\u2300-\u23FF\u25A0-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u20E3]+")
+
+def clean(text):
+    return " ".join(EMOJI.sub(" ", text).split())
+
 class Boxes(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -107,6 +112,7 @@ def slide_text(s, lang):
     t.append(s.get("note", ""))
     parts = [re.sub(r"<[^>]+>", " ", str(x)).strip() for x in t if x]
     end = "۔" if lang == "ur" else "."
+    parts = [clean(x) for x in parts]
     return (end + " ").join(x.rstrip(end) for x in parts if x)
 
 async def slides(edge_tts):
@@ -185,7 +191,7 @@ async def main():
             os.makedirs(path + "audio", exist_ok=True)
             names = []
             for i, box in enumerate(parser.boxes):
-                text = " ".join("".join(box).split())
+                text = clean("".join(box))
                 name = hashlib.md5((VOICES[lang] + text).encode()).hexdigest()[:12] + ".mp3"
                 f = path + "audio/" + name
                 if not os.path.exists(f):
