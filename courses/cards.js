@@ -4,6 +4,7 @@ var en=(document.documentElement.lang||'').indexOf('en')===0;
 var META={
  tajweed:['چھ اسباق','6 lessons','#0f766e','#14b8a6'],
  'tilawat-practice':['','','#065f46','#d6b979'],
+ tilawat:['','','#065f46','#d6b979'],
  'youtube-shorts-30-days':['30 دن','30 days','#6d28d9','#a855f7'],
  'ai-tools':['چھ اسباق','6 lessons','#075985','#22d3ee'],
  'affiliate-marketing':['','','#075985','#22d3ee'],
@@ -18,12 +19,12 @@ function pick(o){return o?(typeof o==='string'?o:(o[en?'en':'ur']||o.ur||o.en||'
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
 function saved(){try{var v=JSON.parse(localStorage.getItem('mkaFavs'));return Array.isArray(v)?v:[];}catch(e){return [];}}
 function card(c,cat){
- var url=pick(c.url),path=pathOf(url),slug=path.split('/').filter(Boolean).pop(),m=META[slug]||['','','#0e7490','#22d3ee'];
+ var url=pick(c.url),path=pathOf(url),slug=path.split('/').filter(Boolean).pop(),m=META[slug]||['','','#0e7490','#22d3ee'],imgSlug=slug==='tilawat'?'tilawat-practice':slug;
  var a=el('article','mc');a.style.setProperty('--a',m[2]);a.style.setProperty('--b',m[3]);
  a.dataset.search=(pick(c.title)+' '+pick(c.desc)+' '+pick(cat.title)).toLocaleLowerCase();
  a.dataset.category=cat.id||'';
  var top=el('a','mc-img');top.href=path;
- if(META[slug]){var im=el('img');im.src='/courses/img/'+slug+(['ai-tools','affiliate-marketing','ecommerce','freelancing','tilawat-practice'].indexOf(slug)>-1?'.svg':'.jpg');im.alt=pick(c.title);im.loading='lazy';top.appendChild(im);}
+ if(META[slug]){var im=el('img');im.src='/courses/img/'+imgSlug+(['ai-tools','affiliate-marketing','ecommerce','freelancing','tilawat-practice'].indexOf(imgSlug)>-1?'.svg':'.jpg')+'?v=20270102';im.alt=pick(c.title);im.loading='lazy';top.appendChild(im);}
  else top.textContent=cat.icon||'📘';
  var heart=el('button','mc-fav');heart.type='button';heart.setAttribute('aria-label',en?'Add to favourites':'پسندیدہ فہرست میں شامل کریں');
  function paint(){var on=saved().indexOf(slug)>-1;heart.textContent=on?'♥':'♡';heart.setAttribute('aria-pressed',String(on));}
