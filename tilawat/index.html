@@ -274,14 +274,11 @@ async function makeVideoFallback(segs,who){
     const speechEnd=t,total=speechEnd+3;
     canvasStream=canvas.captureStream(10);
     const tracks=canvasStream.getVideoTracks().concat(destination.stream.getAudioTracks());
-    if(!tracks.length) throw Error(T.errChrome);
+    if(!canvasStream.getVideoTracks().length||!destination.stream.getAudioTracks().length) throw Error(T.errChrome);
     const combined=new MediaStream(tracks);
     const types=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp8,opus","video/webm"];
     let mime="";
-    if(typeof MediaRecorder.isTypeSupported==="function"){
-      mime=types.find(x=>MediaRecorder.isTypeSupported(x))||"";
-      if(!mime) throw Error(T.errChrome+" (MP4 یا WebM ریکارڈنگ دستیاب نہیں)");
-    }
+    if(typeof MediaRecorder.isTypeSupported==="function")mime=types.find(x=>MediaRecorder.isTypeSupported(x))||"";
     try{
       recorder=mime?new MediaRecorder(combined,{mimeType:mime,videoBitsPerSecond:450000,audioBitsPerSecond:96000}):new MediaRecorder(combined);
     }catch(e){
@@ -300,7 +297,7 @@ async function makeVideoFallback(segs,who){
       const source=audio.createBufferSource();source.buffer=buffer;source.connect(destination);
       source.start(startAt+at);sources.push(source);
     });
-    recorder.start(1000);
+    try{recorder.start(1000)}catch(e){recorder.start()}
     while(performance.now()<videoStart+total*1000){
       const elapsed=Math.max(0,(performance.now()-videoStart)/1000);
       if(elapsed>=speechEnd) outro(logo);
