@@ -68,7 +68,7 @@ const BRAND_URL="https://mansoorkhanacademy.github.io/courses/"+(LANG==="en"?"en
 const T=({
 ur:{title:"قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں",h1:"قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں",name:"آپ کا نام",sur:"سورت",sel:"آیت",
 t1:"۱۔ سنیں اور مشق کریں",t2:"۲۔ تیار ہوں تو ریکارڈ کریں",t3:"۳۔ استاد کو بھیجیں",rec:"ریکارڈ شروع کریں",rec2:"دوبارہ ریکارڈ کریں",stop:"ریکارڈ روکیں",
-send:"واٹس ایپ پر بھیجیں",next:"اگلی آیت",cr:"متن: Tanzil، بذریعہ alquran.cloud۔ تلاوت: قاری حصری، بذریعہ everyayah.com",ver:"ورژن 14",
+send:"واٹس ایپ پر بھیجیں",next:"اگلی آیت",cr:"متن: Tanzil، بذریعہ alquran.cloud۔ تلاوت: قاری حصری، بذریعہ everyayah.com",ver:"ورژن 15",
 ayah:"آیت",tabP:"سنیں اور مشق کریں",tabR:"ریکارڈ کریں اور بھیجیں",pinfo:"<ol class=\"steps\"><li>قاری کی تلاوت سنیں۔</li><li>اسی انداز میں خود پڑھنے کی کوشش کریں۔ «خود بخود دہرانا» آن ہو تو آیت بار بار چلتی رہے گی۔</li><li>مشکل لفظ ہو تو آہستہ رفتار سے سنیں۔</li><li>جب آپ کو لگے کہ آپ استاد کی طرح بالکل ٹھیک پڑھ رہے ہیں، تو «ریکارڈ کریں اور بھیجیں» میں جا کر ویڈیو بنائیں۔</li></ol>",rinfo:"<ol class=\"steps\"><li>«ریکارڈ شروع کریں» دبائیں۔</li><li>ابھی صرف سنیں۔ قاری پڑھ رہے ہوں گے۔</li><li>قاری کے ختم کرتے ہی ایک آواز آئے گی اور لکھا آئے گا «اب آپ پڑھیں»۔ تب آپ آیت پڑھیں۔</li><li>پڑھ کر «ریکارڈ روکیں» دبائیں۔</li><li>ویڈیو بن جائے تو «واٹس ایپ پر بھیجیں» دبا کر اپنے استاد کو بھیجیں۔</li></ol>",goRec:"ریکارڈنگ پر جائیں",rep:"آیت بار بار چلتی رہے",slow:"آہستہ رفتار (0.75)",normal:"عام رفتار",lead:"ریکارڈنگ سے پہلے قاری کی تلاوت سنائیں",leadMsg:"🎧 ابھی صرف سنیں۔ قاری پڑھ رہے ہیں۔ ان کے ختم ہونے پر آپ کو بتایا جائے گا کہ اب آپ پڑھیں۔",heard:n=>`آپ یہ آیت ${n} بار سن چکے ہیں`,brand:"یہ ویڈیو منصور خان اکیڈمی کے تجوید کورس سے بنائی گئی ہے",loadS:"سورت لوڈ ہو رہی ہے…",errS:"سورت لوڈ نہیں ہوئی۔ انٹرنیٹ چیک کر کے صفحہ reload کریں۔",errL:"سورتوں کی فہرست لوڈ نہیں ہوئی۔ صفحہ reload کریں۔",
 errA:"قاری کی آڈیو نہیں چلی۔ انٹرنیٹ چیک کریں۔",errChrome:"Chrome اپڈیٹ کریں اور انٹرنیٹ چیک کریں",errQ:"قاری کی آڈیو نہیں ملی",
 reciter:"قاری کی تلاوت",student:"طالب علم: ",who:"طالب",making:"ویڈیو بن رہی ہے، یہ صفحہ کھلا رکھیں…",ready:"✅ ریکارڈنگ بند ہو گئی۔ ویڈیو دیکھ لیں۔ ٹھیک ہو تو نیچے «واٹس ایپ پر بھیجیں» دبا کر اپنے استاد کو بھیجیں۔ ٹھیک نہ لگے تو «دوبارہ ریکارڈ کریں» دبائیں۔",failV:"ویڈیو نہیں بنی: ",
@@ -76,7 +76,7 @@ recording:"🎙️ اب آپ پڑھیں۔ ریکارڈنگ ہو رہی ہے۔ پ
 msg:(s,n,t)=>`السلام علیکم استاد صاحب، ${s}، آیت ${n}:\n${t}\n براہِ کرم تلاوت چیک کر دیں۔\n${BRAND_URL}`},
 en:{title:"Quran Recitation Practice: Listen, Recite, Send to Your Teacher",h1:"Quran recitation practice: listen, recite, send to your teacher",name:"Your name",sur:"Surah",sel:"Verse",
 t1:"1. Listen and practise",t2:"2. Record when you are ready",t3:"3. Send it to your teacher",rec:"Start recording",rec2:"Record again",stop:"Stop recording",
-send:"Send on WhatsApp",next:"Next verse",cr:"Text: Tanzil, via alquran.cloud. Recitation: Qari Husary, via everyayah.com",ver:"Version 14",
+send:"Send on WhatsApp",next:"Next verse",cr:"Text: Tanzil, via alquran.cloud. Recitation: Qari Husary, via everyayah.com",ver:"Version 15",
 ayah:"Verse",tabP:"Listen and practise",tabR:"Record and send",pinfo:"<ol class=\"steps\"><li>Listen to the reciter.</li><li>Try to recite it the same way yourself. With \"Repeat automatically\" on, the verse keeps playing again and again.</li><li>For a difficult word, listen at the slow speed.</li><li>When you feel you are reciting exactly as your teacher would, go to \"Record and send\" and make your video.</li></ol>",rinfo:"<ol class=\"steps\"><li>Press \"Start recording\".</li><li>For now, just listen. The reciter is reading.</li><li>When the reciter finishes, you will hear a beep and see \"Now recite\". Then recite the verse.</li><li>When you are done, press \"Stop recording\".</li><li>When the video is ready, press \"Send on WhatsApp\" to send it to your teacher.</li></ol>",goRec:"Go to recording",rep:"Repeat automatically",slow:"Slow (0.75)",normal:"Normal speed",lead:"Play the reciter before recording",leadMsg:"🎧 Just listen for now. The reciter is reading. You will be told when it is your turn.",heard:n=>`You have listened to this verse ${n} time${n==1?"":"s"}`,brand:"This video was made with the Tajweed course of Mansoor Khan Academy",loadS:"Loading the surah…",errS:"The surah did not load. Check your internet and reload the page.",errL:"The list of surahs did not load. Reload the page.",
 errA:"The reciter's audio did not play. Check your internet.",errChrome:"Update Chrome and check your internet",errQ:"The reciter's audio was not found",
 reciter:"Reciter",student:"Student: ",who:"student",making:"Making the video. Keep this page open…",ready:"✅ Recording stopped. Watch the video. If it is good, press \"Send on WhatsApp\" below to send it to your teacher. If not, press \"Record again\".",failV:"The video could not be made: ",
@@ -199,7 +199,7 @@ function outro(logo){
   g.direction="ltr";g.fillStyle="#4fbfa8";g.font="24px system-ui,sans-serif";
   g.fillText(BRAND_URL.replace("https://",""),360,340+ls.length*lh+50);
 }
-async function makeVideo(segs,who){
+async function makeVideoWebCodecs(segs,who){
   if(!window.VideoEncoder||!window.AudioEncoder||!window.Mp4Muxer) throw Error(T.errChrome);
   const text=segs.map(x=>AYAT[x.i]).join(" "), R=48000;
   await document.fonts.load("52px 'Amiri Quran'",text);await document.fonts.load("38px 'Noto Nastaliq Urdu'",T.brand);const logo=await loadLogo();
@@ -248,6 +248,96 @@ async function makeVideo(segs,who){
   mux.finalize();venc.close();aenc.close();
   return new File([target.buffer],`${who}-surah-${S}-ayat-${segs[0].i+1}-${segs[segs.length-1].i+1}.mp4`,{type:"video/mp4"});
 }
+
+async function makeVideoFallback(segs,who){
+  const canvas=$("cv");
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!window.MediaRecorder||!canvas||typeof canvas.captureStream!=="function"||!AC||typeof MediaStream==="undefined")
+    throw Error(T.errChrome+" (اس فون میں متبادل ویڈیو ریکارڈنگ بھی دستیاب نہیں)");
+  if(document.fonts&&document.fonts.load){
+    try{await document.fonts.load("52px 'Amiri Quran'");await document.fonts.load("38px 'Noto Nastaliq Urdu'")}catch(e){}
+  }
+  const logo=await loadLogo(), audio=new AC(), destination=audio.createMediaStreamDestination();
+  let canvasStream=null, recorder=null;
+  try{
+    await audio.resume();
+    const dec=audio, clips=[], timeline=[];
+    let t=0;
+    for(const g of segs){
+      const res=await fetch(`https://everyayah.com/data/Husary_128kbps/${pad(S)}${pad(g.i+1)}.mp3`);
+      if(!res.ok) throw Error(T.errQ);
+      const q=trim(dec,await dec.decodeAudioData(await res.arrayBuffer()));
+      const me=trim(dec,await dec.decodeAudioData(await g.blob.arrayBuffer()));
+      clips.push([q,t]);timeline.push({from:t,i:g.i,label:T.reciter});t+=q.duration+0.1;
+      clips.push([me,t]);timeline.push({from:t,i:g.i,label:T.student+who});t+=me.duration+0.5;
+    }
+    const speechEnd=t,total=speechEnd+3;
+    canvasStream=canvas.captureStream(10);
+    const tracks=canvasStream.getVideoTracks().concat(destination.stream.getAudioTracks());
+    if(!tracks.length) throw Error(T.errChrome);
+    const combined=new MediaStream(tracks);
+    const types=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp8,opus","video/webm"];
+    let mime="";
+    if(typeof MediaRecorder.isTypeSupported==="function"){
+      mime=types.find(x=>MediaRecorder.isTypeSupported(x))||"";
+      if(!mime) throw Error(T.errChrome+" (MP4 یا WebM ریکارڈنگ دستیاب نہیں)");
+    }
+    try{
+      recorder=mime?new MediaRecorder(combined,{mimeType:mime,videoBitsPerSecond:450000,audioBitsPerSecond:96000}):new MediaRecorder(combined);
+    }catch(e){
+      recorder=new MediaRecorder(combined);
+    }
+    const chunks=[];
+    const stopped=new Promise((resolve,reject)=>{
+      recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+      recorder.onstop=resolve;
+      recorder.onerror=e=>reject(e.error||new Error("MediaRecorder failed"));
+    });
+    draw(T.reciter,AYAT[segs[0].i]);
+    const startAt=audio.currentTime+0.35, videoStart=performance.now()+350;
+    const sources=[];
+    clips.forEach(([buffer,at])=>{
+      const source=audio.createBufferSource();source.buffer=buffer;source.connect(destination);
+      source.start(startAt+at);sources.push(source);
+    });
+    recorder.start(1000);
+    while(performance.now()<videoStart+total*1000){
+      const elapsed=Math.max(0,(performance.now()-videoStart)/1000);
+      if(elapsed>=speechEnd) outro(logo);
+      else{
+        let current=timeline[0];
+        for(let i=1;i<timeline.length&&timeline[i].from<=elapsed;i++)current=timeline[i];
+        $("sel").value=current.i;draw(current.label,AYAT[current.i]);
+      }
+      await new Promise(resolve=>setTimeout(resolve,100));
+    }
+    outro(logo);
+    await new Promise(resolve=>setTimeout(resolve,150));
+    if(recorder.state!=="inactive")recorder.stop();
+    await stopped;
+    const type=recorder.mimeType||mime||"video/webm";
+    const blob=new Blob(chunks,{type});
+    if(!blob.size)throw Error("ویڈیو فائل خالی بنی ہے");
+    const ext=type.indexOf("mp4")>-1?"mp4":"webm";
+    const name=`${who}-surah-${S}-ayat-${segs[0].i+1}-${segs[segs.length-1].i+1}.${ext}`;
+    try{return new File([blob],name,{type})}
+    catch(e){try{Object.defineProperty(blob,"name",{value:name})}catch(x){}return blob}
+  }finally{
+    if(recorder&&recorder.state!=="inactive"){try{recorder.stop()}catch(e){}}
+    if(canvasStream)canvasStream.getTracks().forEach(x=>x.stop());
+    destination.stream.getTracks().forEach(x=>x.stop());
+    try{await audio.close()}catch(e){}
+  }
+}
+async function makeVideo(segs,who){
+  const modern=!!(window.VideoEncoder&&window.AudioEncoder&&window.AudioData&&window.VideoFrame&&window.Mp4Muxer);
+  if(modern){
+    try{return await makeVideoWebCodecs(segs,who)}
+    catch(e){console.warn("WebCodecs video generation failed; trying MediaRecorder fallback",e)}
+  }
+  return makeVideoFallback(segs,who);
+}
+
 function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.25);try{navigator.vibrate&&navigator.vibrate(200)}catch(x){}return new Promise(r=>setTimeout(()=>{try{c.close()}catch(x){}r()},450))}catch(e){return Promise.resolve()}}
 const MAX=5;
 let phase="idle", segs=[], parts=[], stream=null, sent=null;
