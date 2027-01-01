@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Quran recitation practice</title><desc id="desc">An open Quran on a wooden stand beneath an elegant mosque arch.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#064e3b"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+ <linearGradient id="arch" x2="0" y2="1"><stop stop-color="#fef3c7"/><stop offset="1" stop-color="#d6b979"/></linearGradient>
+ <linearGradient id="page" x2="0" y2="1"><stop stop-color="#fffdf4"/><stop offset="1" stop-color="#eadfbd"/></linearGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<path d="M245 610V300C245 102 380 48 600 48s355 54 355 252v310Z" fill="url(#arch)" opacity=".18" stroke="#f5deb0" stroke-width="10"/>
+<path d="M320 610V316c0-154 105-218 280-218s280 64 280 218v294" fill="none" stroke="#e8d3a0" stroke-width="8" opacity=".7"/>
+<g fill="#f8e7b5" opacity=".8"><circle cx="390" cy="185" r="5"/><circle cx="810" cy="185" r="5"/><path d="M600 130l12 25 27 4-20 19 5 27-24-13-24 13 5-27-20-19 27-4Z"/></g>
+<path d="M350 515l250-55 250 55-35 65-215-42-215 42Z" fill="#4b2e1d"/>
+<path d="M600 460v130" stroke="#2b1b13" stroke-width="12"/>
+<path d="M365 405Q470 355 590 415L600 535Q480 475 365 510Z" fill="url(#page)" stroke="#b79a5a" stroke-width="8"/>
+<path d="M835 405Q730 355 610 415L600 535Q720 475 835 510Z" fill="url(#page)" stroke="#b79a5a" stroke-width="8"/>
+<path d="M385 425q90-32 185 12M385 450q90-32 185 12M385 475q90-32 185 12M815 425q-90-32-185 12M815 450q-90-32-185 12M815 475q-90-32-185 12" fill="none" stroke="#9b7a3e" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+<path d="M600 410v126" stroke="#a98b51" stroke-width="5"/>
+<g fill="#f8e7b5"><circle cx="260" cy="520" r="6"/><circle cx="940" cy="520" r="6"/><circle cx="300" cy="270" r="4"/><circle cx="900" cy="270" r="4"/></g>
+<text x="600" y="625" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#fff4d6">QURAN RECITATION PRACTICE</text>
+</svg>
