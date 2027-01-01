@@ -1,0 +1,16 @@
+{
+ "slug": "ai-tools",
+ "cat": "ai-tech",
+ "custom": true,
+ "path_ur": "courses/ai-tools/",
+ "path_en": "courses/ai-tools/",
+ "ur": {
+  "title": "AI Tools: پہلا قدم",
+  "desc": "اے آئی ٹولز کا آسان تعارف، چھ اسباق، آواز اور عملی ٹاسک کے ساتھ۔ مفت۔"
+ },
+ "en": {
+  "title": "AI Tools: First Step",
+  "desc": "A simple introduction to AI tools in six lessons with voice and practice tasks. Free."
+ },
+ "order": 40
+}

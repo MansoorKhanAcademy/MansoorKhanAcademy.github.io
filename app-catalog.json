@@ -67,6 +67,31 @@
      ]
     },
     {
+     "id": "ai-tech",
+     "icon": "🤖",
+     "title": {
+      "ur": "اے آئی اور ٹیک",
+      "en": "AI and Tech"
+     },
+     "courses": [
+      {
+       "id": "ai-tools",
+       "title": {
+        "ur": "AI Tools: پہلا قدم",
+        "en": "AI Tools: First Step"
+       },
+       "desc": {
+        "ur": "اے آئی ٹولز کا آسان تعارف، چھ اسباق، آواز اور عملی ٹاسک کے ساتھ۔ مفت۔",
+        "en": "A simple introduction to AI tools in six lessons with voice and practice tasks. Free."
+       },
+       "url": {
+        "ur": "https://mansoorkhanacademy.github.io/courses/ai-tools/",
+        "en": "https://mansoorkhanacademy.github.io/courses/ai-tools/"
+       }
+      }
+     ]
+    },
+    {
      "id": "business",
      "icon": "📈",
      "title": {
@@ -494,6 +519,15 @@
      "url": "https://mansoorkhanacademy.github.io/apps/mansoor-khan-academy/"
     },
     {
+     "id": "apps/prompt-book/",
+     "title": {
+      "ur": "Prompt Book: AI Video Prompts",
+      "en": "Prompt Book: AI Video Prompts"
+     },
+     "desc": "Daily updated AI video and image prompts with categories, search, one-tap copy and favourites.",
+     "url": "https://mansoorkhanacademy.github.io/apps/prompt-book/"
+    },
+    {
      "id": "apps/tip-calculator/",
      "title": {
       "ur": "Tip Calculator: free Android app",
@@ -501,6 +535,15 @@
      },
      "desc": "Calculate tips and split bills fast. Free Android app by Mansoor Khan Academy. Download links, features and privacy policy.",
      "url": "https://mansoorkhanacademy.github.io/apps/tip-calculator/"
+    },
+    {
+     "id": "apps/used-bikes-in-pakistan/",
+     "title": {
+      "ur": "Used Bikes in Pakistan",
+      "en": "Used Bikes in Pakistan"
+     },
+     "desc": "Browse used motorcycles in Pakistan, estimate a bike's value, save favourites and prepare a sale advertisement.",
+     "url": "https://mansoorkhanacademy.github.io/apps/used-bikes-in-pakistan/"
     }
    ]
   }
