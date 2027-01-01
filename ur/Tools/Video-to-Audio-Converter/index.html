@@ -203,7 +203,7 @@ drop.onclick=()=>inp.click(); inp.onchange=()=>setFile(inp.files[0]);
 ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
 $('#rm').onclick=$('#again').onclick=()=>{cancelRequested=true;file=null;fileDuration=null;inp.value='';if(activeProbeUrl){URL.revokeObjectURL(activeProbeUrl);activeProbeUrl=null;}if($('#aud').src)URL.revokeObjectURL($('#aud').src);step(1)};
-$('#cancel').onclick=()=>{cancelRequested=true;$('#cancel').disabled=true;$('#cancel').textContent='روکا جا رہا ہے…';$('#stage').textContent='عمل روکا جا رہا ہے…'};
+$('#cancel').onclick=()=>{cancelRequested=true;$('#cancel').disabled=true;$('#cancel').textContent='روکا جا رہا ہے…';$('#stage').textContent='موجودہ مرحلہ مکمل ہوتے ہی عمل روکا جائے گا…'};
 
 function progress(p,t0,label){
   $('#bar').classList.toggle('ind',p==null);
@@ -304,6 +304,7 @@ async function decodeEncode(f,onP,setStage){
 
 $('#go').onclick=async()=>{
   if(!file)return;
+  if(fileDuration===null && $('#estimate').textContent.includes('معلوم کی جا رہی ہے')){ $('#err').textContent='براہِ کرم ویڈیو کی مدت معلوم ہونے تک ایک لمحہ انتظار کریں۔'; $('#err').hidden=false; return; }
   cancelRequested=false; $('#cancel').disabled=false; $('#cancel').textContent='عمل روکیں';
   step(3); const t0=performance.now();
   const onP=p=>{progress(p,t0,'Extracting audio…');const el=(performance.now()-t0)/1000;$('#spd').textContent=el>1?'Elapsed '+fmtDur(el):''};
