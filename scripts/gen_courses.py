@@ -93,7 +93,7 @@ def page_cat(lang, k):
     h += '<h1>%s</h1>\n<p class="lead">%s</p>\n' % (E(name), E(desc))
     for c in cs:
         h += '<h2><a href="/%s">%s</a></h2>\n<p>%s</p>\n<p><a class="btn" href="/%s">%s</a></p>\n' % (course_path(c, lang), E(c[lang]["title"]), E(c[lang]["desc"]), course_path(c, lang), "کورس کھولیں" if lang == "ur" else "Open the course")
-    h += '<script src="/courses/cards.js" defer></script>\n</body></html>\n'
+    h += '<script src="/courses/cards.js?v=20270101" defer></script>\n</body></html>\n'
     return path, h
 
 def page_course(lang, c):
