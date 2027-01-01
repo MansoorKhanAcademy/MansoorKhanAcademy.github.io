@@ -1,6 +1,6 @@
 (function(){
 var en=(document.documentElement.lang||'').indexOf('en')===0;
-var META={'tajweed':['چھ اسباق','6 lessons','#0f766e','#14b8a6'],'youtube-shorts-30-days':['30 دن','30 days','#6d28d9','#a855f7'],'affiliate-marketing':['','','#075985','#22d3ee'],'ecommerce':['','','#0e7490','#22d3ee'],'freelancing':['','','#1e3a8a','#38bdf8']};
+var META={'tajweed':['چھ اسباق','6 lessons','#0f766e','#14b8a6'],'youtube-shorts-30-days':['30 دن','30 days','#6d28d9','#a855f7'],'ai-tools':['چھ اسباق','6 lessons','#075985','#22d3ee'],'affiliate-marketing':['','','#075985','#22d3ee'],'ecommerce':['','','#0e7490','#22d3ee'],'freelancing':['','','#1e3a8a','#38bdf8']};
 var hub=document.querySelector('.cats');
 var links=Array.prototype.slice.call(document.querySelectorAll('h2 > a'));
 if(!hub&&!links.length)return;
@@ -12,7 +12,7 @@ function card(c,cat){
   var path=pathOf(pick(c.url)),slug=path.split('/').filter(Boolean).pop(),m=META[slug]||['','','#0e7490','#22d3ee'];
   var a=el('article','mc');a.style.setProperty('--a',m[2]);a.style.setProperty('--b',m[3]);
   var top=el('a','mc-img');top.href=path;
-  if(META[slug]){var i=el('img');i.src='/courses/img/'+slug+(META[slug]&&['affiliate-marketing','ecommerce','freelancing'].indexOf(slug)>-1?'.svg':'.jpg');i.alt=pick(c.title);i.loading='lazy';top.appendChild(i);}
+  if(META[slug]){var i=el('img');i.src='/courses/img/'+slug+(META[slug]&&['ai-tools','affiliate-marketing','ecommerce','freelancing'].indexOf(slug)>-1?'.svg':'.jpg');i.alt=pick(c.title);i.loading='lazy';top.appendChild(i);}
   else top.textContent=cat.icon||'📘';
   var heart=el('button','mc-fav');heart.type='button';heart.setAttribute('aria-label',en?'Favourite':'پسندیدہ');
   function paint(){var on=saved().indexOf(slug)>-1;heart.textContent=on?'♥':'♡';heart.setAttribute('aria-pressed',on);}
@@ -54,6 +54,7 @@ Array.prototype.forEach.call(document.querySelectorAll('a.cat'),function(a){
   i.alt='';
   i.style.cssText='display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:8px';
   i.onload=function(){var e=a.querySelector('.em');if(e)e.style.display='none';a.insertBefore(i,a.firstChild);};
-  i.src='/courses/img/cat-'+k+(k==='business'?'.svg?v=20261231':'.jpg');
+  var svg=k==='business'||k==='ai-tech';
+  i.src='/courses/img/cat-'+k+(svg?'.svg?v=20270101':'.jpg');
 });
 })();
