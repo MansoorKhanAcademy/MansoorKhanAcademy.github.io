@@ -24,6 +24,7 @@ html[lang=en] body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-se
 <link rel="alternate" hreflang="x-default" href="https://mansoorkhanacademy.github.io/tilawat/">
 </head><body>
 <h1 id="h1">قرآن تلاوت: سنیں، پڑھیں، استاد کو بھیجیں</h1>
+<p style="margin:.2rem 0 .7rem"><a id="courseBack" href="/courses/tajweed/">← تجوید کورس کے اسباق پر واپس جائیں</a></p>
 <details id="about-course"><summary id="about-sum" style="cursor:pointer;color:var(--accent)"></summary><div id="about-body" class="hint"></div><button id="share-course" type="button"></button></details>
 <details id="help" open><summary id="helpsum" style="cursor:pointer;color:var(--accent)"></summary><p id="pinfo" class="hint"></p><p id="rinfo" class="hint" hidden></p></details>
 <div class="tabs"><button id="tabP" class="on"></button><button id="tabR"></button></div>
@@ -99,7 +100,7 @@ function updc(){$("repc").textContent=rc?T.heard(rc):""}
   $("spd").onchange=()=>{$("qari").defaultPlaybackRate=$("qari").playbackRate=+$("spd").value};
 }
 {const set=(id,k)=>{$(id).textContent=T[k]};
-set("h1","h1");set("t1","t1");set("t2","t2");set("t3","t3");set("rec","rec");set("send","send");set("next","next");
+set("h1","h1");$("courseBack").textContent=LANG==="ur"?"← تجوید کورس کے اسباق پر واپس جائیں":"← Back to Tajweed course lessons";set("t1","t1");set("t2","t2");set("t3","t3");set("rec","rec");set("send","send");set("next","next");
 $("name").placeholder=T.name;$("sur").setAttribute("aria-label",T.sur);$("sel").setAttribute("aria-label",T.sel);
 $("cr").textContent=T.cr;$("ver").textContent=T.ver;
 window.mkaSwitch=function(l){try{localStorage.setItem("lang",l)}catch(x){}if(window.parent!==window){try{var a=parent.document.querySelector('link[rel=alternate][hreflang="'+l+'"]');if(a){parent.location.href=a.href;return}}catch(x){}}var u=new URL(location.href);u.searchParams.set("lang",l);location.href=u.pathname+u.search+u.hash};window.mkaPageLang=function(){window.mkaSwitch(LANG==="ur"?"en":"ur")};}
