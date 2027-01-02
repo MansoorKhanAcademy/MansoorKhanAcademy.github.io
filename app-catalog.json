@@ -177,7 +177,8 @@
       "en": "Video and Audio to Text: Free Transcription in Urdu, Pashto and 30+ Languages"
      },
      "desc": "Free video and audio transcription in 30+ languages including Urdu and Pashto. Drop in an MP4, MP3, WAV or M4A file, get editable text and download TXT or SRT subtitles.",
-     "url": "https://mansoorkhanacademy.github.io/Tools/Video-&-Audio-to-Text/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/Video-&-Audio-to-Text/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-Video-&-Audio-to-Text.svg"
     },
     {
      "id": "Tools/Video-to-Audio-Converter/",
@@ -186,7 +187,8 @@
       "en": "Video to Audio Converter: Extract MP3, WAV or Original Audio"
      },
      "desc": "Free video to audio converter. Extract MP3, WAV or the original AAC audio from MP4, MOV, WebM and MKV videos in your browser. Works on long videos and nothing is uploaded.",
-     "url": "https://mansoorkhanacademy.github.io/Tools/Video-to-Audio-Converter/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/Video-to-Audio-Converter/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-Video-to-Audio-Converter.svg"
     },
     {
      "id": "Tools/age-calculator/",
@@ -195,7 +197,8 @@
       "en": "Age Calculator: Exact Age in Years, Months and Days"
      },
      "desc": "Free age calculator. Enter a date of birth to see your exact age in years, months and days, the total days lived and the days left until your next birthday.",
-     "url": "https://mansoorkhanacademy.github.io/Tools/age-calculator/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/age-calculator/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-age-calculator.svg"
     },
     {
      "id": "Tools/ai-video-prompt-builder/",
@@ -204,7 +207,8 @@
       "en": "AI Video Prompt Builder: Make Prompts for AI Video Generators"
      },
      "desc": "Free AI video prompt builder. Combine a subject, style, mood, lighting, camera move and aspect ratio into a detailed prompt for AI video and image generators.",
-     "url": "https://mansoorkhanacademy.github.io/Tools/ai-video-prompt-builder/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/ai-video-prompt-builder/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-ai-video-prompt-builder.svg"
     },
     {
      "id": "Tools/base64-encoder-decoder/",
@@ -213,7 +217,8 @@
       "en": "Base64 Encoder and Decoder: Text to Base64 and Back"
      },
      "desc": "Free Base64 encoder and decoder with full Unicode support. Convert text to Base64 or decode Base64 back to text in your browser, nothing is uploaded.",
-     "url": "https://mansoorkhanacademy.github.io/Tools/base64-encoder-decoder/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/base64-encoder-decoder/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-base64-encoder-decoder.svg"
     },
     {
      "id": "Tools/color-converter/",
@@ -222,7 +227,8 @@
       "en": "Color Converter: HEX to RGB to HSL with Color Picker"
      },
      "desc": "Free color converter. Convert HEX colors to RGB and HSL with a live preview and color picker. Copy the values for CSS, design and branding work.",
-     "url": "https://mansoorkhanacademy.github.io/Tools/color-converter/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/color-converter/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-color-converter.svg"
     },
     {
      "id": "Tools/hashtag-generator/",
@@ -231,7 +237,8 @@
       "en": "Hashtag Generator for YouTube Shorts, Reels and TikTok"
      },
      "desc": "Free hashtag generator. Turn a topic or caption into hashtags for YouTube Shorts, Instagram Reels and TikTok. Copy and paste them into your post.",
-     "url": "https://mansoorkhanacademy.github.io/Tools/hashtag-generator/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/hashtag-generator/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-hashtag-generator.svg"
     },
     {
      "id": "Tools/image-compressor/",
@@ -240,7 +247,8 @@
       "en": "Image Compressor and Resizer: Reduce Photo Size Online"
      },
      "desc": "Free image compressor and resizer. Shrink photos and screenshots to a smaller file size, set a maximum width and quality, and download the result. Private, runs in your browser.",
-     "url": "https://mansoorkhanacademy.github.io/Tools/image-compressor/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/image-compressor/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-image-compressor.svg"
     },
     {
      "id": "Tools/json-formatter/",
@@ -249,7 +257,8 @@
       "en": "JSON Formatter and Validator: Beautify, Minify, Check Errors"
      },
      "desc": "Free online JSON formatter and validator. Beautify or minify JSON and see a clear error message when it is invalid. Runs in your browser, your data stays private.",
-     "url": "https://mansoorkhanacademy.github.io/Tools/json-formatter/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/json-formatter/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-json-formatter.svg"
     },
     {
      "id": "Tools/password-generator/",
@@ -258,7 +267,8 @@
       "en": "Password Generator: Strong Random Passwords, Free and Private"
      },
      "desc": "Generate strong random passwords up to 64 characters with uppercase, lowercase, numbers and symbols. Created in your browser with secure randomness, never sent or stored.",
-     "url": "https://mansoorkhanacademy.github.io/Tools/password-generator/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/password-generator/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-password-generator.svg"
     },
     {
      "id": "Tools/percentage-calculator/",
@@ -267,7 +277,8 @@
       "en": "Percentage Calculator: Percent Of, Percent Change, What Percent"
      },
      "desc": "Free percentage calculator. Find X% of a number, what percent one number is of another, and the percentage increase or decrease between two numbers.",
-     "url": "https://mansoorkhanacademy.github.io/Tools/percentage-calculator/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/percentage-calculator/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-percentage-calculator.svg"
     },
     {
      "id": "Tools/presenter-recorder/",
@@ -276,7 +287,8 @@
       "en": "Urdu & English Presenter Recorder"
      },
      "desc": "",
-     "url": "https://mansoorkhanacademy.github.io/Tools/presenter-recorder/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/presenter-recorder/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-presenter-recorder.svg"
     },
     {
      "id": "Tools/talking-head-video-maker/",
@@ -285,7 +297,8 @@
       "en": "Talking Head Video Maker"
      },
      "desc": "",
-     "url": "https://mansoorkhanacademy.github.io/Tools/talking-head-video-maker/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/talking-head-video-maker/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-talking-head-video-maker.svg"
     },
     {
      "id": "Tools/text-case-converter/",
@@ -294,7 +307,8 @@
       "en": "Text Case Converter: UPPER, lower, Title, camelCase, snake_case"
      },
      "desc": "Free online text case converter. Change text to UPPER CASE, lower case, Title Case, Sentence case, camelCase, snake_case or kebab-case in one click.",
-     "url": "https://mansoorkhanacademy.github.io/Tools/text-case-converter/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/text-case-converter/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-text-case-converter.svg"
     },
     {
      "id": "Tools/transcript-video-maker/",
@@ -303,7 +317,8 @@
       "en": "Transcript to Video Maker"
      },
      "desc": "",
-     "url": "https://mansoorkhanacademy.github.io/Tools/transcript-video-maker/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/transcript-video-maker/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-transcript-video-maker.svg"
     },
     {
      "id": "Tools/unit-converter/",
@@ -312,7 +327,8 @@
       "en": "Unit Converter: Length, Weight, Temperature and Data Size"
      },
      "desc": "Free unit converter for length (km, miles, feet, inches), weight (kg, pounds, ounces), temperature (Celsius, Fahrenheit, Kelvin) and data size (KB, MB, GB, TB).",
-     "url": "https://mansoorkhanacademy.github.io/Tools/unit-converter/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/unit-converter/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-unit-converter.svg"
     },
     {
      "id": "Tools/video-editor/",
@@ -321,7 +337,8 @@
       "en": "CloudCut AI Video Editor: Cut Video by Tapping Words, No API Key"
      },
      "desc": "Free AI video editor in your browser. Upload a video, let AI transcribe it, cut by tapping words and export MP4 or WebM. No account and no API key.",
-     "url": "https://mansoorkhanacademy.github.io/Tools/video-editor/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/video-editor/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-video-editor.svg"
     },
     {
      "id": "Tools/word-counter/",
@@ -330,7 +347,8 @@
       "en": "Word Counter: Count Words, Characters and Reading Time"
      },
      "desc": "Free word counter. Paste your text to count words, characters, sentences, paragraphs and reading time instantly. Runs in your browser, nothing is uploaded.",
-     "url": "https://mansoorkhanacademy.github.io/Tools/word-counter/"
+     "url": "https://mansoorkhanacademy.github.io/Tools/word-counter/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Tools-word-counter.svg"
     }
    ]
   },
@@ -349,7 +367,8 @@
       "en": "Budget and finance Printables: Personalize and Print Online"
      },
      "desc": "Budget and money printables: a monthly budget planner, expense tracker, 52-week savings challenge, bill payment tracker and debt payoff tracker, with your...",
-     "url": "https://mansoorkhanacademy.github.io/personalized-printables/budget-and-finance/"
+     "url": "https://mansoorkhanacademy.github.io/personalized-printables/budget-and-finance/",
+     "image": "https://mansoorkhanacademy.github.io/personalized-printables/img/monthly-budget-planner.webp"
     },
     {
      "id": "personalized-printables/business-and-labels/",
@@ -358,7 +377,8 @@
       "en": "Business and labels Printables: Personalize and Print Online"
      },
      "desc": "Printables for small businesses: an invoice with automatic totals, a price list, a sheet of business cards and a sheet of product labels.",
-     "url": "https://mansoorkhanacademy.github.io/personalized-printables/business-and-labels/"
+     "url": "https://mansoorkhanacademy.github.io/personalized-printables/business-and-labels/",
+     "image": "https://mansoorkhanacademy.github.io/personalized-printables/img/invoice.webp"
     },
     {
      "id": "personalized-printables/calendars-and-planners/",
@@ -367,7 +387,8 @@
       "en": "Calendars and planners Printables: Personalize and Print Online"
      },
      "desc": "Calendars and planners you can personalize with a name, month, year and photo, then print on A4 or A3. Choose a monthly calendar, a yearly wall calendar,...",
-     "url": "https://mansoorkhanacademy.github.io/personalized-printables/calendars-and-planners/"
+     "url": "https://mansoorkhanacademy.github.io/personalized-printables/calendars-and-planners/",
+     "image": "https://mansoorkhanacademy.github.io/personalized-printables/img/monthly-calendar.webp"
     },
     {
      "id": "personalized-printables/cards-and-posters/",
@@ -376,7 +397,8 @@
       "en": "Cards and posters Printables: Personalize and Print Online"
      },
      "desc": "Cards, posters and signs: birthday poster, name meaning print, welcome sign, certificate, Eid card, photo frame, wedding invitation, baby announcement,...",
-     "url": "https://mansoorkhanacademy.github.io/personalized-printables/cards-and-posters/"
+     "url": "https://mansoorkhanacademy.github.io/personalized-printables/cards-and-posters/",
+     "image": "https://mansoorkhanacademy.github.io/personalized-printables/img/birthday-poster.webp"
     },
     {
      "id": "personalized-printables/health-and-fitness/",
@@ -385,7 +407,8 @@
       "en": "Health and fitness Printables: Personalize and Print Online"
      },
      "desc": "Health and fitness trackers: water intake, mood, weekly workout planner and weight and measurements tracker.",
-     "url": "https://mansoorkhanacademy.github.io/personalized-printables/health-and-fitness/"
+     "url": "https://mansoorkhanacademy.github.io/personalized-printables/health-and-fitness/",
+     "image": "https://mansoorkhanacademy.github.io/personalized-printables/img/water-intake-tracker.webp"
     },
     {
      "id": "personalized-printables/home-and-family/",
@@ -394,7 +417,8 @@
       "en": "Home and family Printables: Personalize and Print Online"
      },
      "desc": "Home printables: a home cleaning schedule, grocery list and recipe card.",
-     "url": "https://mansoorkhanacademy.github.io/personalized-printables/home-and-family/"
+     "url": "https://mansoorkhanacademy.github.io/personalized-printables/home-and-family/",
+     "image": "https://mansoorkhanacademy.github.io/personalized-printables/img/home-cleaning-schedule.webp"
     },
     {
      "id": "personalized-printables/islamic-and-wall-art/",
@@ -403,7 +427,8 @@
       "en": "Islamic and wall art Printables: Personalize and Print Online"
      },
      "desc": "Islamic printables: Arabic calligraphy wall art, a Quran Juz tracker and a Ramadan good deeds calendar.",
-     "url": "https://mansoorkhanacademy.github.io/personalized-printables/islamic-and-wall-art/"
+     "url": "https://mansoorkhanacademy.github.io/personalized-printables/islamic-and-wall-art/",
+     "image": "https://mansoorkhanacademy.github.io/personalized-printables/img/arabic-calligraphy-wall-art.webp"
     },
     {
      "id": "personalized-printables/journals-and-planning/",
@@ -412,7 +437,8 @@
       "en": "Journals and planning Printables: Personalize and Print Online"
      },
      "desc": "Journal and planning pages: a gratitude journal page, a daily planner and a goal planner.",
-     "url": "https://mansoorkhanacademy.github.io/personalized-printables/journals-and-planning/"
+     "url": "https://mansoorkhanacademy.github.io/personalized-printables/journals-and-planning/",
+     "image": "https://mansoorkhanacademy.github.io/personalized-printables/img/gratitude-journal-page.webp"
     },
     {
      "id": "personalized-printables/kids-and-education/",
@@ -421,7 +447,8 @@
       "en": "Kids and education Printables: Personalize and Print Online"
      },
      "desc": "Printable worksheets, charts and labels for children: name tracing, handwriting practice, alphabet posters in English and Urdu, reward, behaviour, routine...",
-     "url": "https://mansoorkhanacademy.github.io/personalized-printables/kids-and-education/"
+     "url": "https://mansoorkhanacademy.github.io/personalized-printables/kids-and-education/",
+     "image": "https://mansoorkhanacademy.github.io/personalized-printables/img/name-tracing-sheet.webp"
     },
     {
      "id": "personalized-printables/party-and-invitations/",
@@ -430,7 +457,8 @@
       "en": "Party and invitations Printables: Personalize and Print Online"
      },
      "desc": "Party printables: birthday, baby shower and wedding event invitations, birthday banners, gift tags, table number cards and menu cards.",
-     "url": "https://mansoorkhanacademy.github.io/personalized-printables/party-and-invitations/"
+     "url": "https://mansoorkhanacademy.github.io/personalized-printables/party-and-invitations/",
+     "image": "https://mansoorkhanacademy.github.io/personalized-printables/img/birthday-party-invitation.webp"
     },
     {
      "id": "personalized-printables/party-games/",
@@ -439,7 +467,8 @@
       "en": "Party games Printables: Personalize and Print Online"
      },
      "desc": "Printable party games: a Guess Who board, mystery person cards, yes or no question cards, Who am I clue cards, a baby photo guessing card and a score sheet.",
-     "url": "https://mansoorkhanacademy.github.io/personalized-printables/party-games/"
+     "url": "https://mansoorkhanacademy.github.io/personalized-printables/party-games/",
+     "image": "https://mansoorkhanacademy.github.io/personalized-printables/img/guess-who-board.webp"
     },
     {
      "id": "personalized-printables/resume-and-career/",
@@ -448,7 +477,8 @@
       "en": "Resume and career Printables: Personalize and Print Online"
      },
      "desc": "Career printables: a one-page resume with a modern or classic layout, a cover letter and a job application tracker.",
-     "url": "https://mansoorkhanacademy.github.io/personalized-printables/resume-and-career/"
+     "url": "https://mansoorkhanacademy.github.io/personalized-printables/resume-and-career/",
+     "image": "https://mansoorkhanacademy.github.io/personalized-printables/img/resume-cv.webp"
     },
     {
      "id": "personalized-printables/student-and-study/",
@@ -457,7 +487,8 @@
       "en": "Student and study Printables: Personalize and Print Online"
      },
      "desc": "Study printables: a reading log, assignment tracker and exam revision planner.",
-     "url": "https://mansoorkhanacademy.github.io/personalized-printables/student-and-study/"
+     "url": "https://mansoorkhanacademy.github.io/personalized-printables/student-and-study/",
+     "image": "https://mansoorkhanacademy.github.io/personalized-printables/img/reading-log.webp"
     },
     {
      "id": "personalized-printables/teachers-and-classroom/",
@@ -466,7 +497,8 @@
       "en": "Teachers and classroom Printables: Personalize and Print Online"
      },
      "desc": "Printables for teachers: attendance register, weekly lesson plan, classroom seating chart, classroom rules poster and homework tracker.",
-     "url": "https://mansoorkhanacademy.github.io/personalized-printables/teachers-and-classroom/"
+     "url": "https://mansoorkhanacademy.github.io/personalized-printables/teachers-and-classroom/",
+     "image": "https://mansoorkhanacademy.github.io/personalized-printables/img/attendance-register.webp"
     },
     {
      "id": "personalized-printables/travel-and-umrah/",
@@ -475,7 +507,8 @@
       "en": "Travel and Umrah Printables: Personalize and Print Online"
      },
      "desc": "Travel printables: a packing list, an Umrah checklist and a trip itinerary.",
-     "url": "https://mansoorkhanacademy.github.io/personalized-printables/travel-and-umrah/"
+     "url": "https://mansoorkhanacademy.github.io/personalized-printables/travel-and-umrah/",
+     "image": "https://mansoorkhanacademy.github.io/personalized-printables/img/packing-list.webp"
     }
    ]
   },
@@ -494,7 +527,8 @@
       "en": "Free Website Template Editor: Edit and Download"
      },
      "desc": "Edit a website template live in your browser. Change the text, photos, colors and WhatsApp number, then download your own website file. Works on phones.",
-     "url": "https://mansoorkhanacademy.github.io/Websites/editor/"
+     "url": "https://mansoorkhanacademy.github.io/Websites/editor/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/Websites-editor.svg"
     }
    ]
   },
@@ -513,7 +547,8 @@
       "en": "AI Video Studio: free Android app"
      },
      "desc": "Make faceless videos with AI: script, voice, pictures and animated captions. Free Android app by Mansoor Khan Academy. Download links, features and privacy policy.",
-     "url": "https://mansoorkhanacademy.github.io/apps/ai-video-studio/"
+     "url": "https://mansoorkhanacademy.github.io/apps/ai-video-studio/",
+     "image": "https://mansoorkhanacademy.github.io/apps/ai-video-studio/feature.png"
     },
     {
      "id": "apps/invoice-stock-khata/",
@@ -522,7 +557,8 @@
       "en": "Invoice Stock Khata - Free Stock, Bill and Khata App"
      },
      "desc": "Invoice Stock Khata is a free Android app for shopkeepers: manage stock, make bills, and keep customer khata and udhaar. Works offline, in English and Urdu, with an optional live Google Sheet. Get it on Google Play.",
-     "url": "https://mansoorkhanacademy.github.io/apps/invoice-stock-khata/"
+     "url": "https://mansoorkhanacademy.github.io/apps/invoice-stock-khata/",
+     "image": "https://mansoorkhanacademy.github.io/apps/invoice-stock-khata/feature.png"
     },
     {
      "id": "apps/mansoor-khan-academy/",
@@ -531,7 +567,8 @@
       "en": "Mansoor Khan Academy: free Android app"
      },
      "desc": "Free courses, online tools, apps and more. Free Android app by Mansoor Khan Academy. Download links, features and privacy policy.",
-     "url": "https://mansoorkhanacademy.github.io/apps/mansoor-khan-academy/"
+     "url": "https://mansoorkhanacademy.github.io/apps/mansoor-khan-academy/",
+     "image": "https://mansoorkhanacademy.github.io/apps/mansoor-khan-academy/feature.png"
     },
     {
      "id": "apps/prompt-book/",
@@ -540,7 +577,8 @@
       "en": "Prompt Book: AI Video Prompts"
      },
      "desc": "Daily updated AI video and image prompts with categories, search, one-tap copy and favourites.",
-     "url": "https://mansoorkhanacademy.github.io/apps/prompt-book/"
+     "url": "https://mansoorkhanacademy.github.io/apps/prompt-book/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/apps-prompt-book.svg"
     },
     {
      "id": "apps/tip-calculator/",
@@ -549,7 +587,8 @@
       "en": "Tip Calculator: free Android app"
      },
      "desc": "Calculate tips and split bills fast. Free Android app by Mansoor Khan Academy. Download links, features and privacy policy.",
-     "url": "https://mansoorkhanacademy.github.io/apps/tip-calculator/"
+     "url": "https://mansoorkhanacademy.github.io/apps/tip-calculator/",
+     "image": "https://mansoorkhanacademy.github.io/apps/tip-calculator/feature.png"
     },
     {
      "id": "apps/used-bikes-in-pakistan/",
@@ -558,7 +597,8 @@
       "en": "Used Bikes in Pakistan"
      },
      "desc": "Browse used motorcycles in Pakistan, estimate a bike's value, save favourites and prepare a sale advertisement.",
-     "url": "https://mansoorkhanacademy.github.io/apps/used-bikes-in-pakistan/"
+     "url": "https://mansoorkhanacademy.github.io/apps/used-bikes-in-pakistan/",
+     "image": "https://mansoorkhanacademy.github.io/img/banners/apps-used-bikes-in-pakistan.svg"
     }
    ]
   }

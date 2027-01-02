@@ -5,6 +5,17 @@ cfg = json.load(open("site.config.json", encoding="utf-8"))
 SITE = cfg["siteUrl"].rstrip("/") + "/"
 UR = {"apps/": "ایپس", "Websites/": "ویب سائٹس", "personalized-printables/": "پرنٹ ایبلز", "blog/": "بلاگ"}
 
+def picture(folder, s):
+    key = folder.strip("/").replace("/", "-")
+    for f in ("img/banners/%s.webp" % key, "img/banners/%s.jpg" % key, "img/banners/%s.png" % key,
+              folder + "feature.png"):
+        if os.path.isfile(f): return f
+    m = re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', s)
+    if m and m.group(1).startswith(SITE) and not m.group(1).endswith(("/og-image.png", "/tools-og.png", "/icon.png")):
+        return m.group(1)[len(SITE):]
+    f = "img/banners/%s.svg" % key
+    return f if os.path.isfile(f) else ""
+
 def page(path):
     s = open(path, encoding="utf-8", errors="ignore").read()
     if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+noindex', s, re.I): return None
@@ -12,8 +23,11 @@ def page(path):
     d = re.search(r'<meta\s+name=["\']description["\']\s+content=(["\'])(.*?)\1', s, re.S | re.I)
     folder = os.path.dirname(path).replace(os.sep, "/") + "/"
     title = html.unescape(t.group(1)).split("|")[0].strip() if t else folder.rstrip("/").split("/")[-1]
-    return dict(id=folder, title=dict(ur=title, en=title),
+    item = dict(id=folder, title=dict(ur=title, en=title),
                 desc=html.unescape(d.group(2)).strip() if d else "", url=SITE + folder)
+    img = picture(folder, s)
+    if img: item["image"] = SITE + img
+    return item
 
 def children(folder):
     out = [page(p) for p in sorted(glob.glob(folder + "*/index.html"))]
