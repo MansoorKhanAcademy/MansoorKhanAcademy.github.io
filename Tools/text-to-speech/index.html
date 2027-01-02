@@ -22,17 +22,31 @@
 .note{margin:16px 2px 0;color:#607086;font-size:.9rem}.note a{color:#087d70}
 footer{padding:28px 0 40px;color:#64748b;font-size:.9rem}footer a{color:inherit;margin-right:16px}
 @media(max-width:640px){.frame{height:1050px}.hero{padding-top:14px}.panel{padding:10px;border-radius:16px}}
+
+.studio{display:grid;gap:18px}.field{display:grid;gap:7px}.field label{font-weight:750}.field textarea,.field select{width:100%;border:1px solid #cbd7e5;border-radius:12px;padding:13px 14px;background:#fff;color:#142235;font:inherit}.field textarea{min-height:180px;resize:vertical;line-height:1.7}.field textarea:focus,.field select:focus{outline:3px solid #0c887822;border-color:#0c8878}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.primary,.secondary{border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer}.primary{background:#087d70;color:#fff}.primary:disabled{opacity:.55;cursor:wait}.secondary{background:#e8eef5;color:#26384d;text-decoration:none}.status{min-height:28px;color:#52647a;font-size:.94rem}.status.error{color:#b42318}.result{display:none;border:1px solid #cfe4df;border-radius:16px;padding:15px;background:#f4fbf9}.result.show{display:grid;gap:12px}.result audio{width:100%}.hint{font-size:.88rem;color:#64748b}.meter{height:5px;background:#e6edf3;border-radius:9px;overflow:hidden;display:none}.meter.show{display:block}.meter i{display:block;width:35%;height:100%;background:#0c8878;animation:ttsload 1.2s ease-in-out infinite alternate}@keyframes ttsload{from{transform:translateX(-30%)}to{transform:translateX(210%)}}@media(max-width:650px){.controls{grid-template-columns:1fr}.actions>*{flex:1}.primary,.secondary{text-align:center}}
 </style>
 </head>
 <body><div class="wrap">
 <header class="top"><a class="brand" href="/">Mansoor Khan Academy</a><a class="lang" href="/ur/Tools/text-to-speech/" hreflang="ur">اردو</a></header>
 <main>
 <section class="hero"><div class="eyebrow">Free Neural Voice Studio</div><h1>AI Text to Speech</h1><p>Turn written text into speech using multilingual neural AI voices. The voice engine supports Urdu and English, multiple speakers and expressive speaking styles.</p></section>
+
 <section class="panel">
-<div class="toolbar"><span class="pill">Urdu + English · No API key</span><a class="external" href="https://ekam-libra-tts.hf.space/" target="_blank" rel="noopener">Open voice studio in a new tab ↗</a></div>
-<iframe class="frame" src="https://ekam-libra-tts.hf.space/" title="Libra AI Text to Speech voice studio" loading="lazy" allow="autoplay; clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<p class="note">The voice engine is hosted by Hugging Face and powered by the open-source <a href="https://huggingface.co/Ekam/Libra-TTS" target="_blank" rel="noopener">Libra-TTS model</a>. Generation availability and waiting time depend on the public demo service. This page does not ask for an API key. Text is processed by the external voice service, not solely on this website.</p>
+<div class="toolbar"><span class="pill">Urdu + English · Free · No API key</span><span class="hint">Listen and download your audio</span></div>
+<div class="studio">
+<div class="field"><label for="ttsText">Enter or paste your text</label><textarea id="ttsText" maxlength="5000" placeholder="Type or paste Urdu or English text here..."></textarea><div class="hint"><span id="charCount">0</span> / 5000 characters</div></div>
+<div class="controls">
+<div class="field"><label for="ttsLang">Language</label><select id="ttsLang"><option value="en">English</option><option value="ur">Urdu</option></select></div>
+<div class="field"><label for="ttsVoice">Voice</label><select id="ttsVoice"><option value="nina">Nina — warm female</option><option value="sofia">Sofia — gentle female</option><option value="aliya">Aliya — rich female</option><option value="maya">Maya — cozy female</option><option value="omar">Omar — deep male</option><option value="jon">Jon — clear male</option><option value="bob">Bob — storyteller</option><option value="sam">Sam — male</option></select></div>
+<div class="field"><label for="ttsStyle">Speaking style</label><select id="ttsStyle"><option value="warm">Warm / natural</option><option value="documentary">Documentary</option><option value="cheerful">Cheerful</option><option value="calm">Calm</option><option value="serious">Serious</option><option value="dramatic">Dramatic</option><option value="whispering">Whispering</option><option value="tender">Tender</option></select></div>
+</div>
+<div class="field"><label for="ttsPace">Speaking speed</label><select id="ttsPace"><option value="normal">Normal</option><option value="slow">Slow</option><option value="fast">Fast</option></select></div>
+<div class="actions"><button class="primary" id="ttsGenerate" type="button">Generate speech</button><button class="secondary" id="ttsClear" type="button">Clear text</button></div>
+<div class="meter" id="ttsMeter"><i></i></div><div class="status" id="ttsStatus" role="status" aria-live="polite">Enter some text to get started.</div>
+<div class="result" id="ttsResult"><strong>Your audio is ready</strong><audio id="ttsAudio" controls preload="none"></audio><a class="secondary" id="ttsDownload" href="#" download="mka-speech.wav">Download audio</a></div>
+<p class="hint">Your text is sent to the free Hugging Face voice server for speech generation. Busy periods may cause a queue.</p>
+</div>
 </section>
 </main>
 <footer><a href="/Tools/">All tools</a><a href="/">Home</a><a href="/privacy-policy/">Privacy</a></footer>
-</div><script src="/lang.js" defer></script></body></html>
+</div><script src="/lang.js" defer></script><script type="module" src="/assets/tools/text-to-speech.js?v=1"></script></body></html>

@@ -22,17 +22,31 @@
 .note{margin:16px 2px 0;color:#607086;font-size:.9rem}.note a{color:#087d70}
 footer{padding:28px 0 40px;color:#64748b;font-size:.9rem}footer a{color:inherit;margin-left:16px}
 @media(max-width:640px){.frame{height:1050px}.hero{padding-top:14px}.panel{padding:10px;border-radius:16px}}
+
+.studio{display:grid;gap:18px}.field{display:grid;gap:7px}.field label{font-weight:750}.field textarea,.field select{width:100%;border:1px solid #cbd7e5;border-radius:12px;padding:13px 14px;background:#fff;color:#142235;font:inherit}.field textarea{min-height:180px;resize:vertical;line-height:1.7}.field textarea:focus,.field select:focus{outline:3px solid #0c887822;border-color:#0c8878}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.primary,.secondary{border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer}.primary{background:#087d70;color:#fff}.primary:disabled{opacity:.55;cursor:wait}.secondary{background:#e8eef5;color:#26384d;text-decoration:none}.status{min-height:28px;color:#52647a;font-size:.94rem}.status.error{color:#b42318}.result{display:none;border:1px solid #cfe4df;border-radius:16px;padding:15px;background:#f4fbf9}.result.show{display:grid;gap:12px}.result audio{width:100%}.hint{font-size:.88rem;color:#64748b}.meter{height:5px;background:#e6edf3;border-radius:9px;overflow:hidden;display:none}.meter.show{display:block}.meter i{display:block;width:35%;height:100%;background:#0c8878;animation:ttsload 1.2s ease-in-out infinite alternate}@keyframes ttsload{from{transform:translateX(-30%)}to{transform:translateX(210%)}}@media(max-width:650px){.controls{grid-template-columns:1fr}.actions>*{flex:1}.primary,.secondary{text-align:center}}
 </style>
 </head>
 <body><div class="wrap">
 <header class="top"><a class="brand" href="/ur/">منصور خان اکیڈمی</a><a class="lang" href="/Tools/text-to-speech/" hreflang="en">English</a></header>
 <main>
 <section class="hero"><div class="eyebrow">مفت نیورل وائس اسٹوڈیو</div><h1>قدرتی AI ٹیکسٹ ٹو وائس</h1><p>اپنا متن نیورل AI آواز میں تبدیل کریں۔ وائس انجن اردو اور انگریزی سمیت متعدد زبانوں، مختلف آوازوں اور بولنے کے تاثراتی انداز کو سپورٹ کرتا ہے۔</p></section>
+
 <section class="panel">
-<div class="toolbar"><span class="pill">اردو + English · API Key کی ضرورت نہیں</span><a class="external" href="https://ekam-libra-tts.hf.space/" target="_blank" rel="noopener">وائس اسٹوڈیو الگ ٹیب میں کھولیں ↗</a></div>
-<iframe class="frame" src="https://ekam-libra-tts.hf.space/" title="Libra AI ٹیکسٹ ٹو وائس اسٹوڈیو" loading="lazy" allow="autoplay; clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<p class="note">یہ وائس انجن Hugging Face پر ہوسٹ ہے اور اوپن سورس <a href="https://huggingface.co/Ekam/Libra-TTS" target="_blank" rel="noopener">Libra-TTS ماڈل</a> استعمال کرتا ہے۔ مفت ڈیمو کی دستیابی اور انتظار کا وقت بیرونی سروس پر منحصر ہے۔ اس ٹول میں API Key درکار نہیں۔ آپ کا متن اس بیرونی وائس سروس کو بھیجا جاتا ہے، صرف اس ویب سائٹ کے اندر پراسیس نہیں ہوتا۔</p>
+<div class="toolbar"><span class="pill">اردو + English · مفت · API Key نہیں</span><span class="hint">آڈیو سنیں اور ڈاؤن لوڈ کریں</span></div>
+<div class="studio">
+<div class="field"><label for="ttsText">اپنا متن لکھیں یا پیسٹ کریں</label><textarea id="ttsText" maxlength="5000" placeholder="یہاں اردو یا انگریزی متن لکھیں..."></textarea><div class="hint"><span id="charCount">0</span> / 5000 حروف</div></div>
+<div class="controls">
+<div class="field"><label for="ttsLang">زبان</label><select id="ttsLang"><option value="ur">اردو</option><option value="en">English</option></select></div>
+<div class="field"><label for="ttsVoice">آواز</label><select id="ttsVoice"><option value="nina">Nina — نرم نسوانی</option><option value="sofia">Sofia — ہلکی نسوانی</option><option value="aliya">Aliya — بھرپور نسوانی</option><option value="maya">Maya — نرم نسوانی</option><option value="omar">Omar — گہری مردانہ</option><option value="jon">Jon — واضح مردانہ</option><option value="bob">Bob — کہانی سنانے کا انداز</option><option value="sam">Sam — مردانہ</option></select></div>
+<div class="field"><label for="ttsStyle">بولنے کا انداز</label><select id="ttsStyle"><option value="warm">قدرتی / نرم</option><option value="documentary">ڈاکیومنٹری</option><option value="cheerful">خوشگوار</option><option value="calm">پرسکون</option><option value="serious">سنجیدہ</option><option value="dramatic">ڈرامائی</option><option value="whispering">سرگوشی</option><option value="tender">شفقت بھرا</option></select></div>
+</div>
+<div class="field"><label for="ttsPace">رفتار</label><select id="ttsPace"><option value="normal">معمول</option><option value="slow">آہستہ</option><option value="fast">تیز</option></select></div>
+<div class="actions"><button class="primary" id="ttsGenerate" type="button">آواز بنائیں</button><button class="secondary" id="ttsClear" type="button">متن صاف کریں</button></div>
+<div class="meter" id="ttsMeter"><i></i></div><div class="status" id="ttsStatus" role="status" aria-live="polite">متن درج کریں اور آواز بنائیں۔</div>
+<div class="result" id="ttsResult"><strong>آپ کی آڈیو تیار ہے</strong><audio id="ttsAudio" controls preload="none"></audio><a class="secondary" id="ttsDownload" href="#" download="mka-speech.wav">آڈیو ڈاؤن لوڈ کریں</a></div>
+<p class="hint">آپ کا متن آواز بنانے کے لیے مفت Hugging Face سرور کو بھیجا جاتا ہے۔ مصروف اوقات میں قطار کی وجہ سے انتظار ہو سکتا ہے۔</p>
+</div>
 </section>
 </main>
 <footer><a href="/ur/Tools/">تمام ٹولز</a><a href="/ur/">ہوم</a><a href="/ur/privacy-policy/">پرائیویسی</a></footer>
-</div><script src="/lang.js" defer></script></body></html>
+</div><script src="/lang.js" defer></script><script type="module" src="/assets/tools/text-to-speech.js?v=1"></script></body></html>
