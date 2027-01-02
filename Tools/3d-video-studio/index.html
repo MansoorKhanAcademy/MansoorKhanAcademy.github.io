@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MKA 3D Video Studio | Create 3D Videos in Your Browser</title>
+<meta name="description" content="Create animated 3D scenes and record short videos directly in your browser. No AI, account, upload or video-generation server required.">
+<meta name="author" content="Mansoor Khan">
+<link rel="canonical" href="https://mansoorkhanacademy.github.io/Tools/3d-video-studio/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MKA 3D Video Studio">
+<meta property="og:description" content="Build and record animated 3D scenes in your browser. No AI or account required.">
+<meta property="og:url" content="https://mansoorkhanacademy.github.io/Tools/3d-video-studio/">
+<style>
+:root{color-scheme:dark;--bg:#090d19;--panel:#111a2b;--line:#25344d;--text:#f2f6ff;--muted:#a5b3ca;--accent:#7c8cff;--cyan:#42d9d0;--good:#65d6a3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 480px at 15% -10%,#25345b 0,transparent 65%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(1120px,100%);margin:auto;padding:clamp(14px,3vw,30px) 14px 56px}
+.hero{text-align:center;margin:4px auto 22px;max-width:760px}.eyebrow{color:var(--cyan);font-weight:750;letter-spacing:.13em;text-transform:uppercase;font-size:.72rem}
+h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.1;margin:8px 0}.hero p{color:var(--muted);margin:8px auto;max-width:680px}
+.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:16px;align-items:start}
+.panel{background:linear-gradient(145deg,#152139,#101827);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 20px 55px #0004}
+.preview{position:relative;overflow:hidden;padding:0;background:#070b13}.stage{aspect-ratio:16/9;min-height:220px;width:100%;display:block;background:linear-gradient(#152c48,#080d19)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.stage-label{position:absolute;left:12px;top:12px;background:#07101dcc;border:1px solid #ffffff24;padding:5px 9px;border-radius:99px;font-size:.72rem;color:#dce9ff;pointer-events:none}
+.preview-foot{padding:11px 14px;color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h2{font-size:1.05rem;margin:0 0 12px}label{display:block;font-weight:650;font-size:.85rem;margin:13px 0 6px}
+textarea,select,input{width:100%;background:#0b1322;color:var(--text);border:1px solid #30405c;border-radius:11px;padding:11px 12px;font:inherit;min-width:0}
+textarea{min-height:112px;resize:vertical}textarea:focus,select:focus,input:focus{outline:2px solid #7788ff66;border-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint,.muted{color:var(--muted);font-size:.79rem}.hint{margin:6px 0 0}
+button,.download{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:0;border-radius:11px;padding:11px 14px;background:linear-gradient(120deg,#7182ff,#36bfc5);color:#07101e;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;min-height:44px}
+button.secondary{background:#1b2940;border:1px solid #344763;color:var(--text)}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.actions button:first-child{grid-column:1/-1}
+.status{min-height:24px;color:var(--muted);font-size:.82rem;margin:10px 0 0}.progress{height:7px;border-radius:99px;background:#26334a;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--cyan));transition:width .2s}
+.output{margin-top:12px;display:none;gap:8px;align-items:center;flex-wrap:wrap}.output.show{display:flex}.output a{color:var(--cyan);font-weight:700}
+.note{margin:16px 0 0;border:1px solid #3b4053;background:#111827;border-radius:14px;padding:13px;color:#c5d0e2;font-size:.82rem}.note strong{color:#fff}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:22px}a{color:#9bb5ff}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{padding:13px}.stage{min-height:190px}.hero{margin-bottom:16px}}
+@media(max-width:380px){.grid2{grid-template-columns:1fr}.actions{grid-template-columns:1fr}.actions button:first-child{grid-column:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div class="eyebrow">Mansoor Khan Academy · Browser-based 3D</div>
+<h1>3D Video Studio</h1>
+<p>Write a scene idea, build a small animated 3D world and record it as a video — right on your device. No AI, account or video server.</p>
+</section>
+<div class="layout">
+<section class="panel preview">
+<div class="stage" id="stage"><div class="stage-label">LIVE 3D PREVIEW</div></div>
+<div class="preview-foot"><span id="engineState">Starting 3D engine…</span><span>16:9 · real-time preview</span></div>
+</section>
+<section class="panel">
+<h2>Create your scene</h2>
+<label for="prompt">Describe what should happen</label>
+<textarea id="prompt" maxlength="500" placeholder="Example: A person walks along a rainy city street at night while a car passes.">A person walks along a city street at sunset.</textarea>
+<p class="hint">English or Urdu instructions can be used. The first prototype recognizes common scene words and combines them with its built-in 3D objects.</p>
+<div class="grid2">
+<div><label for="scene">Scene type</label><select id="scene"><option value="city">City street</option><option value="forest">Forest and river</option><option value="coast">Coastline</option><option value="space">Space scene</option></select></div>
+<div><label for="duration">Video duration</label><select id="duration"><option value="8">8 seconds</option><option value="12" selected>12 seconds</option><option value="20">20 seconds</option></select></div>
+</div>
+<div class="grid2">
+<div><label for="quality">Render quality</label><select id="quality"><option value="low">Mobile / Fast</option><option value="medium" selected>Balanced</option><option value="high">High</option></select></div>
+<div><label for="motion">Camera movement</label><select id="motion"><option value="follow">Smooth follow</option><option value="orbit">Slow orbit</option><option value="static">Static camera</option></select></div>
+</div>
+<div class="actions">
+<button id="build" type="button" disabled>Build / Update 3D Scene</button>
+<button id="record" type="button" disabled>● Record Video</button>
+<button id="stop" class="secondary" type="button" disabled>Stop recording</button>
+</div>
+<div class="status" id="status" role="status" aria-live="polite">Loading the 3D engine…</div>
+<div class="progress"><i id="bar"></i></div>
+<div class="output" id="output"><a id="download" class="download" download="mka-3d-scene.webm">Download video</a><span class="muted" id="formatInfo">WebM video</span></div>
+</section>
+</div>
+<div class="note"><strong>What this prototype can and cannot do:</strong> It creates procedural 3D scenery, simple animated objects, lighting, weather effects and camera movement. It is not a text-to-photorealistic AI generator: it does not invent detailed human faces or arbitrary realistic assets from any sentence. Video is rendered in your browser and saved as WebM when supported. Performance depends on your phone or computer.</div>
+<footer><a href="/Tools/">← Back to all tools</a> · Your scene and recording stay on your device.</footer>
+</main>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+const $=id=>document.getElementById(id);
+const stage=$('stage'),status=$('status'),bar=$('bar'),buildBtn=$('build'),recordBtn=$('record'),stopBtn=$('stop');
+let renderer,scene,camera,clock,actors=[],rain,car,person,raf=0,recording=null,recorded=[],recordStart=0,recordDuration=0,activeStream=null;
+const setStatus=t=>status.textContent=t;
+function seeded(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function mat(color,rough=.85,metal=0){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal})}
+function box(parent,w,h,d,material,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);parent.add(o);return o}
+function sphere(parent,r,material,x,y,z){const o=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),material);o.position.set(x,y,z);parent.add(o);return o}
+function cylinder(parent,a,b,h,material,x,y,z){const o=new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,12),material);o.position.set(x,y,z);parent.add(o);return o}
+function makePerson(){
+ const g=new THREE.Group(),skin=mat('#c88e68'),shirt=mat('#315d9a'),pants=mat('#202b40'),dark=mat('#182033');
+ sphere(g,.23,skin,0,1.55,0);box(g,.42,.62,.24,shirt,0,1.02,0);
+ const head=sphere(g,.19,skin,0,1.56,0);sphere(g,.195,dark,0,1.69,0);
+ const limbs=[];
+ for(const x of [-.13,.13]){const leg=box(g,.15,.55,.16,pants,x,.42,0);limbs.push(leg);const arm=box(g,.12,.48,.13,skin,x*2,1.04,0);limbs.push(arm)}
+ g.position.set(0,0,2.1);g.userData.limbs=limbs;return g;
+}
+function init(){
+ try{
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(stage.clientWidth,stage.clientHeight,false);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+  renderer.domElement.setAttribute('aria-label','Animated 3D scene preview');stage.appendChild(renderer.domElement);
+  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(52,stage.clientWidth/stage.clientHeight,.1,160);clock=new THREE.Clock();
+  scene.add(new THREE.HemisphereLight(0xc9ddff,0x344052,2.0));
+  const sun=new THREE.DirectionalLight(0xffdfb0,3.1);sun.position.set(-8,14,5);scene.add(sun);
+  buildScene();window.addEventListener('resize',resize);animate();$('engineState').textContent='3D engine ready';buildBtn.disabled=false;recordBtn.disabled=false;setStatus('Ready. Edit the description and build your scene.');
+ }catch(e){$('engineState').textContent='WebGL unavailable';setStatus('This browser or device could not start WebGL. Try a newer browser or a device with graphics acceleration.');console.error(e)}
+}
+function clearScene(){for(const o of actors){scene.remove(o);o.traverse?.(n=>{if(n.geometry)n.geometry.dispose()})}actors=[];person=null;car=null;rain=null}
+function buildScene(){
+ clearScene();const prompt=$('prompt').value.toLowerCase(),type=$('scene').value;
+ const isRain=/rain|بارش|بارش|بارش میں/.test(prompt),night=/night|dark|رات|اندھیرا/.test(prompt),sunset=/sunset|evening|شام|غروب/.test(prompt),wantsPerson=/person|man|woman|walk|walking|شخص|آدمی|عورت|چل/.test(prompt),wantsCar=/car|vehicle|گاڑی|کار/.test(prompt);
+ const sky=night?0x101a35:sunset?0x9d624e:type==='space'?0x080d25:type==='coast'?0x8bb8d2:type==='forest'?0x8aab8a:0x718ca8;
+ scene.background=new THREE.Color(sky);scene.fog=new THREE.Fog(sky,18,75);
+ const ground=mat(type==='forest'?'#385b3d':type==='coast'?'#b8a477':type==='space'?'#10182c':'#333b49');
+ box(scene,100,.3,100,ground,0,-.25,0);
+ if(type==='city'){
+  box(scene,9,.08,70,mat('#202733'),0,-.05,0);
+  for(let z=-27;z<34;z+=6){box(scene,.12,.025,1.1,mat('#e9d79b'),0,.01,z)}
+  for(let side of [-1,1])for(let i=0;i<8;i++){let z=-26+i*7,w=3+seeded(i+side*4)*2,h=5+seeded(i+20+side)*13,x=side*(7+seeded(i+5)*2);let b=new THREE.Group();box(b,w,h,5,mat(['#657184','#7c6b66','#4e6073','#8a7d70'][i%4]),0,h/2,0);for(let yy=1.3;yy<h-.7;yy+=1.8)for(let xx=-w/2+.5;xx<w/2-.3;xx+=.85)box(b,.35,.48,.035,mat(night?'#ffd27a':'#9dc7d8'),xx,yy,2.52);b.position.set(x,0,z);scene.add(b);actors.push(b)}
+  for(let z=-20;z<25;z+=10)for(let side of [-1,1]){let l=new THREE.Group();cylinder(l,.045,.06,4,mat('#303b4d'),0,2,0);sphere(l,.22,mat(night?'#ffe4a1':'#dce8ee'),0,4,0);l.position.set(side*5,0,z);scene.add(l);actors.push(l)}
+ }else if(type==='forest'){
+  const trunk=mat('#5b3e2b'),leaves=mat('#2e714d');for(let i=0;i<55;i++){let x=(seeded(i+2)-.5)*42,z=(seeded(i+90)-.5)*55;if(Math.abs(x)<3)continue;let h=3+seeded(i+12)*4;let t=new THREE.Group();cylinder(t,.18,.25,h*.55,trunk,0,h*.27,0);const crown=new THREE.Mesh(new THREE.ConeGeometry(1.5+seeded(i)*.8,h*.7,7),leaves);crown.position.y=h*.85;t.add(crown);t.position.set(x,0,z);scene.add(t);actors.push(t)}
+  const river=box(scene,4,.06,70,mat('#3c9bb2',.25,.2),0,.02,-2);river.rotation.y=.1;
+ }else if(type==='coast'){
+  box(scene,100,.08,100,mat('#c6ad82'),0,-.08,0);let sea=box(scene,30,.05,100,mat('#267b9d',.25,.25),-18,.02,0);sea.position.x=-17;
+  for(let i=0;i<18;i++){let rock=sphere(scene,.35+seeded(i)*.5,mat('#7b7b72'),(seeded(i+8)-.5)*10,0,(seeded(i+40)-.5)*30);actors.push(rock)}
+ }else if(type==='space'){
+  scene.background=new THREE.Color('#050819');scene.fog=null;const planet=sphere(scene,5,mat('#5c75a9',.45,.3),0,5,-22);actors.push(planet);for(let i=0;i<170;i++){const star=sphere(scene,.035,mat('#ffffff',.2), (seeded(i)-.5)*60,seeded(i+30)*28-3,-10-seeded(i+50)*45);actors.push(star)}
+ }
+ if(wantsPerson||type==='city'){person=makePerson();scene.add(person);actors.push(person)}
+ if(wantsCar&&type==='city'){car=new THREE.Group();box(car,2.1,.65,3.8,mat('#b33e49',.35,.25),0,.75,0);box(car,1.6,.55,1.7,mat('#9ec6d8',.2,.2),0,1.28,-.1);for(let x of [-.9,.9])for(let z of [-1.15,1.15])cylinder(car,.32,.32,.2,mat('#11151d'),.0,.4,0).rotation.z=Math.PI/2, sphere(car,.08,mat('#eee4c7'),x, .75, z);car.position.set(0,0,-7);scene.add(car);actors.push(car)}
+ if(isRain){const n=type==='space'?0:650,geo=new THREE.BufferGeometry(),positions=new Float32Array(n*3);for(let i=0;i<n;i++){positions[i*3]=(seeded(i)-.5)*35;positions[i*3+1]=seeded(i+2)*18;positions[i*3+2]=(seeded(i+5)-.5)*45}geo.setAttribute('position',new THREE.BufferAttribute(positions,3));rain=new THREE.Points(geo,new THREE.PointsMaterial({color:0xb7d9ef,size:.055,transparent:true,opacity:.72}));scene.add(rain);actors.push(rain)}
+ const cam=$('motion').value;camera.position.set(cam==='static'?0:7,6,cam==='orbit'?12:14);camera.lookAt(0,2,-3);
+ setStatus('Scene built. Press Record Video to capture the animation.');
+}
+function resize(){if(!renderer)return;const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();const mode=$('motion').value;
+ if(person){person.position.z=2.1+Math.sin(t*1.3)*.45;person.position.x=Math.sin(t*.55)*.7;person.rotation.y=Math.sin(t*.7)*.15;person.userData.limbs.forEach((l,i)=>{l.rotation.x=Math.sin(t*5+(i%2)*Math.PI)*.42})}
+ if(car)car.position.z=-7+((t*3)%24);
+ if(rain){const p=rain.geometry.attributes.position;for(let i=0;i<p.count;i++){let y=p.getY(i)-.23;if(y<0)y=17;p.setY(i,y)}p.needsUpdate=true}
+ if(mode==='orbit'){camera.position.x=Math.sin(t*.13)*9;camera.position.z=12+Math.cos(t*.13)*4;camera.lookAt(0,2,-3)}
+ else if(mode==='follow'){camera.position.x=Math.sin(t*.16)*2;camera.position.y=5.8+Math.sin(t*.3)*.25;camera.lookAt(0,1.8,-3)}
+ renderer.render(scene,camera);
+ if(recording&&recordDuration){const elapsed=(performance.now()-recordStart)/1000;bar.style.width=Math.min(100,elapsed/recordDuration*100)+'%';if(elapsed>=recordDuration)stopRecording()}
+}
+function supportedMime(){return ['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x))||''}
+function startRecording(){
+ if(!renderer||!window.MediaRecorder){setStatus('Video recording is not supported in this browser. Try Chrome or another modern browser.');return}
+ const q=$('quality').value,scale=q==='high'?1:q==='medium'?.8:.55,w=Math.max(480,Math.round(960*scale)),h=Math.round(w*9/16);
+ const old=renderer.getSize(new THREE.Vector2());renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+ const stream=renderer.domElement.captureStream(q==='high'?30:24),mime=supportedMime();if(!mime){setStatus('This browser does not support WebM recording.');renderer.setSize(old.x,old.y,false);return}
+ try{recorded=[];recording=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:q==='high'?6500000:q==='medium'?3500000:1800000});activeStream=stream;recording.ondataavailable=e=>{if(e.data&&e.data.size)recorded.push(e.data)};recording.onerror=()=>{setStatus('Recording failed. Try a lower quality setting.');finishRecording()};recording.onstop=()=>{const blob=new Blob(recorded,{type:mime});const url=URL.createObjectURL(blob);const link=$('download');if(link.dataset.url)URL.revokeObjectURL(link.dataset.url);link.href=url;link.dataset.url=url;link.download='mka-3d-scene.webm';$('formatInfo').textContent='WebM · '+(blob.size/1024/1024).toFixed(1)+' MB';$('output').classList.add('show');finishRecording();setStatus('Video is ready. Download it below.')};recordDuration=Number($('duration').value);recordStart=performance.now();recording.start(500);recordBtn.disabled=true;stopBtn.disabled=false;buildBtn.disabled=true;setStatus('Recording your 3D scene…');}
+ catch(e){finishRecording();setStatus('Could not start recording: '+e.message)}
+}
+function finishRecording(){if(activeStream){activeStream.getTracks().forEach(t=>t.stop());activeStream=null}recording=null;recordDuration=0;recordBtn.disabled=false;stopBtn.disabled=true;buildBtn.disabled=false}
+function stopRecording(){if(recording&&recording.state!=='inactive'){recording.stop()} }
+buildBtn.addEventListener('click',()=>{if(recording)return;buildScene()});recordBtn.addEventListener('click',startRecording);stopBtn.addEventListener('click',stopRecording);
+$('scene').addEventListener('change',()=>{if(!recording)buildScene()});$('motion').addEventListener('change',()=>{if(!recording)buildScene()});
+init();
+</script>
+</body>
+</html>
