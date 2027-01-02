@@ -1,214 +1,914 @@
-<!DOCTYPE html>
-<html lang="ur" dir="rtl" translate="no" class="notranslate">
+<!doctype html>
+<html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ویڈیو اور آڈیو سے متن: اردو، پشتو سمیت 30 سے زائد زبانیں | منصور خان اکیڈمی</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ویڈیو اور آڈیو سے متن | آف لائن اردو ٹرانسکرپشن | Mansoor Khan Academy</title>
 <style>
-:root{--bg:#f4f5fb;--bg2:#e6e8f7;--card:#ffffffcc;--text:#16182a;--mute:#6b6f8a;--line:#d9dcf0;--acc:#6c5ce7;--acc2:#00b8d9;--ok:#12a36b;--err:#d6336c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0d1a;--bg2:#171a35;--card:#14172bcc;--text:#eef0ff;--mute:#9a9fc4;--line:#2a2e52;--acc:#8b7bff;--acc2:#2fd4f2;--ok:#3ddc97;--err:#ff6b9a}}
-:root[data-theme="dark"]{--bg:#0b0d1a;--bg2:#171a35;--card:#14172bcc;--text:#eef0ff;--mute:#9a9fc4;--line:#2a2e52;--acc:#8b7bff;--acc2:#2fd4f2;--ok:#3ddc97;--err:#ff6b9a}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:radial-gradient(900px 500px at 10% -10%,var(--bg2),transparent),radial-gradient(800px 500px at 100% 110%,var(--bg2),transparent),var(--bg);padding:24px 16px;display:flex;justify-content:center}
-.wrap{width:100%;max-width:760px}
-header{text-align:center;margin-bottom:20px}
-.logo{width:56px;height:56px;border-radius:18px;margin:0 auto 12px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 10px 30px -8px var(--acc)}
-h1{margin:0;font-size:1.7rem;letter-spacing:-.02em}
-header p{margin:6px 0 0;color:var(--mute);font-size:.95rem}
-.card{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 50px -25px #0006;margin-bottom:16px}
-.drop{border:2px dashed var(--line);border-radius:16px;padding:30px 16px;text-align:center;cursor:pointer;transition:.2s}
-.drop:hover,.drop.over{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
-.drop b{display:block;margin-top:6px}.drop span{color:var(--mute);font-size:.85rem}.drop .ic{font-size:32px}
-.file{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:14px}
-.file .n{flex:1;min-width:0}.file .n div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.file small{color:var(--mute)}
-.x{border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer}
-.grid{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:14px}
-label.l{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 6px}
-select{width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:.92rem}
-.chk{display:flex;gap:8px;align-items:center;font-size:.88rem;color:var(--mute);margin-top:12px}
-.btns{display:flex;gap:10px;margin-top:16px}
-button.b{flex:1;padding:14px;border:0;border-radius:14px;font:inherit;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 12px 28px -12px var(--acc);transition:.15s}
-button.b:hover{transform:translateY(-1px)}button.b:disabled{opacity:.45;cursor:not-allowed;transform:none}
-button.g{background:none;border:1px solid var(--line);color:var(--text);box-shadow:none}
-.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:16px 0 6px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
-.st{display:flex;justify-content:space-between;color:var(--mute);font-size:.82rem}
-.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--err);margin-right:6px;animation:p 1s infinite}
-@keyframes p{50%{opacity:.25}}
-#out{min-height:220px;max-height:55vh;overflow:auto;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);line-height:1.9;font-size:1.05rem;outline:none}
-#out p{margin:0 0 8px}#out .t{font-size:.72rem;color:var(--acc);font-variant-numeric:tabular-nums;margin-inline-end:8px;direction:ltr;display:inline-block}
-#out .i{color:var(--mute)}
-.empty{color:var(--mute);text-align:center;padding:50px 0;font-size:.92rem}
-.msg{font-size:.85rem;margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);color:var(--mute)}
-.msg.err{color:var(--err);border-color:var(--err)}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row button{flex:1;min-width:100px;padding:10px;font-size:.88rem}
-video,audio{display:none}
-[hidden]{display:none!important}
+:root {
+  --bg: #f6f6f4; --surface: #ffffff; --text: #1c1c1a; --muted: #6b6b66; --faint: #a3a39d; --line: #e4e3df;
+  --accent: #2f6fde; --live: #c23b2b; --hl: #fff1b8;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #151514; --surface: #1e1e1c; --text: #ececea; --muted: #a3a39d; --faint: #6b6b66; --line: #2e2e2b;
+          --accent: #6b9cf0; --live: #e06a5b; --hl: #4a4220; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 20px; font-weight: 600; margin: 0 0 2px; }
+a { color: var(--accent); }
+.sub { color: var(--muted); font-size: 13px; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 12px; }
+button, select, label.file { max-width: 100%; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; }
+button, label.file { cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.on { background: var(--live); border-color: var(--live); color: #fff; }
+button:disabled, select:disabled { opacity: .5; cursor: default; }
+label.file input { display: none; }
+#status { color: var(--muted); font-size: 13px; min-height: 20px; margin: 8px 0; }
+#lid { color: var(--muted); font-size: 12px; margin: -4px 0 8px; font-variant-numeric: tabular-nums; }
+#player { width: 100%; margin: 8px 0; display: none; max-height: 360px; border-radius: 8px; }
+#dl { position: sticky; top: 0; z-index: 5; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; font-size: 14px; }
+#out { unicode-bidi: plaintext; text-align: start; /* Persian lines right-to-left, each line by its own text */ background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-height: 200px;
+       max-height: 60vh; overflow-y: auto; font-size: 17px; line-height: 1.6; white-space: pre-wrap; }
+.tail { color: var(--muted); }
+.w.click { cursor: pointer; border-radius: 3px; }
+.w.now { background: var(--hl); }
+.empty { color: var(--faint); font-size: 15px; }
+progress { width: 160px; height: 8px; vertical-align: middle; }
 </style>
-
-<meta name="description" content="ویڈیو یا آڈیو فائل سے اردو، پشتو اور 30 سے زائد زبانوں میں تقریر کو متن میں تبدیل کریں۔">
-
-<meta name="author" content="Mansoor Khan">
-<link rel="canonical" href="https://mansoorkhanacademy.github.io/ur/Tools/Video-%26-Audio-to-Text/">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Mansoor Khan Academy">
-<meta property="og:title" content="ویڈیو اور آڈیو سے متن: اردو، پشتو اور 30+ زبانوں میں مفت ٹرانسکرپشن"><meta property="og:description" content="اردو اور پشتو سمیت 30+ زبانوں میں مفت ویڈیو اور آڈیو ٹرانسکرپشن۔ MP4، MP3، WAV یا M4A فائل ڈالیں، قابلِ ترمیم متن حاصل کریں اور TXT یا SRT سب ٹائٹلز ڈاؤن لوڈ کریں۔">
-<meta property="og:url" content="https://mansoorkhanacademy.github.io/Tools/Video-%26-Audio-to-Text/"><meta property="og:image" content="https://mansoorkhanacademy.github.io/tools-og.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ویڈیو اور آڈیو سے متن: اردو، پشتو اور 30+ زبانوں میں مفت ٹرانسکرپشن">
-<meta name="twitter:description" content="اردو اور پشتو سمیت 30+ زبانوں میں مفت ویڈیو اور آڈیو ٹرانسکرپشن۔ MP4، MP3، WAV یا M4A فائل ڈالیں، قابلِ ترمیم متن حاصل کریں اور TXT یا SRT سب ٹائٹلز ڈاؤن لوڈ کریں۔"><meta name="twitter:image" content="https://mansoorkhanacademy.github.io/tools-og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Video & Audio to Text", "url": "https://mansoorkhanacademy.github.io/Tools/Video-%26-Audio-to-Text/", "description": "Free video and audio transcription in 30+ languages including Urdu and Pashto. Drop in an MP4, MP3, WAV or M4A file, get editable text and download TXT or SRT subtitles.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Mansoor Khan"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "کون سی زبانیں سپورٹ ہوتی ہیں؟", "acceptedAnswer": {"@type": "Answer", "text": "اردو اور پشتو سمیت 30 سے زائد زبانیں دستیاب ہیں۔ اصل فہرست آپ کے براؤزر کے اسپیچ انجن پر منحصر ہے۔"}}, {"@type": "Question", "name": "کون سا براؤزر بہتر کام کرتا ہے؟", "acceptedAnswer": {"@type": "Answer", "text": "ڈیسک ٹاپ یا اینڈرائیڈ پر Chrome یا Edge بہترین نتائج دیتے ہیں، کیونکہ یہ ٹول آپ کے براؤزر کا اسپیچ انجن استعمال کرتا ہے۔"}}, {"@type": "Question", "name": "کیا سب ٹائٹلز ڈاؤن لوڈ کرسکتا ہوں؟", "acceptedAnswer": {"@type": "Answer", "text": "جی ہاں۔ آپ متن کاپی کرسکتے ہیں یا اسے .txt فائل یا .srt سب ٹائٹل فائل کے طور پر ڈاؤن لوڈ کرسکتے ہیں۔"}}, {"@type": "Question", "name": "کیا تیار کردہ متن میں ترمیم کرسکتا ہوں؟", "acceptedAnswer": {"@type": "Answer", "text": "جی ہاں۔ متن ایک قابلِ ترمیم خانے میں ظاہر ہوتا ہے، جہاں آپ کاپی یا ڈاؤن لوڈ سے پہلے غلطیاں درست کرسکتے ہیں۔"}}, {"@type": "Question", "name": "کیا میری فائل اپ لوڈ ہوتی ہے؟", "acceptedAnswer": {"@type": "Answer", "text": "فائل آپ کے ڈیوائس پر پروسیس ہوتی ہے۔ شناخت براؤزر کے اسپیچ انجن میں چلتی ہے، اور سپورٹ ہونے پر ڈیوائس پر ہی ہوتی ہے۔"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mansoorkhanacademy.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://mansoorkhanacademy.github.io/Tools/"}, {"@type": "ListItem", "position": 3, "name": "Video & Audio to Text", "item": "https://mansoorkhanacademy.github.io/Tools/Video-%26-Audio-to-Text/"}]}]}</script>
-<style id="mka-seo">.mka-seo{max-width:860px;margin:30px auto 40px;padding:0 18px;font:15px/1.6 system-ui,sans-serif;color:inherit}.mka-seo h2{font-size:1.2rem;margin:22px 0 8px}.mka-seo details{border:1px solid rgba(128,128,160,.35);border-radius:12px;padding:10px 14px;margin:8px 0}.mka-seo summary{cursor:pointer;font-weight:700}.mka-seo p{margin:8px 0;opacity:.85}.mka-seo a{color:inherit;font-weight:600}</style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>body{direction:rtl;font-family:'Noto Sans Arabic',system-ui,sans-serif} .crumb{text-align:right} .answer{border-left:1px solid var(--line);border-right:4px solid var(--v)} .pg .hero{text-align:right} .pg ol,.pg ul{padding-right:1.3em;padding-left:0} </style>
-<link rel="alternate" hreflang="ur" href="https://mansoorkhanacademy.github.io/ur/Tools/Video-%26-Audio-to-Text/">
-<link rel="alternate" hreflang="en" href="https://mansoorkhanacademy.github.io/Tools/Video-%26-Audio-to-Text/">
-<link rel="alternate" hreflang="x-default" href="https://mansoorkhanacademy.github.io/Tools/Video-%26-Audio-to-Text/">
-</head>
+<style>
+ :root{--bg:#f4f5fb;--surface:#fff;--text:#17192b;--muted:#6b708a;--line:#dce0ef;--accent:#6c5ce7;--live:#d64a70}
+ @media(prefers-color-scheme:dark){:root{--bg:#0b0d1a;--surface:#15182a;--text:#eef0ff;--muted:#9a9fc4;--line:#2a2e52;--accent:#8b7bff}}
+ body{margin:0;background:radial-gradient(900px 500px at 10% -10%,#e6e8f7,transparent),var(--bg);color:var(--text);font-family:system-ui,'Noto Sans Arabic',sans-serif}
+ main{width:min(100%,780px);margin:0 auto;padding:clamp(14px,3vw,26px) 14px 48px}
+ h1{font-size:clamp(1.35rem,4vw,1.8rem);font-weight:800;margin:0 0 7px;text-align:center}
+ .sub{text-align:center;color:var(--muted);font-size:.92rem;margin:0 auto 20px;max-width:680px}
+ .bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 12px 38px -25px #0008}
+ button,select,label.file{width:100%;min-width:0;max-width:100%;min-height:46px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:.92rem}
+ button.primary{background:linear-gradient(135deg,#6c5ce7,#00aeca);border:0;color:white;font-weight:700}
+ label.file{display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+ #status{grid-column:1/-1;min-height:25px;margin:2px 0;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+ #dl{grid-column:1/-1;position:static;margin:0;padding:10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);overflow-wrap:anywhere}
+ #player{width:100%;max-height:320px;grid-column:1/-1;border-radius:14px;margin:0}
+ #out{grid-column:1/-1;min-height:220px;max-height:55vh;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:1.05rem;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;direction:auto;unicode-bidi:plaintext}
+ progress{max-width:100%;height:9px;vertical-align:middle}
+ .exports{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.exports button{flex:1 1 110px}
+ @media(max-width:430px){.bar{grid-template-columns:1fr;padding:12px;border-radius:16px}#status,#dl,#player,#out{grid-column:1}main{padding-left:10px;padding-right:10px}}
+ </style><meta name="description" content="ویڈیو اور آڈیو سے اردو سمیت 75 زبانوں میں آف لائن متن تیار کریں۔"><link rel="canonical" href="https://mansoorkhanacademy.github.io/ur/Tools/Video-%26-Audio-to-Text/"><meta name="robots" content="index,follow"><link rel="preconnect" href="https://huggingface.co"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet"></head>
 <body>
-<div class="wrap">
-<header><div class="logo">📝</div><h1>ویڈیو اور آڈیو سے متن</h1><p>اردو اور پشتو سمیت 30 سے زائد زبانوں میں آڈیو یا ویڈیو کا متن تیار کریں۔</p></header>
+<main>
+  <h1>ویڈیو اور آڈیو سے متن</h1>
+  <div class="sub">آواز کی شناخت آپ کے ڈیوائس پر ہوتی ہے؛ آڈیو کہیں اپ لوڈ نہیں ہوتی۔
+    <a href="https://github.com/dkaraush/tinyasr">tinyasr</a></div>
+  <div class="bar">
+    <button id="mic" class="primary" disabled>● ریکارڈ</button>
+    <select id="model" disabled></select>
+    <select id="lang" disabled></select>
+    <label class="file" id="filebtn">ویڈیو یا آڈیو فائل منتخب کریں…<input type="file" id="file" accept="audio/*,video/*" disabled></label>
+    <button id="clear" disabled>صاف کریں</button>
+    <button id="save" hidden>آڈیو محفوظ کریں</button>
+  </div>
+  <div id="dl" hidden></div>
+  <div id="status">Loading…</div>
+  <div id="lid" hidden></div>
+  <video id="player" controls></video>
+  <div id="out" contenteditable="true" spellcheck="false"><span class="empty">آپ کا تیار کردہ متن یہاں ظاہر ہوگا۔ ویڈیو یا آڈیو فائل منتخب کریں۔</span></div><div class="exports"><button id="copyText">متن کاپی کریں</button><button id="saveTxt">TXT ڈاؤن لوڈ</button><button id="saveSrt">SRT ڈاؤن لوڈ</button></div>
+</main>
 
-<div class="card">
-<div id="pick"><div class="drop" id="drop"><div class="ic">🎬</div><b>ویڈیو یا آڈیو فائل یہاں چھوڑیں، یا منتخب کرنے کے لیے کلک کریں</b><span>MP4، MP3، WAV، M4A، WebM، MKV · آپ کے ڈیوائس پر پروسیس ہوتی ہے</span></div></div>
-<input type="file" id="inp" accept="video/*,audio/*,.mkv,.m4a,.mp3,.wav,.ogg" hidden>
-<div id="ctl" hidden>
-<div class="file"><div style="font-size:26px">🎞️</div><div class="n"><div id="fn"></div><small id="fm"></small></div><button class="x" id="rm" title="Remove">✕</button></div>
-<div class="grid">
-<div><label class="l">بولی جانے والی زبان</label><select id="lang"></select></div>
-<div><label class="l">رفتار</label><select id="spd"><option value="1">1× (بہترین درستگی)</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2× (تیز ترین)</option></select></div>
-</div>
-<label class="chk"><input type="checkbox" id="local"> دستیاب ہونے پر ڈیوائس پر ہی شناخت کریں (نجی، آف لائن کام کرتا ہے)</label>
-<div class="btns"><button class="b" id="go">▶ متن بنانا شروع کریں</button><button class="b g" id="stop" disabled>■ روکیں</button></div>
-<div class="bar"><i id="fill"></i></div>
-<div class="st"><span id="stat">تیار</span><span id="time">0:00 / 0:00</span></div>
-</div>
-<div class="msg err" id="err" hidden></div>
-<div class="msg" id="note" hidden></div>
-</div>
+<script id="threads-src" type="text/plain">
+// Each engine has its own memory and helpers: live recognition and language ID can run concurrently.
+let MEM, H = 0, ctl, runTask;
+const mem = () => new Uint8Array(MEM.buffer);
+function str(p) { if (!p) return null; const m = mem(); let e = p; while (m[e]) e++; return new TextDecoder().decode(m.slice(p, e)); }
+const SPIN = 2000;  // checks before sleeping (the next step usually comes within microseconds)
+function parallel_for(n, task, ctx) {
+  ctl[1] = n; ctl[4] = task; ctl[5] = ctx; Atomics.store(ctl, 2, 0); Atomics.store(ctl, 3, 0);
+  Atomics.add(ctl, 0, 1); Atomics.notify(ctl, 0);
+  for (;;) { const i = Atomics.add(ctl, 2, 1); if (i >= n) break; runTask(task, ctx, i); }
+  // every helper reports once per step (all of them started before the first): ctx is not used after this returns
+  for (let k = 0, done; (done = Atomics.load(ctl, 3)) < H; k++) if (k > SPIN) Atomics.wait(ctl, 3, done, 1);
+}
+async function instantiate(m, name) {
+  const now = () => performance.now() / 1000;
+  if (m.mt && m.threads > 1 && self.crossOriginIsolated && typeof SharedArrayBuffer === "function") {
+    const helpers = [];
+    let src, timeout;
+    try {
+      MEM = new WebAssembly.Memory({ initial: 1024, maximum: 16384, shared: true });
+      ctl = new Int32Array(new SharedArrayBuffer(64));  // step, n, next task, helpers done, task, ctx
+      const mod = new WebAssembly.Module(m.mt);
+      const ex = new WebAssembly.Instance(mod, { env: { memory: MEM, now, parallel_for } }).exports;
+      runTask = ex[name + "_web_task"];
+      if (!runTask) throw new Error("not a threaded build");
+      const STACK = 1 << 20, alloc = ex[name + "_alloc"];
+      src = URL.createObjectURL(new Blob([m.helper], { type: "text/javascript" }));
+      await new Promise((resolve, reject) => {
+        let up = 0;
+        timeout = setTimeout(() => reject(new Error("helper startup timed out")), 10000);
+        for (let k = 1; k < m.threads; k++) {
+          const w = new Worker(src);
+          helpers.push(w);
+          w.onerror = w.onmessageerror = e => { e.preventDefault(); reject(e); };
+          w.onmessage = () => { if (++up === m.threads - 1) resolve(); };
+          w.postMessage({ mod, name, memory: MEM, ctl, top: alloc(STACK) + STACK, tls: alloc(ex.__tls_size.value), spin: SPIN });
+        }
+      });
+      H = helpers.length;
+      for (const w of helpers) w.onerror = w.onmessageerror = w.onmessage = null;
+      return ex;
+    } catch (err) {
+      helpers.forEach(w => w.terminate());
+      runTask = null;
+      console.warn(name + ": using one thread", err);
+    } finally {
+      clearTimeout(timeout);
+      if (src) URL.revokeObjectURL(src);
+    }
+  }
+  const ex = new WebAssembly.Instance(new WebAssembly.Module(m.wasm), { env: { now } }).exports;
+  MEM = ex.memory;
+  return ex;
+}
+</script>
 
-<div class="card">
-<div id="out" contenteditable="true" spellcheck="false"><div class="empty">آپ کا تیار کردہ متن یہاں ظاہر ہوگا۔ آپ اسے یہیں تبدیل بھی کرسکتے ہیں۔</div></div>
-<div class="row"><button class="b g" id="copy">کاپی کریں</button><button class="b g" id="txt">‏.txt ڈاؤن لوڈ</button><button class="b g" id="srt">‏.srt ڈاؤن لوڈ</button><button class="b g" id="clr">صاف کریں</button></div>
-</div>
-<div class="st" style="justify-content:center;text-align:center">آواز کی پہچان آپ کے براؤزر کے اسپیچ انجن میں ہوتی ہے۔ Chrome یا Edge (ڈیسک ٹاپ یا Android) بہترین نتائج دیتے ہیں۔</div>
-</div>
-<video id="media" playsinline preload="auto"></video>
+<script id="worker-src" type="text/plain">
+// Recognition worker: tinyasr (WebAssembly), one Models per downloaded model, one Session per recording. All the
+// session logic (streaming pass, re-decodes, Silero VAD, end of turn) is in the library; this only moves bytes and JSON.
+let x = null;
+const models = {};  // file -> tinyasr_models pointer
+const BEAM = 1;  // beam width of the full-context pass (0: the library's default, 4; 1: greedy): greedy, beam 4 is ~20% slower in wasm
+let S = 0, M = 0;
+function put(b) { const p = x.tinyasr_alloc(b.length); mem().set(b, p); return [p, b.length]; }
+function cstr(s) { return put(new TextEncoder().encode(s + "\0")); }
+function free([p, n]) { x.tinyasr_dealloc(p, n); }
+function withPcm(a, f) {
+  const p = x.tinyasr_alloc(a.length * 4);
+  new Float32Array(MEM.buffer, p, a.length).set(a);
+  try { return f(p); } finally { x.tinyasr_dealloc(p, a.length * 4); }
+}
+let vad = null, para = null;
+
+function load(file, buf) {
+  if (models[file]) return;
+  const a = put(new Uint8Array(buf)), v = put(vad), err = x.tinyasr_alloc(256);
+  const m = x.tinyasr_load(a[0], a[1], v[0], v[1], err, 256);
+  free(a); free(v);
+  const e = str(err); x.tinyasr_dealloc(err, 256);
+  if (!m) throw new Error(e || "could not load " + file);
+  if (para) {
+    const pb = put(para), pe = x.tinyasr_alloc(256);
+    x.tinyasr_set_para(m, pb[0], pb[1], pe, 256);
+    free(pb); x.tinyasr_dealloc(pe, 256);
+  }
+  if (H) x.tinyasr_set_parallel_for(m, x.tinyasr_web_parallel_for(), 0, H + 1);
+  models[file] = m;
+}
+// A session / file takes exactly one language (tinylid picks it, below); without one, or with several, the library
+// returns NULL and says why
+function create(make, lang) {
+  const l = cstr(lang || ""), err = x.tinyasr_alloc(512);
+  mem()[err] = 0;
+  const p = make(l[0], err, 512), e = str(err);
+  free(l); x.tinyasr_dealloc(err, 512);
+  if (!p) throw new Error(e || "could not start recognition");
+  return p;
+}
+const newSession = lang => create((l, err, n) => x.tinyasr_session_new(M, l, x.tinyasr_clock(), BEAM, 0, err, n), lang);
+function stop() {
+  if (!S) return;
+  postMessage({ type: "events", ev: JSON.parse(str(x.tinyasr_session_finish(S))) });
+  x.tinyasr_session_free(S); S = 0;
+}
+
+onmessage = async ev => {
+  const m = ev.data;
+  try {
+    if (m.type === "init") {
+      vad = new Uint8Array(m.vad);
+      para = m.para ? new Uint8Array(m.para) : null;
+      x = await instantiate(m, "tinyasr");
+      postMessage({ type: "ready", threads: H + 1 });
+    } else if (m.type === "model") {
+      const t = performance.now();
+      load(m.file, m.buf);
+      postMessage({ type: "loaded", file: m.file, ms: performance.now() - t });
+    } else if (m.type === "start") {
+      stop();
+      M = models[m.file];
+      S = newSession(m.lang);
+    } else if (m.type === "replay") {
+      // auto-detect switched the language: the old session is dropped (no events), a new one hears the recording so far
+      if (S) { x.tinyasr_session_free(S); S = 0; }
+      M = models[m.file];
+      S = newSession(m.lang);
+      const ev = [];
+      for (const c of m.chunks) ev.push(...JSON.parse(str(withPcm(c, p => x.tinyasr_session_push(S, p, c.length)))));
+      postMessage({ type: "events", reset: true, ev });
+      if (m.finish) stop();
+    } else if (m.type === "audio") {
+      if (S) postMessage({ type: "events", ev: JSON.parse(str(withPcm(m.x, p => x.tinyasr_session_push(S, p, m.x.length)))) });
+    } else if (m.type === "stop") {
+      stop(); postMessage({ type: "stopped" });
+    } else if (m.type === "file") {
+      stop();
+      const t = performance.now();
+      const totalSec = m.x.length / 16000;
+      const f = create((l, err, n) => x.tinyasr_file_new(models[m.file], l, BEAM, err, n), m.lang);
+      const drain = () => {
+        for (let r; (r = x.tinyasr_file_next(f));) {
+          postMessage({ type: "events", ev: [{ type: "commit", words: JSON.parse(str(r)) }] });
+          postMessage({ type: "progress", done: totalSec > 0 ? Math.min(1, x.tinyasr_file_position(f) / totalSec) : 1, lang: str(x.tinyasr_file_lang(f)) });
+        }
+      };
+      for (let off = 0; off < m.x.length; off += 80000) {
+        const ch = m.x.subarray(off, Math.min(off + 80000, m.x.length));
+        withPcm(ch, p => x.tinyasr_file_push(f, p, ch.length));
+        drain();
+      }
+      x.tinyasr_file_finish(f);
+      drain();
+      const lang = str(x.tinyasr_file_lang(f));
+      x.tinyasr_file_free(f);
+      postMessage({ type: "filedone", rtf: (performance.now() - t) / 1000 / totalSec, lang });
+    }
+  } catch (err) { postMessage({ type: "error", text: String(err && err.stack || err) }); }
+};
+</script>
+
+<script id="helper-src" type="text/plain">
+// A helper thread of either engine: the same module on the shared memory, its own stack and thread-local
+// storage; runs its share of every parallel step (see parallel_for there)
+onmessage = ev => {
+  const w = ev.data;
+  const e = new WebAssembly.Instance(w.mod, { env: { memory: w.memory, now: () => performance.now() / 1000, parallel_for: () => { throw new Error("nested parallel step"); } } }).exports;
+  e.__stack_pointer.value = w.top; e.__wasm_init_tls(w.tls);
+  postMessage("up");
+  const ctl = w.ctl, runTask = e[w.name + "_web_task"]; let seen = 0;
+  for (;;) {
+    for (let k = 0; Atomics.load(ctl, 0) === seen; k++) if (k > w.spin) Atomics.wait(ctl, 0, seen);
+    seen = Atomics.load(ctl, 0);
+    const n = ctl[1], task = ctl[4], ctx = ctl[5];
+    for (;;) { const i = Atomics.add(ctl, 2, 1); if (i >= n) break; runTask(task, ctx, i); }
+    Atomics.add(ctl, 3, 1); Atomics.notify(ctl, 3);
+  }
+};
+</script>
+
+<script id="lid-src" type="text/plain">
+// tinylid (spoken language ID; in tinyasr's WebAssembly, its own instance and helpers here): {type:"init", wasm,
+// model} -> {type:"ready", langs};
+// {type:"predict", id, x} -> {type:"probs", id, probs} (16 kHz mono, the clip's real length)
+let ex, h, n;
+onmessage = async ev => {
+  const m = ev.data;
+  if (m.type === "init") {
+    ex = await instantiate(m, "tinyasr");
+    const b = new Uint8Array(m.model), p = ex.tinylid_alloc(b.length);
+    mem().set(b, p);
+    h = ex.tinylid_load(p, b.length); ex.tinylid_dealloc(p, b.length);
+    if (H) ex.tinylid_set_parallel_for(h, ex.tinyasr_web_parallel_for(), 0, H + 1);
+    n = ex.tinylid_num_languages(h);
+    const langs = [];
+    for (let i = 0; i < n; i++) langs.push(str(ex.tinylid_language(h, i)));
+    postMessage({ type: "ready", langs, threads: H + 1 });
+  } else if (m.type === "predict") {
+    const a = ex.tinylid_alloc(m.x.length * 4), o = ex.tinylid_alloc(n * 4);
+    new Float32Array(MEM.buffer, a, m.x.length).set(m.x);
+    const predict = H ? ex.tinylid_predict_parallel : ex.tinylid_predict;
+    const rc = predict(h, a, m.x.length, 16000, 0, o);
+    const probs = new Float32Array(MEM.buffer, o, n).slice();
+    ex.tinylid_dealloc(a, m.x.length * 4); ex.tinylid_dealloc(o, n * 4);
+    postMessage({ type: "probs", id: m.id, probs: rc === 0 ? probs : null });
+  }
+};
+</script>
 
 <script>
-const $=s=>document.querySelector(s);
-const LANGS=[["ur-PK","Urdu · اردو"],["ps-AF","Pashto · پښتو"],["en-US","English (US)"],["en-GB","English (UK)"],["en-IN","English (India)"],["hi-IN","Hindi · हिन्दी"],["ar-SA","Arabic · العربية"],["fa-IR","Persian · فارسی"],["bn-BD","Bengali · বাংলা"],["pa-Guru-IN","Punjabi · ਪੰਜਾਬੀ"],["ta-IN","Tamil · தமிழ்"],["tr-TR","Turkish"],["es-ES","Spanish"],["es-MX","Spanish (Mexico)"],["fr-FR","French"],["de-DE","German"],["it-IT","Italian"],["pt-BR","Portuguese (Brazil)"],["pt-PT","Portuguese (Portugal)"],["ru-RU","Russian"],["uk-UA","Ukrainian"],["pl-PL","Polish"],["nl-NL","Dutch"],["sv-SE","Swedish"],["he-IL","Hebrew"],["id-ID","Indonesian"],["ms-MY","Malay"],["vi-VN","Vietnamese"],["th-TH","Thai"],["zh-CN","Chinese (Mandarin)"],["yue-Hant-HK","Cantonese"],["ja-JP","Japanese"],["ko-KR","Korean"],["sw-KE","Swahili"]];
-$('#lang').innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
-const RTL=['ur','ps','ar','fa','he'];
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const media=$('#media');
-let file,url,rec,ac,src,dest,segs=[],running=false,segStart=0,micMode=false;
-const fmt=s=>{s=Math.max(0,Math.floor(s||0));const h=s/3600|0,m=s%3600/60|0,x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
-const size=b=>b>1e9?(b/1e9).toFixed(2)+' GB':b>1e6?(b/1e6).toFixed(1)+' MB':(b/1e3|0)+' KB';
-const err=m=>{$('#err').textContent=m;$('#err').hidden=!m};
-const note=m=>{$('#note').textContent=m;$('#note').hidden=!m};
-if(!SR)err('This browser has no speech recognition engine. Please open this page in Chrome or Edge.');
+const $ = id => document.getElementById(id);
+const status = s => $("status").innerHTML = s;
+const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 
-function setFile(f){
-  if(!f)return; file=f; if(url)URL.revokeObjectURL(url); url=URL.createObjectURL(f);
-  media.src=url; $('#fn').textContent=f.name; $('#fm').textContent=size(f.size);
-  $('#pick').hidden=true; $('#ctl').hidden=false; $('#stat').textContent='لوڈ ہورہا ہے…';
-  media.onloadedmetadata=()=>{$('#fm').textContent=size(f.size)+' · '+fmt(media.duration);$('#time').textContent='0:00 / '+fmt(media.duration);$('#stat').textContent='تیار'};
-  media.onerror=()=>err('This browser cannot play that file format. Try MP4, MP3, M4A, WAV or WebM.');
+// models next to the page (repository root: models/); downloaded on first use. They're stored gzip-compressed
+// (name.gz, unpacked here); a plain file of the name is used when there's no .gz. mb: the download (gzip) size
+const BASE = "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/";
+// langs: what the page offers; English only in en-ru-uk (the other models still write English words said inside their speech)
+const MODELS = [
+  { file: "en-ru-uk.tzf", name: "English, Russian, Ukrainian", langs: ["en", "ru", "uk"], mb: 33.4 },
+  { file: "en-es-it-pt.tzf", name: "Spanish, Italian, Portuguese", langs: ["es", "it", "pt"], mb: 32.2 },
+  { file: "uz.tzf", name: "Uzbek", langs: ["uz-Latn", "uz-Latin-Russian", "uz-Cyrl"], mb: 34.2 },
+  // Persian v2 (TZF7, tinyasr 9: Zapformer c6 NO LSTM, ZWNJ-preserving + colloquial Neyshekar + native English code-switching)
+  { file: "fa.tzf", name: "Persian", langs: ["fa"], mb: 35.8 },
+  { file: "en-km.tzf", name: "Khmer", langs: ["km"], mb: 30.1 },
+  // Arabic (TZF7, tinyasr 7: per-dialect decoder + ultra-soft VAD thresholds 0.10 / 0.06); English / French words inside
+  { file: "ar.tzf", name: "Arabic (standard + 11 dialects)", langs: ["ar", "ar-EG", "ar-Levantine", "ar-Gulf", "ar-IQ", "ar-MA", "ar-DZ", "ar-TN", "ar-LY", "ar-SD", "ar-YE", "ar-MR"], mb: 31.3 },
+  // Indonesian + Malay (TZF4: the code also sets the decoder, so each is written its own way: karena / kerana); English words inside kept
+  { file: "id-ms.tzf", name: "Indonesian, Malay", langs: ["id", "ms"], mb: 31.3 },
+  // French + German (TZF5, tinyasr 5: no English block, so each language keeps to its own pieces); English words and brands inside kept
+  { file: "fr-de.tzf", name: "French, German", langs: ["fr", "de"], mb: 32.3 },
+  // Chinese (TZF6, tinyasr 6: one timed unit per character, its own sentence ends 。？！): Simplified (zh-Hans) and Traditional
+  // (zh-Hant) from the same audio, the words as said; English words inside kept
+  { file: "zh.tzf", name: "Chinese (Simplified, Traditional)", langs: ["zh-Hans", "zh-Hant"], mb: 37.2 },
+  // Turkish + Azerbaijani (TZF4: per-language decoder, so each keeps its own orthography and conventions); English words inside kept
+  { file: "tr-az.tzf", name: "Turkish, Azerbaijani", langs: ["tr", "az"], mb: 31.3 },
+  // Hindi + Marathi + Urdu (TZF6: 5 codes — hi/mr with inline English & ".", hi-Deva/mr-Deva pure Devanagari with "।", ur Nastaliq with "۔" & inline English)
+  { file: "hi-mr-ur.tzf", name: "Hindi, Marathi, Urdu", langs: ["hi", "hi-Deva", "mr", "mr-Deva", "ur"], mb: 31.8 },
+  // Polish + Czech + Slovak (TZF6: strict per-language diacritic isolation via own.json + Central European quotes/ITN + inline English tech/brands)
+  { file: "pl-cs-sk.tzf", name: "Polish, Czech, Slovak", langs: ["pl", "cs", "sk"], mb: 31.8 },
+  // South Slavic (TZF7, tinyasr 9: Zapformer c6 NO LSTM, strict per-code script/diacritic isolation + dual-script Serbian Cyrillic/Latin)
+  { file: "bg-sr-hr-bs-sl-mk.tzf", name: "Bulgarian, Serbian, Croatian, Bosnian, Slovenian, Macedonian", langs: ["bg", "sr", "sr_latn", "hr", "bs", "sl", "mk"], mb: 35.8 },
+  // Korean (TZF7, tinyasr 9: Zapformer c6 NO LSTM, Hangul + inline English tech/brands + ITN)
+  { file: "ko.tzf", name: "Korean", langs: ["ko"], mb: 36.0 },
+  // Vietnamese (TZF7, tinyasr 9: Zapformer c6 NO LSTM, full diacritics + native English code-switching + ITN)
+  { file: "vi.tzf", name: "Vietnamese", langs: ["vi"], mb: 35.1 },
+  // Germanic (TZF7, tinyasr 9: Zapformer c6 NO LSTM, dual Norwegian Bokmål/Nynorsk + strict diacritic isolation + native English CS)
+  { file: "nl-sv-no-da-is-af.tzf", name: "Dutch, Swedish, Norwegian, Danish, Icelandic, Afrikaans", langs: ["nl", "sv", "no-Bokmål", "no-Nynorsk", "da", "is", "af"], mb: 36.5 },
+  // Japanese (TZF7, tinyasr 9: Zapformer c6 NO LSTM, 3 writing systems: Standard, Pure Hiragana, Pure Katakana + native English CS)
+  { file: "ja.tzf", name: "Japanese (Standard, Hiragana, Katakana)", langs: ["ja", "ja-Hira", "ja-Kana"], mb: 37.0 },
+  // Hebrew (TZF7, tinyasr 9: Zapformer c6 NO LSTM, unvocalized Modern Hebrew + native English CS + ITN)
+  { file: "he.tzf", name: "Hebrew", langs: ["he"], mb: 36.1 },
+  // Kazakh + Kyrgyz (TZF7, tinyasr 9: Zapformer c6 NO LSTM, strict Cyrillic isolation + native Russian & English code-switching)
+  { file: "kk-ky.tzf", name: "Kazakh, Kyrgyz", langs: ["kk", "ky"], mb: 36.0 },
+  // Thai + Lao (TZF7, tinyasr 9: Zapformer c6 NO LSTM, Thai & Lao scripts + native English code-switching)
+  { file: "th-lo.tzf", name: "Thai, Lao", langs: ["th", "lo"], mb: 35.1 },
+  // Burmese (TZF7, tinyasr 9: Zapformer c6 NO LSTM, Myanmar script + native English code-switching)
+  { file: "my.tzf", name: "Burmese", langs: ["my"], mb: 34.2 },
+  // East Indic + Sinhala (TZF7, tinyasr 9: Zapformer c6 NO LSTM, 6 scripts: Gujarati, Bengali, Gurmukhi, Sinhala, Odia, Assamese + native English CS)
+  { file: "gu-bn-pa-si-or-as.tzf", name: "Gujarati, Bengali, Punjabi, Sinhala, Odia, Assamese", langs: ["gu", "bn", "pa", "si", "or", "as"], mb: 36.5 },
+  // Dravidian (TZF7, tinyasr 9: Zapformer c6 NO LSTM, 4 scripts: Tamil, Telugu, Kannada, Malayalam + native English CS)
+  { file: "ta-te-kn-ml.tzf", name: "Tamil, Telugu, Kannada, Malayalam", langs: ["ta", "te", "kn", "ml"], mb: 37.0 },
+  // Uralic (TZF7, tinyasr 9: Zapformer c6 NO LSTM, Hungarian, Finnish, Estonian + native English CS)
+  { file: "hu-fi-et.tzf", name: "Hungarian, Finnish, Estonian", langs: ["hu", "fi", "et"], mb: 36.2 },
+  // Romanian + Albanian (TZF7, tinyasr 9: Zapformer c6 NO LSTM, strict per-language blocks + native English CS)
+  { file: "ro-sq.tzf", name: "Romanian, Albanian", langs: ["ro", "sq"], mb: 35.1 },
+  // Greek (TZF7, tinyasr 9: Zapformer c6 NO LSTM, full monotonic Greek + final sigma + native English CS)
+  { file: "el.tzf", name: "Greek", langs: ["el"], mb: 34.2 },
+  // Georgian + Armenian (TZF7, tinyasr 9: Zapformer c6 NO LSTM, strict per-language blocks + GigaAM-Multi-v2 labels + native English CS)
+  { file: "ka-hy.tzf", name: "Georgian, Armenian", langs: ["ka", "hy"], mb: 35.1 },
+  // Cantonese (TZF7, tinyasr 9: Zapformer c6 NO LSTM, Traditional HK Cantonese + colloquial + formal + native English CS)
+  { file: "yue.tzf", name: "Cantonese", langs: ["yue"], mb: 37.9 },
+  // Baltic (TZF7, tinyasr 9: Zapformer c6 NO LSTM, Lithuanian + Latvian + native English CS)
+  { file: "lt-lv.tzf", name: "Lithuanian, Latvian", langs: ["lt", "lv"], mb: 35.1 },
+  // Kurdish (TZF7, tinyasr 9: Zapformer c6 NO LSTM, Kurmanji Hawar Latin + Sorani Arabic + native English CS)
+  { file: "ku.tzf", name: "Kurdish (Kurmanji, Sorani)", langs: ["ku-Kurmanji", "ku-Sorani"], mb: 35.1 },
+  // Tatar + Bashkir (TZF7, tinyasr 9: Zapformer c6 NO LSTM, strict Cyrillic isolation + GigaAM-Multi-v2 labels + Russian & English CS)
+  { file: "tt-ba.tzf", name: "Tatar, Bashkir", langs: ["tt", "ba"], mb: 36.0 },
+  // Mongolian (TZF7, tinyasr 9: Zapformer c6 NO LSTM, Cyrillic ө/ү + English & Russian CS)
+  { file: "mn.tzf", name: "Mongolian", langs: ["mn"], mb: 35.0 },
+  // Tajik (TZF7, tinyasr 9: Zapformer c6 NO LSTM, Cyrillic ғ/ӣ/қ/ӯ/ҳ/ҷ + Russian & English CS)
+  { file: "tg.tzf", name: "Tajik", langs: ["tg"], mb: 35.0 },
+  // Turkmen (TZF7, tinyasr 9: Zapformer c6 NO LSTM, Latin ä/ç/ž/ň/ö/ş/ü/ý + Russian & English CS)
+  { file: "tk.tzf", name: "Turkmen", langs: ["tk"], mb: 35.0 },
+  // Amharic (TZF7, tinyasr 9: Zapformer c6 NO LSTM, Ge'ez fidel + Ethiopic punctuation + native English CS)
+  { file: "am.tzf", name: "Amharic", langs: ["am"], mb: 35.0 },
+  // Belarusian (TZF7, tinyasr 9: Zapformer c6 NO LSTM, Cyrillic ў/і/ё + Russian & English CS)
+  { file: "be.tzf", name: "Belarusian", langs: ["be"], mb: 35.1 },
+  // Bengali (TZF7, tinyasr 9: Zapformer c6 NO LSTM, dedicated 3.3k h SraVaani+OmiKhan+Gemma4 + native English CS)
+  { file: "bn.tzf", name: "Bengali", langs: ["bn"], mb: 34.2 },
+];
+// fetches name.gz, or name itself when there's no .gz
+async function fetchModelFile(name) {
+  const r = await fetch(name + ".gz");
+  if (r.ok) return r;
+  const plain = await fetch(name);
+  if (!plain.ok) throw new Error(`${name}: ${plain.status} ${plain.statusText}`);
+  return plain;
 }
-const drop=$('#drop'),inp=$('#inp');
-drop.onclick=()=>inp.click();inp.onchange=()=>setFile(inp.files[0]);
-['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
-['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
-drop.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
-$('#rm').onclick=()=>{stop();file=null;inp.value='';media.removeAttribute('src');$('#pick').hidden=false;$('#ctl').hidden=true;err('');note('')};
+// gzip data unpacked; anything else as it is (a plain file, or one the server already unpacked: Content-Encoding)
+async function gunzip(buf) {
+  const b = new Uint8Array(buf, 0, Math.min(2, buf.byteLength));
+  if (b[0] !== 0x1f || b[1] !== 0x8b) return buf;
+  return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+}
+const NAMES = { en: "English", ru: "Русский", uk: "Українська", es: "Español", it: "Italiano", pt: "Português", uz: "Oʻzbekcha", fa: "فارسی", km: "ខ្មែរ", ar: "العربية", id: "Bahasa Indonesia", ms: "Bahasa Melayu", fr: "Français", de: "Deutsch", zh: "中文", tr: "Türkçe", az: "Azərbaycan dili", hi: "हिन्दी", mr: "मराठी", ur: "اردو", pl: "Polski", cs: "Čeština", sk: "Slovenčina", bg: "Български", sr: "Српски", sr_latn: "Srpski (Latinica)", hr: "Hrvatski", bs: "Bosanski", sl: "Slovenščina", mk: "Македонски", gu: "ગુજરાતી", bn: "বাংলা", pa: "ਪੰਜਾਬੀ", si: "සිංහල", or: "ଓଡ଼ିଆ", as: "অসমীয়া", ta: "தமிழ்", te: "తెలుగు", kn: "ಕನ್ನಡ", ml: "മലയാളം", hu: "Magyar", fi: "Suomi", et: "Eesti", ro: "Română", sq: "Shqip", el: "Ελληνικά", ka: "ქართული", hy: "Հայերեն", yue: "廣東話", lt: "Lietuvių", lv: "Latviešu", ku: "Kurdî", kmr: "Kurmancî", ckb: "کوردیی ناوەندی", tt: "Татарча", ba: "Башҡортса", mn: "Монгол", tg: "Тоҷикӣ", tk: "Türkmençe", am: "አማርኛ", be: "Беларуская" };
+// Auto-detect: the model each language is recognized with (en, ru: the en-ru-uk model). tinylid v14 (60 classes, 2026-11-23)
+// knows Indonesian and Malay (-> id-ms.tzf: one model for both, so tinylid's id/ms mix-ups stay inside it and the code picks
+// the spelling), French and German (-> fr-de.tzf), Mandarin (zh -> zh.tzf, Simplified unless the Traditional variant was
+// picked; Cantonese, yue, has no model yet), Turkish and Azerbaijani (-> tr-az.tzf), Hindi, Marathi, and Urdu (-> hi-mr-ur.tzf); Arabic is not here yet, so its model is chosen from the model list
 
-/* ---- transcript rendering ---- */
-const dirOf=()=>RTL.includes($('#lang').value.split('-')[0])?'rtl':'ltr';
-function render(interim=''){
-  const o=$('#out');
-  if(!segs.length&&!interim){o.innerHTML='<div class="empty">آپ کا تیار کردہ متن یہاں ظاہر ہوگا۔ آپ اسے یہیں تبدیل بھی کرسکتے ہیں۔</div>';return}
-  o.dir=dirOf();
-  const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-  o.innerHTML=segs.map(s=>`<p><span class="t">${fmt(s.t)}</span>${esc(s.text)}</p>`).join('')+(interim?`<p class="i">${esc(interim)}</p>`:'');
-  o.scrollTop=o.scrollHeight;
+const MODEL_OF = { en: 0, ru: 0, uk: 0, es: 1, it: 1, pt: 1, uz: 2, fa: 3, km: 4, id: MODELS.findIndex(m => m.file === "id-ms.tzf"), ms: MODELS.findIndex(m => m.file === "id-ms.tzf"),
+  fr: MODELS.findIndex(m => m.file === "fr-de.tzf"), de: MODELS.findIndex(m => m.file === "fr-de.tzf"),
+  zh: MODELS.findIndex(m => m.file === "zh.tzf"),
+  tr: MODELS.findIndex(m => m.file === "tr-az.tzf"), az: MODELS.findIndex(m => m.file === "tr-az.tzf"),
+  hi: MODELS.findIndex(m => m.file === "hi-mr-ur.tzf"), mr: MODELS.findIndex(m => m.file === "hi-mr-ur.tzf"), ur: MODELS.findIndex(m => m.file === "hi-mr-ur.tzf"),
+  pl: MODELS.findIndex(m => m.file === "pl-cs-sk.tzf"), cs: MODELS.findIndex(m => m.file === "pl-cs-sk.tzf"), sk: MODELS.findIndex(m => m.file === "pl-cs-sk.tzf"),
+  bg: MODELS.findIndex(m => m.file === "bg-sr-hr-bs-sl-mk.tzf"), sr: MODELS.findIndex(m => m.file === "bg-sr-hr-bs-sl-mk.tzf"), hr: MODELS.findIndex(m => m.file === "bg-sr-hr-bs-sl-mk.tzf"),
+  bs: MODELS.findIndex(m => m.file === "bg-sr-hr-bs-sl-mk.tzf"), sl: MODELS.findIndex(m => m.file === "bg-sr-hr-bs-sl-mk.tzf"), mk: MODELS.findIndex(m => m.file === "bg-sr-hr-bs-sl-mk.tzf"),
+  ko: MODELS.findIndex(m => m.file === "ko.tzf"), vi: MODELS.findIndex(m => m.file === "vi.tzf"),
+  nl: MODELS.findIndex(m => m.file === "nl-sv-no-da-is-af.tzf"), sv: MODELS.findIndex(m => m.file === "nl-sv-no-da-is-af.tzf"),
+  no: MODELS.findIndex(m => m.file === "nl-sv-no-da-is-af.tzf"), nn: MODELS.findIndex(m => m.file === "nl-sv-no-da-is-af.tzf"),
+  da: MODELS.findIndex(m => m.file === "nl-sv-no-da-is-af.tzf"), is: MODELS.findIndex(m => m.file === "nl-sv-no-da-is-af.tzf"),
+  af: MODELS.findIndex(m => m.file === "nl-sv-no-da-is-af.tzf"),
+  ja: MODELS.findIndex(m => m.file === "ja.tzf"),
+  he: MODELS.findIndex(m => m.file === "he.tzf"),
+  kk: MODELS.findIndex(m => m.file === "kk-ky.tzf"), ky: MODELS.findIndex(m => m.file === "kk-ky.tzf"),
+  gu: MODELS.findIndex(m => m.file === "gu-bn-pa-si-or-as.tzf"), bn: MODELS.findIndex(m => m.file === "gu-bn-pa-si-or-as.tzf"),
+  pa: MODELS.findIndex(m => m.file === "gu-bn-pa-si-or-as.tzf"), si: MODELS.findIndex(m => m.file === "gu-bn-pa-si-or-as.tzf"),
+  or: MODELS.findIndex(m => m.file === "gu-bn-pa-si-or-as.tzf"), as: MODELS.findIndex(m => m.file === "gu-bn-pa-si-or-as.tzf"),
+  ta: MODELS.findIndex(m => m.file === "ta-te-kn-ml.tzf"), te: MODELS.findIndex(m => m.file === "ta-te-kn-ml.tzf"),
+  kn: MODELS.findIndex(m => m.file === "ta-te-kn-ml.tzf"), ml: MODELS.findIndex(m => m.file === "ta-te-kn-ml.tzf"),
+  hu: MODELS.findIndex(m => m.file === "hu-fi-et.tzf"), fi: MODELS.findIndex(m => m.file === "hu-fi-et.tzf"),
+  et: MODELS.findIndex(m => m.file === "hu-fi-et.tzf"),
+  ro: MODELS.findIndex(m => m.file === "ro-sq.tzf"), sq: MODELS.findIndex(m => m.file === "ro-sq.tzf"),
+  el: MODELS.findIndex(m => m.file === "el.tzf"),
+  ka: MODELS.findIndex(m => m.file === "ka-hy.tzf"), hy: MODELS.findIndex(m => m.file === "ka-hy.tzf"),
+  lt: MODELS.findIndex(m => m.file === "lt-lv.tzf"), lv: MODELS.findIndex(m => m.file === "lt-lv.tzf"),
+  kmr: MODELS.findIndex(m => m.file === "ku.tzf"), ckb: MODELS.findIndex(m => m.file === "ku.tzf"), ku: MODELS.findIndex(m => m.file === "ku.tzf"),
+  tt: MODELS.findIndex(m => m.file === "tt-ba.tzf"), ba: MODELS.findIndex(m => m.file === "tt-ba.tzf"),
+  mn: MODELS.findIndex(m => m.file === "mn.tzf"),
+  tg: MODELS.findIndex(m => m.file === "tg.tzf"),
+  tk: MODELS.findIndex(m => m.file === "tk.tzf") };
+// tinylid runs once the speech heard so far (pauses not counted) is this long; its top language counts when this sure.
+// Later checks hear more and can still correct an earlier verdict (a short window is often unsure or wrong).
+const LID_AT = [[1, 0.85], [2, 0.75], [5, 0.6], [10, 0.6], [20, 0.6]];
+// An unsure answer (at Stop, or for a file) replaces the current / remembered language only from this probability: on 949 unsure clips
+// (0.7-2.5 s of en / ru / uk speech) the top language was right in 15-34% below it, in 51-55% above
+const LID_MOVE = 0.4;
+// a model's code as shown: the language's own name, and for a variant ("uz-Cyrl", "uz-Latin-Russian") its label: the
+// browser's script / region names when it knows each subtag ("Cyrillic"), else the subtags capitalized, joined by ", "
+// ("Latin, Russian"); an app first looks up its own string Language<Subtags> (LanguageUzLatinRussian)
+const base = t => t.split("-")[0].toLowerCase();
+function variantName(tag) {
+  const p = tag.split("-").slice(1);
+  if (!p.length) return null;
+  const ui = navigator.language || "en";
+  const dn = type => { try { return new Intl.DisplayNames([ui], { type, fallback: "none" }); } catch { return null; } };
+  const known = p.map(s => { try { return /^[A-Za-z]{4}$/.test(s) ? dn("script")?.of(s) : /^([A-Za-z]{2}|\d{3})$/.test(s) ? dn("region")?.of(s) : undefined; } catch { return undefined; } });
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+  return (known.every(Boolean) ? known.map(s => s.charAt(0).toUpperCase() + s.slice(1)) : p.map(cap)).join(", ");
 }
-
-/* ---- recognition ---- */
-async function makeTrack(){
-  ac=ac||new (window.AudioContext||window.webkitAudioContext)();
-  if(ac.state==='suspended')await ac.resume();
-  if(!src){src=ac.createMediaElementSource(media);dest=ac.createMediaStreamDestination()}
-  src.disconnect(); src.connect(dest); // silent: audio goes only to the recognizer
-  return dest.stream.getAudioTracks()[0];
-}
-function startRec(track){
-  rec=new SR(); rec.lang=$('#lang').value; rec.continuous=true; rec.interimResults=true; rec.maxAlternatives=1;
-  if($('#local').checked&&'processLocally' in rec)rec.processLocally=true;
-  rec.onresult=e=>{
-    let interim='';
-    for(let i=e.resultIndex;i<e.results.length;i++){
-      const r=e.results[i],tx=r[0].transcript.trim();
-      if(r.isFinal){if(tx){segs.push({t:segStart,text:tx});segStart=media.currentTime}}
-      else interim+=tx+' ';
-    }
-    render(interim.trim());
-  };
-  rec.onerror=e=>{
-    if(e.error==='no-speech'||e.error==='aborted')return;
-    const m={'language-not-supported':'This language isn’t available in your browser’s speech engine. Try another browser or language.','not-allowed':'Speech recognition was blocked. Allow access or open the page directly in Chrome/Edge.','network':'The speech engine needs an internet connection (or tick on-device recognition and install the language).','service-not-allowed':'Speech service is not allowed in this context.'};
-    err(m[e.error]||('Recognition error: '+e.error)); stop();
-  };
-  rec.onend=()=>{ if(running&&!media.ended){ try{ micMode?rec.start():rec.start(track) }catch(_){ setTimeout(()=>{try{micMode?rec.start():rec.start(track)}catch(_){}},300) } } };
-  try{ rec.start(track) }
-  catch(_){ // browser can't take a media track: fall back to microphone capture
-    micMode=true; src.disconnect(); src.connect(ac.destination);
-    note('Your browser can’t transcribe files directly, so audio plays aloud and the microphone listens. Use speakers, turn the speed to 1×, and keep the room quiet.');
-    $('#spd').value='1'; media.playbackRate=1; rec.start();
-  }
-}
-async function go(){
-  err('');note('');
-  if(!SR||!file)return;
-  micMode=false; media.playbackRate=+$('#spd').value; media.muted=false;
-  const track=await makeTrack();
-  if($('#local').checked&&SR.install&&SR.available){
-    try{const lang=$('#lang').value,a=await SR.available({langs:[lang],processLocally:true});
-      if(a==='downloadable'){$('#stat').textContent='Installing language pack…';await SR.install({langs:[lang],processLocally:true})}
-      else if(a==='unavailable'){note('On-device recognition isn’t available for this language, so the online engine will be used.');$('#local').checked=false}}catch(_){}
-  }
-  running=true; segStart=media.currentTime;
-  startRec(track);
-  await media.play().catch(()=>{err('Could not play the file.');stop()});
-  $('#go').disabled=true;$('#stop').disabled=false;$('#lang').disabled=true;$('#spd').disabled=true;
-  $('#stat').innerHTML='<span class="live"></span>متن تیار ہورہا ہے…';
-}
-function stop(){
-  running=false; try{rec&&rec.stop()}catch(_){} media.pause();
-  $('#go').disabled=false;$('#stop').disabled=true;$('#lang').disabled=false;$('#spd').disabled=false;
-  $('#go').textContent=media.currentTime>1&&!media.ended?'▶ Resume':'▶ متن بنانا شروع کریں';
-  $('#stat').textContent=media.ended?'مکمل':'روکا گیا'; render();
-}
-$('#go').onclick=go;$('#stop').onclick=stop;
-media.ontimeupdate=()=>{const d=media.duration||1;$('#fill').style.width=(media.currentTime/d*100)+'%';$('#time').textContent=fmt(media.currentTime)+' / '+fmt(d)};
-media.onended=()=>{setTimeout(()=>{running=false;try{rec.stop()}catch(_){}stop();$('#stat').textContent='مکمل ✓';$('#go').textContent='▶ دوبارہ شروع کریں';media.currentTime=0},1500)};
-$('#lang').onchange=()=>{$('#out').dir=dirOf()};
-
-/* ---- export ---- */
-const text=()=>$('#out').querySelector('.empty')?'':[...$('#out').querySelectorAll('p')].map(p=>p.lastChild.textContent).join('\n');
-const save=(name,txt,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+txt],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()};
-const base=()=>(file?file.name.replace(/\.[^.]+$/,''):'transcript');
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('#copy').textContent='Copied ✓'}catch(_){const r=document.createRange();r.selectNodeContents($('#out'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy');$('#copy').textContent='Copied ✓'}setTimeout(()=>$('#copy').textContent='کاپی کریں',1500)};
-$('#txt').onclick=()=>text()&&save(base()+'.txt',text(),'text/plain;charset=utf-8');
-$('#srt').onclick=()=>{
-  if(!segs.length)return;
-  const ts=s=>{const h=s/3600|0,m=s%3600/60|0,x=Math.floor(s%60),ms=Math.round((s%1)*1000);return [h,m,x].map(v=>String(v).padStart(2,'0')).join(':')+','+String(ms).padStart(3,'0')};
-  save(base()+'.srt',segs.map((s,i)=>{const e=segs[i+1]?segs[i+1].t:s.t+3;return `${i+1}\n${ts(s.t)} --> ${ts(Math.max(e,s.t+1))}\n${s.text}\n`}).join('\n'),'application/x-subrip;charset=utf-8');
+const langName = l => {
+  const b = base(l), v = variantName(l);
+  const name = NAMES[b] || (() => { try { return new Intl.DisplayNames(["en"], { type: "language" }).of(b); } catch { return b; } })();
+  return v ? `${name} (${v})` : name;
 };
-$('#clr').onclick=()=>{segs=[];render()};
-</script>
-<section class="mka-seo"><h2>ویڈیو اور آڈیو سے متن کے بارے میں</h2><p>یہ ٹول ویڈیو یا آڈیو فائل میں موجود تقریر کو قابلِ ترمیم متن میں تبدیل کرتا ہے۔ اردو یا پشتو سمیت زبان منتخب کریں، متن بنانا شروع کریں، پھر اسے کاپی کریں یا TXT یا SRT سب ٹائٹل فائل کے طور پر ڈاؤن لوڈ کریں۔</p><h2>اکثر پوچھے جانے والے سوالات</h2><details><summary>کون سی زبانیں سپورٹ ہوتی ہیں؟</summary><p>اردو اور پشتو سمیت 30 سے زائد زبانیں دستیاب ہیں۔ اصل فہرست آپ کے براؤزر کے اسپیچ انجن پر منحصر ہے۔</p></details><details><summary>کون سا براؤزر بہتر کام کرتا ہے؟</summary><p>ڈیسک ٹاپ یا اینڈرائیڈ پر Chrome یا Edge بہتر نتائج دیتے ہیں کیونکہ یہ ٹول براؤزر کی اسپیچ ریکگنیشن استعمال کرتا ہے۔</p></details><details><summary>کیا سب ٹائٹلز ڈاؤن لوڈ کرسکتا ہوں؟</summary><p>جی ہاں۔ آپ متن کاپی کرسکتے ہیں یا اسے .txt فائل یا .srt سب ٹائٹل فائل کے طور پر ڈاؤن لوڈ کرسکتے ہیں۔</p></details><details><summary>کیا تیار کردہ متن میں ترمیم کرسکتا ہوں؟</summary><p>جی ہاں۔ متن ایک قابلِ ترمیم خانے میں ظاہر ہوتا ہے، جہاں آپ کاپی یا ڈاؤن لوڈ سے پہلے غلطیاں درست کرسکتے ہیں۔</p></details><details><summary>کیا میری فائل اپ لوڈ ہوتی ہے؟</summary><p>فائل آپ کے ڈیوائس پر پروسیس ہوتی ہے۔ شناخت براؤزر کے اسپیچ انجن سے ہوتی ہے، اور اگر براؤزر سپورٹ کرے تو ڈیوائس پر ہی شناخت کی جاتی ہے۔</p></details><p>مزید ٹولز: <a href="/ur/Tools/Video-to-Audio-Converter/">ویڈیو سے آڈیو کنورٹر</a> &middot; <a href="/ur/Tools/video-editor/">CloudCut AI ویڈیو ایڈیٹر</a> &middot; <a href="/ur/Tools/">تمام ٹولز</a></p></section>
+const auto = () => $("model").value === "auto";
+// the model's own code for a language: tinylid's "uz" → the variant picked for it ("uz-Cyrl"; the model's first by
+// default)
+const CODES = { nn: "no-Nynorsk", kmr: "ku-Kurmanji", ckb: "ku-Sorani" };
+function code(file, l) {
+  const M = MODELS.find(m => m.file === file);
+  l = CODES[l] || l;
+  return M.langs.includes(l) ? l : variantOf(M, l);
+}
+function variantOf(M, l) {
+  const v = M.langs.filter(t => base(t) === l);
+  let picked = null;
+  try { picked = localStorage.getItem("tinyasr.variant." + l); } catch {}
+  return v.includes(picked) ? picked : v[0] || l;
+}
+// the last language tinylid was sure of: where the next recording starts (this browser only)
+function savedLang() {
+  let l = null;
+  try { l = localStorage.getItem("tinyasr.lang"); } catch {}
+  return l in MODEL_OF ? l : null;
+}
+function lastLang() {
+  const l = savedLang();
+  const ui = (navigator.language || "en").slice(0, 2);
+  return l || (ui in MODEL_OF ? ui : "en");
+}
+function saveLang(l) { try { localStorage.setItem("tinyasr.lang", l); } catch {} }
 
-<script src="/lang.js" defer></script>
-</body>
+let worker, recording = null, recAudio = [], fileMode = false, ready = false;
+let paras = [[]], frozen = [], openW = [], tail = [];  // frozen words, per recording (paragraph)
+const loaded = {}, loading = {};
+
+function fillLangs() {
+  $("lang").hidden = auto();
+  if (auto()) return;
+  const M = MODELS[+$("model").value], keep = $("lang").value;
+  $("lang").innerHTML = M.langs.map(l => `<option value="${l}">${esc(langName(l))}</option>`).join("");
+  const ui = (navigator.language || "en").slice(0, 2);
+  const v = variantOf(M, ui);
+  $("lang").value = M.langs.includes(keep) ? keep : M.langs.includes(v) ? v : M.langs[0];
+}
+// a variant picked by hand ("uz-Cyrl") is the one auto-detect uses for its language too
+$("lang").addEventListener("change", () => {
+  const t = $("lang").value;
+  if (t.includes("-")) try { localStorage.setItem("tinyasr.variant." + base(t), t); } catch {}
+});
+
+const threads = self.crossOriginIsolated && typeof SharedArrayBuffer === "function" ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
+const get = f => fetch("https://dkaraush.github.io/tinyasr/web/" + f).then(r => { if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.arrayBuffer(); });
+function engineWorker(id) {
+  const src = URL.createObjectURL(new Blob([$("threads-src").textContent, $(id).textContent], { type: "text/javascript" }));
+  const w = new Worker(src);
+  // WebKit still needs the blob after the Worker constructor returns.
+  const release = () => URL.revokeObjectURL(src);
+  w.addEventListener("message", release, { once: true });
+  w.addEventListener("error", release, { once: true });
+  return w;
+}
+async function boot() {
+  $("model").insertAdjacentHTML("beforeend", `<option value="auto">زبان خود پہچانیں</option>`);
+  for (const [i, M] of MODELS.entries()) $("model").insertAdjacentHTML("beforeend", `<option value="${i}">${esc(M.name)}</option>`);
+  $("model").value = "auto";
+  fillLangs();
+  $("model").value = String(MODEL_OF.ur); fillLangs(); $("lang").value = "ur";
+  lidBoot().catch(err => console.warn("tinylid:", err));
+  const [wasm, vad, para, mt] = await Promise.all([
+    pick("tinyasr"),
+    fetchModelFile(BASE + "silero_vad.onnx").then(r => r.arrayBuffer()).then(gunzip),
+    fetchModelFile(BASE + "tinypar.tpar").then(r => r.arrayBuffer()).then(gunzip).catch(() => null),
+    threads > 1 ? pick("tinyasr-mt").catch(() => null) : null,
+  ]);
+  worker = engineWorker("worker-src");
+  worker.onmessage = onWorker;
+  worker.postMessage({ type: "init", wasm, vad, para, mt, threads, helper: $("helper-src").textContent }, [wasm, vad].concat(para ? [para] : []).concat(mt ? [mt] : []));
+}
+
+// download a model (with progress) and hand it to the worker; resolves once it is loaded there
+function getModel(i) {
+  const M = MODELS[i];
+  if (loaded[M.file]) return Promise.resolve();
+  if (loading[M.file]) return loading[M.file].p;
+  let done; const p = new Promise(r => done = r); loading[M.file] = { p, done };
+  (async () => {
+    const dl = $("dl"); dl.hidden = false;
+    const show = (a, b) => dl.innerHTML = `Downloading the ${esc(M.name)} model… <progress value="${a}" max="${b || 1}"></progress> ${(a / 1e6).toFixed(1)} / ${(b / 1e6).toFixed(1)} MB`;
+    try {
+      const r = await fetchModelFile(BASE + M.file);
+      const total = +r.headers.get("content-length") || M.mb * 1e6, rd = r.body.getReader(), parts = [];
+      let got = 0; show(0, total);
+      for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; show(got, total); }
+      dl.innerHTML = `Loading the ${esc(M.name)} model…`;
+      const buf = await gunzip(await new Blob(parts).arrayBuffer());
+      worker.postMessage({ type: "model", file: M.file, buf }, [buf]);
+    } catch (err) { dl.innerHTML = `Could not download ${esc(BASE + M.file)}: ${esc(err.message)}`; }
+  })();
+  return p;
+}
+
+// words as HTML: a space before each unless it is joined to the one before (Khmer syllables); words of paragraph pi are
+// clickable (play from there) and highlighted during playback once that paragraph has its audio
+function spans(ws, pi) {
+  const click = pi !== undefined && paraSrc[pi];
+  return ws.map((w, i) => {
+    if (w.text === "\n" || w.text === "\n\n") return w.text;
+    return (i && !w.join ? " " : "") +
+      (click ? `<span class="w click" data-t="${w.start.toFixed(2)}" data-p="${pi}">${esc(w.text)}</span>` : esc(w.text));
+  }).join("");
+}
+let follow = true;
+$("out").addEventListener("scroll", () => { const o = $("out"); follow = o.scrollTop + o.clientHeight >= o.scrollHeight - 40; });
+const frozenEl = document.createElement("span"), openEl = document.createElement("span"), tailEl = document.createElement("span");
+tailEl.className = "tail";
+function show() {
+  const out = $("out");
+  if (!frozen.length && !openW.length && !tail.length) { out.innerHTML = '<span class="empty">Transcript appears here. Record, or drop an audio or video file on the page.</span>'; return; }
+  if (!out.contains(frozenEl)) { out.innerHTML = ""; out.append(frozenEl, openEl, tailEl); }
+  openEl.innerHTML = (frozen.length && openW.length && !openW[0].join ? " " : "") + spans(openW);
+  tailEl.innerHTML = tail.length ? ((frozen.length || openW.length) && !tail[0].join ? " " : "") + spans(tail) : "";
+  if (follow) out.scrollTop = out.scrollHeight;
+}
+function renderFrozen() {
+  frozen = paras.flat();
+  frozenEl.innerHTML = paras.map((p, i) => p.length ? spans(p, i) : null).filter(x => x !== null).join("\n\n");
+}
+let paraSrc = [null];  // each paragraph's audio (a recording's WAV, a file): clicking its words plays it
+function newPara() { if (paras[paras.length - 1].length) { paras.push([]); paraSrc.push(null); } }
+function clearText() {
+  if (recording?.rec) recording.rec.cleared = true;
+  paraSrc.forEach(u => u && u.startsWith("blob:") && u !== $("player").src && URL.revokeObjectURL(u));
+  paras = [[]]; paraSrc = [null]; openW = []; tail = []; renderFrozen(); show();
+}
+
+let rtfHint = "";
+function onWorker(ev) {
+  const m = ev.data;
+  if (m.type === "ready") {
+    ready = true; ["mic", "model", "lang", "clear", "file"].forEach(id => $(id).disabled = false);
+    status(`Ready${m.threads > 1 ? ` (${m.threads} threads)` : ""}. پہلی مرتبہ منتخب زبان کا تقریباً 32 MB ماڈل ڈاؤن لوڈ ہوگا۔`);
+  } else if (m.type === "loaded") {
+    loaded[m.file] = true; $("dl").hidden = true; loading[m.file].done();
+  } else if (m.type === "error") {
+    status("Error: " + esc(m.text));
+  } else if (m.type === "events") {
+    if (m.reset) { paras[paras.length - 1].length = 0; openW = []; tail = []; renderFrozen(); }  // in place: rec.para stays this array
+    for (const e of m.ev) {
+      if (e.type === "commit") {
+        paras[paras.length - 1].push(...e.words); renderFrozen(); openW = []; tail = [];
+      } else if (e.type === "replace") {
+        const cur = paras[paras.length - 1]; cur.splice(0, cur.length, ...e.words); renderFrozen(); openW = []; tail = [];
+      } else if (e.type === "partial") { openW = e.open; tail = e.tail; }
+    }
+    show();
+  } else if (m.type === "progress") {
+    status(`Transcribing… <progress value="${m.done}" max="1"></progress> ${(100 * m.done).toFixed(0)}%`);
+  } else if (m.type === "filedone") {
+    status(`Done (${esc(langName(m.lang))}): ${(1 / m.rtf).toFixed(1)}× faster than real time on this device. Click a word to play from it.`);
+    busy(false);
+  }
+}
+function busy(b) { ["mic", "model", "lang", "file"].forEach(id => $(id).disabled = b); }
+// the language to recognize in: always one (picked by hand, or the last one tinylid was sure of)
+const theLang = () => auto() ? lastLang() : $("lang").value;
+
+// ---- language auto-detect (tinylid) ----
+let lid = null, lidLangs = null, lidSeq = 0;
+const lidWait = {};
+// the relaxed-SIMD build where the browser has it (the same results, faster), else the plain one
+const pick = name => get(name + "-relaxed.wasm").catch(() => null).then(b => b && WebAssembly.validate(b) ? b : get(name + ".wasm"));
+async function lidBoot() {
+  // tinylid is in tinyasr's WebAssembly (the same files the recognizer loads: cached after the first)
+  const [wasm, model, mt] = await Promise.all([
+    pick("tinyasr"),
+    fetchModelFile(BASE + "tinylid.bin").then(r => r.arrayBuffer()).then(gunzip),
+    threads > 1 ? pick("tinyasr-mt").catch(() => null) : null,
+  ]);
+  lid = engineWorker("lid-src");
+  lid.onmessage = ev => {
+    const m = ev.data;
+    if (m.type === "ready") lidLangs = m.langs;
+    else if (m.type === "probs") { lidWait[m.id]?.(m.probs); delete lidWait[m.id]; }
+  };
+  lid.postMessage({ type: "init", wasm, model, mt, threads, helper: $("helper-src").textContent }, [wasm, model].concat(mt ? [mt] : []));
+}
+// top language and its probability for 16 kHz audio, or null
+function detect(x) {
+  if (!lid || !lidLangs) return Promise.resolve(null);
+  const id = ++lidSeq;
+  return new Promise(res => {
+    lidWait[id] = probs => {
+      if (!probs) return res(null);
+      const top = [...probs].map((p, i) => ({ lang: lidLangs[i], p })).sort((a, b) => b.p - a.p).slice(0, 5);
+      res({ lang: top[0].lang, p: top[0].p, top });
+    };
+    lid.postMessage({ type: "predict", id, x }, [x.buffer]);
+  });
+}
+// Only the speech, as in the tinylid demo: 30 ms frames louder than the mic's own noise floor (+12 dB, at least
+// -55 dBFS), plus 200 ms around them. Pauses and room noise never reach tinylid.
+function speechOnly(a) {
+  const hop = 480, nf = Math.floor(a.length / hop);
+  if (!nf) return a.subarray(0, 0);
+  const db = new Float32Array(nf);
+  for (let f = 0; f < nf; f++) {
+    let e = 0;
+    for (let i = f * hop; i < (f + 1) * hop; i++) e += a[i] * a[i];
+    db[f] = 10 * Math.log10(e / hop + 1e-12);
+  }
+  const floor = [...db].sort((x, y) => x - y)[Math.floor(nf * 0.1)];
+  const thr = Math.max(floor + 12, -55), pad = Math.round(0.2 / 0.03);
+  const keep = new Uint8Array(nf);
+  for (let f = 0; f < nf; f++) if (db[f] > thr) for (let g = Math.max(0, f - pad); g <= Math.min(nf - 1, f + pad); g++) keep[g] = 1;
+  const out = new Float32Array(keep.reduce((s, k) => s + k, 0) * hop);
+  let o = 0;
+  for (let f = 0; f < nf; f++) if (keep[f]) { out.set(a.subarray(f * hop, (f + 1) * hop), o); o += hop; }
+  return out;
+}
+// tinylid on the first `sec` s of speech of x: {lang, p} when it is that sure (not "other"), null when it is not sure,
+// undefined when there is not that much speech yet
+async function verdict(x, sec, minP) {
+  const sp = speechOnly(x);
+  if (sp.length < sec * 16000) return undefined;
+  const r = await detect(sp.slice(0, sec * 16000));
+  if (r) showLid(r, sec, minP);
+  if (r) r.sure = r.p >= minP && r.lang !== "other";
+  return r;
+}
+// when tinylid is not sure: still one language, the likeliest it heard that a model recognizes ({lang, p}; null below 10%)
+const likeliest = r => r.top.find(t => t.lang in MODEL_OF && t.p >= 0.1) || null;
+// tinylid's last answer: its top 5 languages, the speech it heard, and whether that counted
+function showLid(r, sec, minP) {
+  const el = $("lid"); el.hidden = false;
+  el.textContent = `tinylid, ${sec.toFixed(1)} s of speech: ` + r.top.map(t => `${t.lang} ${Math.round(100 * t.p)}%`).join(" · ")
+    + (r.p >= minP && r.lang !== "other" ? "" : `  (not sure: needs ${Math.round(100 * minP)}%)`);
+}
+
+
+$("model").onchange = fillLangs;
+$("mic").onclick = async () => {
+  if (recording) { stopMic(); return; }
+  fileMode = false; $("player").style.display = "none"; $("save").hidden = true;
+  const startLang = auto() ? lastLang() : null;
+  const mi = auto() ? MODEL_OF[startLang] : +$("model").value;
+  busy(true);
+  try {
+    if (!loaded[MODELS[mi].file]) status("Downloading the model…");
+    await getModel(mi);
+    recAudio = [];
+    newPara();  // a new recording, a new paragraph
+    const rec = { lang: startLang, file: MODELS[mi].file, step: 0, busy: false, done: false, para: paras[paras.length - 1] };
+    let peak = 0, heard = 0, raw = true;
+    const onChunk = x => {
+      for (const v of x) peak = Math.max(peak, Math.abs(v));
+      heard += x.length;
+      // 2 s of (near) zeros from the raw microphone: some setups only deliver sound with the browser's own processing
+      // (gain control etc.); reopen it that way and keep recording. Still zeros: say which input it is.
+      if (heard >= 2 * 16000 && peak < 0.001 && recording?.rec === rec) {
+        if (raw) {
+          raw = false; heard = 0;
+          closeMic(recording);
+          openMic(false, onChunk).then(m => { if (recording?.rec === rec) Object.assign(recording, m); else closeMic(m); })
+            .catch(err => status("Microphone: " + esc(err.message)));
+        } else if (heard < 2 * 16000 + x.length) {
+          const t = recording.stream.getAudioTracks()[0], st = t?.getSettings?.() || {};
+          status(`No sound from the microphone "${esc(t?.label || "default")}" (${st.sampleRate || recording.ctx.sampleRate} Hz, peak ${peak ? (20 * Math.log10(peak)).toFixed(0) + " dBFS" : "exactly 0"}): it may be muted, or not the input you speak into.`);
+        }
+      }
+      recAudio.push(x.slice()); worker.postMessage({ type: "audio", x }, [x.buffer]);
+      if (auto()) autoStep(rec);
+    };
+    const { stream, ctx } = await openMic(true, onChunk);
+    worker.postMessage({ type: "start", file: MODELS[mi].file, lang: code(MODELS[mi].file, startLang || theLang()) });
+    recording = { stream, ctx, rec };
+    $("mic").disabled = false; $("mic").textContent = "■ Stop"; $("mic").classList.add("on");
+    status(auto() ? `Listening… (${esc(langName(startLang))}, detecting the language)` : "Listening…");
+  } catch (err) { busy(false); status("Microphone: " + esc(err.message)); }
+};
+// one detection at a time, at 1, 2 and 5 s of speech (pauses do not count); a sure answer that is not the current language switches
+// (the model downloads if needed; the recording so far is replayed into it)
+function autoStep(rec) {
+  if (rec.busy || rec.done || rec.step >= LID_AT.length) return;
+  const [sec, minP] = LID_AT[rec.step], n = recAudio.reduce((a, c) => a + c.length, 0);
+  if (n < sec * 16000) return;
+  rec.busy = true;
+  const x = new Float32Array(n); let k = 0; for (const c of recAudio) { x.set(c, k); k += c.length; }
+  verdict(x, sec, minP).then(r => {
+    rec.busy = false;
+    if (r !== undefined) rec.step++;  // that much speech heard: the next check waits for more
+    if (!r) return;
+    if (!r.sure) return;  // not sure: keep going (the next check hears more; at Stop the likeliest may be taken)
+    if (!(r.lang in MODEL_OF)) {
+      if (recording?.rec === rec) status(`Listening… this sounds like ${esc(langName(r.lang))} (${Math.round(100 * r.p)}%), which no model recognizes yet; staying with ${esc(langName(rec.lang))}`);
+      return;
+    }
+    if (r.lang === rec.lang) {
+      rec.confirmed = true; saveLang(r.lang);
+      if (recording?.rec === rec) status(`Listening… ${esc(langName(r.lang))} (detected, ${Math.round(100 * r.p)}%)`);
+      return;
+    }
+    if (rec.confirmed && r.p < 0.8) return;  // a confirmed language moves only on a clearly surer answer (no ru/uk flip-flop)
+    saveLang(r.lang); rec.confirmed = true;
+    switchTo(rec, r);
+  });
+}
+// at Stop: tinylid on all the speech of the recording (>= 0.5 s, <= 30 s), unless a check already confirmed the language
+async function finalCheck(rec) {
+  if (rec.confirmed || !recAudio.length) return;
+  const n = recAudio.reduce((a, c) => a + c.length, 0), x = new Float32Array(n);
+  let k = 0; for (const c of recAudio) { x.set(c, k); k += c.length; }
+  const sec = speechOnly(x).length / 16000;
+  if (sec < 0.5 || sec > 30) return;  // long recordings: the checks while recording decided (or the language stays)
+  const r = await verdict(x, sec, 0.6);
+  if (!r) return;
+  if (r.sure) {
+    if (!(r.lang in MODEL_OF)) return;
+    saveLang(r.lang);
+    if (r.lang !== rec.lang) switchTo(rec, r);
+    return;
+  }
+  // not sure (a short phrase, or noise): tinylid's likeliest language, unless that is little more than a guess (see
+  // LID_MOVE); then the recording stays in the language it was recognized in
+  const t = likeliest(r);
+  if (t && t.p >= LID_MOVE && t.lang !== rec.lang) switchTo(rec, t, false);
+}
+async function switchTo(rec, r, sure = true) {
+  const mi = MODEL_OF[r.lang];
+  if (recording?.rec === rec) status(`Listening… switching to ${esc(langName(r.lang))} (${Math.round(100 * r.p)}%)${loaded[MODELS[mi].file] ? "" : ", downloading its model"}`);
+  await getModel(mi);
+  if ((recording && recording.rec !== rec) || fileMode || rec.cleared || (rec.done && paras[paras.length - 1] !== rec.para)) return;  // something newer started meanwhile
+  rec.lang = r.lang; rec.file = MODELS[mi].file;
+  const live = recording?.rec === rec;
+  worker.postMessage({ type: "replay", file: rec.file, lang: code(rec.file, r.lang), chunks: recAudio.map(c => c.slice()), finish: !live });
+  const what = `${esc(langName(r.lang))} (${sure ? "detected" : "likeliest, not sure"}, ${Math.round(100 * r.p)}%)`;
+  status(live ? `Listening… ${what}` : `Done: ${what}`);
+}
+// The microphone at the device's own rate (a 16 kHz AudioContext on a 48 kHz input gives silence on some setups),
+// resampled to 16 kHz in the worklet (linear interpolation over a 3-tap average), 40 ms pieces to onChunk.
+// raw: without the browser's echo cancellation / noise suppression / gain control (the model was trained on raw audio).
+async function openMic(raw, onChunk) {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: raw ? { echoCancellation: false, noiseSuppression: false, autoGainControl: false } : true });
+  const ctx = new AudioContext();
+  const proc = `class P extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.t=0;this.p=0;this.q=0;this.o=[]}
+process(i){const c=i[0][0];if(!c)return true;const r=this.r,n=c.length,x=new Float32Array(n);
+for(let j=0;j<n;j++){const a=j>0?c[j-1]:this.p,b=c[j],d=j+1<n?c[j+1]:c[j];x[j]=r>=2?(a+b+d)/3:b}
+let t=this.t;while(t<n-1){const k=Math.floor(t),f=t-k,a=k<0?this.q:x[k];this.o.push(a+(x[k+1]-a)*f);t+=r}
+this.t=t-n;this.p=c[n-1];this.q=x[n-1];
+if(this.o.length>=640){const o=Float32Array.from(this.o);this.o=[];this.port.postMessage(o,[o.buffer])}return true}}
+registerProcessor("p",P)`;
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([proc], { type: "text/javascript" })));
+  const src = ctx.createMediaStreamSource(stream), node = new AudioWorkletNode(ctx, "p");
+  node.port.onmessage = ev => onChunk(ev.data);
+  src.connect(node);
+  if (ctx.state === "suspended") await ctx.resume();
+  return { stream, ctx };
+}
+function closeMic(m) { m.stream.getTracks().forEach(t => t.stop()); m.ctx.close(); }
+function stopMic() {
+  const r = recording; recording = null;
+  if (r.rec) r.rec.done = true;
+  closeMic(r);
+  if (auto() && r.rec && !r.rec.cleared) finalCheck(r.rec);
+  worker.postMessage({ type: "stop" });
+  $("mic").textContent = "● Record"; $("mic").classList.remove("on"); busy(false);
+  status("Stopped.");
+  $("save").hidden = !recAudio.length;
+  // the recording becomes playable: click a word to hear it from there, words light up as it plays
+  const pi = r.rec ? paras.indexOf(r.rec.para) : -1;
+  if (recAudio.length && pi >= 0) {
+    paraSrc[pi] = URL.createObjectURL(wav(recAudio));
+    const pl = $("player"); pl.src = paraSrc[pi]; pl.dataset.p = String(pi); pl.style.display = "block"; pl.style.height = "54px"; pl.style.background = "transparent";
+    renderFrozen(); show();
+  }
+}
+// The last recording as a 16 kHz mono 16-bit WAV: the exact audio the model heard.
+function wav(chunks) {
+  const n = chunks.reduce((a, c) => a + c.length, 0), b = new DataView(new ArrayBuffer(44 + 2 * n));
+  const str = (o, t) => [...t].forEach((ch, i) => b.setUint8(o + i, ch.charCodeAt(0)));
+  str(0, "RIFF"); b.setUint32(4, 36 + 2 * n, true); str(8, "WAVEfmt "); b.setUint32(16, 16, true);
+  b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 16000, true); b.setUint32(28, 32000, true);
+  b.setUint16(32, 2, true); b.setUint16(34, 16, true); str(36, "data"); b.setUint32(40, 2 * n, true);
+  let o = 44;
+  for (const c of chunks) for (const v of c) { b.setInt16(o, Math.max(-1, Math.min(1, v)) * 32767, true); o += 2; }
+  return new Blob([b], { type: "audio/wav" });
+}
+$("save").onclick = () => {
+  const a = document.createElement("a"), d = new Date();
+  a.href = URL.createObjectURL(wav(recAudio));
+  a.download = `tinyasr-${d.toISOString().slice(0, 19).replace(/[T:]/g, "-")}.wav`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+async function transcribeFile(f) {
+  if (!ready) return;
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const maxBytes = mobile ? 80*1024*1024 : 300*1024*1024;
+  if (f.size > maxBytes) { status("فائل بہت بڑی ہے؛ موبائل پر 80 MB اور کمپیوٹر پر 300 MB تک فائل استعمال کریں۔"); return; }
+  if (recording) stopMic();
+  fileMode = true; clearText(); $("save").hidden = true;
+  const pl = $("player"); pl.src = URL.createObjectURL(f); pl.style.display = "block"; pl.dataset.p = "0";
+  paraSrc[0] = pl.src;
+  const video = f.type.startsWith("video");
+  pl.style.height = video ? "" : "54px"; pl.style.background = video ? "#000" : "transparent";
+  busy(true);
+  try {
+    const mi = +$("model").value;
+    status(`Decoding ${esc(f.name)}…`);
+    const tmp = new AudioContext(), dec = await tmp.decodeAudioData(await f.arrayBuffer()); tmp.close();
+    const off = new OfflineAudioContext(1, Math.ceil(dec.duration * 16000), 16000);
+    const s = off.createBufferSource(); s.buffer = dec; s.connect(off.destination); s.start();
+    const x = (await off.startRendering()).getChannelData(0).slice();
+    let L = auto() ? null : theLang(), file = MODELS[mi]?.file;
+    if (auto()) {
+      // all the speech tinylid can take (<= 30 s; the more it hears, the surer it is), else the shorter windows; else the
+      // remembered language
+      let r = null;
+      const sp = speechOnly(x).length / 16000;
+      let first = null;
+      for (const [sec, minP] of [[Math.min(30, sp), 0.6], ...[...LID_AT].reverse()]) {
+        if (sec < 0.5) continue;
+        r = await verdict(x, sec, minP);
+        first = first || r;
+        if (r?.sure) break;
+      }
+      let mi2;
+      if (r?.sure && r.lang in MODEL_OF) { L = r.lang; mi2 = MODEL_OF[L]; saveLang(L); status(`Detected ${esc(langName(L))} (${Math.round(100 * r.p)}%)…`); }
+      else {
+        // not sure: the likeliest, unless that is little more than a guess (LID_MOVE) and there is a remembered language
+        const t = first && !first.sure ? likeliest(first) : null;
+        if (t && (t.p >= LID_MOVE || !savedLang())) { L = t.lang; mi2 = MODEL_OF[L]; status(`Language not clear; using the likeliest, ${esc(langName(L))} (${Math.round(100 * t.p)}%)…`); }
+        else { L = lastLang(); mi2 = MODEL_OF[L]; status(r?.sure ? `This sounds like ${esc(langName(r.lang))}, which no model recognizes yet; using ${esc(langName(L))}…` : `Language not clear; using ${esc(langName(L))}…`); }
+      }
+      file = MODELS[mi2].file;
+      await getModel(mi2);
+    } else await getModel(mi);
+    status("Transcribing…");
+    worker.postMessage({ type: "file", file, x, lang: code(file, L) }, [x.buffer]);
+  } catch (err) { busy(false); status("Could not decode the file: " + esc(err.message)); }
+}
+$("file").onchange = () => $("file").files[0] && transcribeFile($("file").files[0]);
+document.addEventListener("dragover", ev => ev.preventDefault());
+document.addEventListener("drop", ev => { ev.preventDefault(); ev.dataTransfer.files[0] && transcribeFile(ev.dataTransfer.files[0]); });
+$("clear").onclick = clearText;
+$("out").addEventListener("click", ev => {
+  const w = ev.target.closest(".w.click"); if (!w) return;
+  const pl = $("player"), t = +w.dataset.t;
+  if (pl.dataset.p !== w.dataset.p) {  // another paragraph: its own audio
+    pl.src = paraSrc[+w.dataset.p]; pl.dataset.p = w.dataset.p; pl.style.display = "block";
+    pl.addEventListener("loadedmetadata", () => { pl.currentTime = t; pl.play(); }, { once: true });
+  } else { pl.currentTime = t; pl.play(); }
+});
+$("player").addEventListener("timeupdate", () => {
+  const pl = $("player"), t = pl.currentTime; let cur = null;
+  document.querySelectorAll(".w.click").forEach(w => { w.classList.remove("now"); if (w.dataset.p === pl.dataset.p && +w.dataset.t <= t) cur = w; });
+  if (cur) cur.classList.add("now");
+});
+
+// threads need the page cross-origin isolated (COOP / COEP headers), which a static host (GitHub Pages) can't send:
+// sw.js adds them to every response; the first visit reloads once it controls the page (once: if isolation still
+// fails, e.g. service workers off, the page runs on one thread)
+if (!self.crossOriginIsolated && window.isSecureContext && "serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => {
+    let tried = false;
+    try { tried = sessionStorage.getItem("tinyasr.coi") === "1"; sessionStorage.setItem("tinyasr.coi", "1"); } catch {}
+    if (!tried) location.reload();
+  }).catch(err => console.warn("sw.js:", err));
+}
+boot().catch(err => status("Failed to start: " + esc(err.message)));
+</script>
+<script>(()=>{const $=id=>document.getElementById(id);const words=()=>paras.flat().filter(w=>w.text&&w.text!=="\\n"&&w.text!=="\\n\\n");const plain=()=>words().map(w=>w.text).join(" ").replace(/\\s+/g," ").trim();const save=(name,body,type)=>{const a=document.createElement("a"),u=URL.createObjectURL(new Blob(["\\ufeff",body],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)};$("copyText").onclick=async()=>{try{await navigator.clipboard.writeText(plain());$("copyText").textContent="کاپی ہوگیا"}catch(e){status("کاپی نہیں ہوسکا")}};$("saveTxt").onclick=()=>plain()&&save("transcript.txt",plain(),"text/plain;charset=utf-8");$("saveSrt").onclick=()=>{const w=words(),ts=n=>{n=Math.max(0,n||0);const h=n/3600|0,m=n%3600/60|0,s=n%60|0,ms=Math.round((n%1)*1000);return [h,m,s].map(x=>String(x).padStart(2,"0")).join(":")+","+String(ms).padStart(3,"0")};if(w.length)save("transcript.srt",w.map((x,i)=>(i+1)+"\\n"+ts(x.start)+" --> "+ts(x.end||x.start+1)+"\\n"+x.text+"\\n").join("\\n"),"application/x-subrip;charset=utf-8")}})();</script></body>
 </html>
