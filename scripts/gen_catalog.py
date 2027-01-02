@@ -1,11 +1,24 @@
 #!/usr/bin/env python3
 """Builds app-catalog.json for the Android app. Run from the repo root."""
-import os, re, json, glob, html
+import os, re, json, glob, html, urllib.parse
 cfg = json.load(open("site.config.json", encoding="utf-8"))
 SITE = cfg["siteUrl"].rstrip("/") + "/"
 UR = {"apps/": "ایپس", "Websites/": "ویب سائٹس", "personalized-printables/": "پرنٹ ایبلز", "blog/": "بلاگ"}
 
+def tool_art():
+    # folder -> picture, read from the Tools page so the app matches the website
+    if not os.path.isfile("Tools/index.html"): return {}
+    s = open("Tools/index.html", encoding="utf-8", errors="ignore").read()
+    css = dict(re.findall(r"""\.tool\[data-thumb="(\d+)"\]::before\{background-image:url\('/([^']+)'\)""", s))
+    art = {}
+    for n, card in re.findall(r'<article\b[^>]*data-thumb="(\d+)"[^>]*>(.*?)</article>', s, re.S):
+        h = re.search(r'href="(?:https://mansoorkhanacademy\.github\.io)?/(Tools/[^"#?]+/)"', card)
+        if h and n in css: art[urllib.parse.unquote(h.group(1))] = css[n]
+    return art
+
 def picture(folder, s):
+    art = tool_art().get(folder)
+    if art: return art
     key = folder.strip("/").replace("/", "-")
     for f in ("img/banners/%s.webp" % key, "img/banners/%s.jpg" % key, "img/banners/%s.png" % key,
               folder + "feature.png"):
