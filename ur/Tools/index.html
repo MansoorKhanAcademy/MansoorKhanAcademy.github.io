@@ -38,6 +38,37 @@
 [data-thumb="15"]::before{background-position:60% 100%}
 [data-thumb="16"]::before{background-position:80% 100%}
 [data-thumb="17"]::before{background-position:100% 100%}
+
+/* premium-tool-cards-2027 */
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;align-items:stretch}
+.tool[data-thumb]{position:relative;display:flex;flex-direction:column;min-width:0;min-height:365px;padding:0 0 18px;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#fff,#f2f7fb);box-shadow:0 10px 28px rgba(20,43,65,.09);transition:transform .2s,border-color .2s,box-shadow .2s}
+.tool[data-thumb]:hover{transform:translateY(-5px);border-color:#0f9b8e;box-shadow:0 18px 36px rgba(15,118,110,.16)}
+.tool[data-thumb]::before{content:"";display:block;flex:none;width:100%;height:170px;margin:0 0 14px;border-radius:0;background-color:#18344d;background-image:url('/assets/tools/tool-thumbnails.webp'),radial-gradient(circle at 50% 45%,rgba(45,212,191,.24),transparent 55%),linear-gradient(125deg,#123b50,#087f73 58%,#155e75);background-repeat:no-repeat;background-size:768px 384px,cover,cover}
+.tool[data-thumb] .tooltop{display:none}
+.tool[data-thumb] h3{margin:0 17px 7px;font-size:1.08rem;line-height:1.65;color:#153b3a}
+.tool[data-thumb] p{margin:0 17px 15px;font-size:.88rem;line-height:1.85;color:#526778;flex:1}
+.tool[data-thumb] .tag{margin:0 17px;padding:4px 12px;border-radius:99px;background:#e1f5f1;color:#087f73;font-size:.77rem}
+.tool[data-thumb="0"]::before{background-position:calc(50% + 320px) calc(50% + 128px),center,center}
+.tool[data-thumb="1"]::before{background-position:calc(50% + 192px) calc(50% + 128px),center,center}
+.tool[data-thumb="2"]::before{background-position:calc(50% + 64px) calc(50% + 128px),center,center}
+.tool[data-thumb="3"]::before{background-position:calc(50% + -64px) calc(50% + 128px),center,center}
+.tool[data-thumb="4"]::before{background-position:calc(50% + -192px) calc(50% + 128px),center,center}
+.tool[data-thumb="5"]::before{background-position:calc(50% + -320px) calc(50% + 128px),center,center}
+.tool[data-thumb="6"]::before{background-position:calc(50% + 320px) calc(50% + 0px),center,center}
+.tool[data-thumb="7"]::before{background-position:calc(50% + 192px) calc(50% + 0px),center,center}
+.tool[data-thumb="8"]::before{background-position:calc(50% + 64px) calc(50% + 0px),center,center}
+.tool[data-thumb="9"]::before{background-position:calc(50% + -64px) calc(50% + 0px),center,center}
+.tool[data-thumb="10"]::before{background-position:calc(50% + -192px) calc(50% + 0px),center,center}
+.tool[data-thumb="11"]::before{background-position:calc(50% + -320px) calc(50% + 0px),center,center}
+.tool[data-thumb="12"]::before{background-position:calc(50% + 320px) calc(50% + -128px),center,center}
+.tool[data-thumb="13"]::before{background-position:calc(50% + 192px) calc(50% + -128px),center,center}
+.tool[data-thumb="14"]::before{background-position:calc(50% + 64px) calc(50% + -128px),center,center}
+.tool[data-thumb="15"]::before{background-position:calc(50% + -64px) calc(50% + -128px),center,center}
+.tool[data-thumb="16"]::before{background-position:calc(50% + -192px) calc(50% + -128px),center,center}
+.tool[data-thumb="17"]::before{background-position:calc(50% + -320px) calc(50% + -128px),center,center}
+@media(prefers-color-scheme:dark){.tool[data-thumb]{background:linear-gradient(160deg,#18283a,#111d2d);border-color:#30445a;box-shadow:0 10px 28px rgba(0,0,0,.2)}.tool[data-thumb] h3{color:#effaf7}.tool[data-thumb] p{color:#b8c8d5}.tool[data-thumb] .tag{background:#173f3b;color:#72e2cf}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tool[data-thumb]{min-height:345px;border-radius:17px}.tool[data-thumb]::before{height:125px;margin-bottom:11px}.tool[data-thumb] h3{margin-inline:11px;font-size:.96rem}.tool[data-thumb] p{margin-inline:11px;font-size:.8rem;line-height:1.7}.tool[data-thumb] .tag{margin-inline:11px;font-size:.72rem;padding:3px 9px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.tool[data-thumb]{min-height:0}.tool[data-thumb]::before{height:150px}}
 </style></head><body><div class="wrap"><header class="top"><a class="brand" href="/ur/">منصور خان اکیڈمی</a><a class="lang" href="/Tools/" hreflang="en">English</a></header>
 <main><section class="hero"><div class="eyebrow">منصور خان اکیڈمی • مفت آن لائن سہولیات</div><h1>اپنے کام کے لیے مفید آن لائن ٹولز</h1><p>ویڈیو، آڈیو، تحریر، حساب اور ڈیزائن کے ٹولز براہِ راست اپنے براؤزر میں استعمال کریں۔ زیادہ تر ٹولز کے لیے اکاؤنٹ یا انسٹالیشن کی ضرورت نہیں۔</p><div class="search"><input id="toolSearch" type="search" placeholder="ٹول تلاش کریں، مثلاً ویڈیو، پاس ورڈ یا تصویر" aria-label="ٹول تلاش کریں"></div></section>
 <div class="section-head"><h2>تمام ٹولز</h2><span class="count" id="count">18 ٹولز</span></div>

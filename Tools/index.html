@@ -102,6 +102,36 @@ footer a{margin:0 8px;color:var(--muted)}
 [data-thumb="15"]::before{background-position:60% 100%}
 [data-thumb="16"]::before{background-position:80% 100%}
 [data-thumb="17"]::before{background-position:100% 100%}
+
+/* premium-tool-cards-2027 */
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:20px;align-items:stretch}
+.tool.ext[data-thumb]{position:relative;display:flex;flex-direction:column;min-width:0;min-height:370px;padding:0 0 20px;overflow:hidden;border:1px solid rgba(167,139,250,.24);border-radius:22px;background:linear-gradient(160deg,rgba(30,34,62,.96),rgba(13,19,38,.98));box-shadow:0 12px 30px rgba(0,0,0,.2);transition:transform .22s,border-color .22s,box-shadow .22s}
+.tool.ext[data-thumb]:hover{transform:translateY(-5px);border-color:rgba(196,181,253,.72);box-shadow:0 20px 42px rgba(91,63,170,.2)}
+.tool.ext[data-thumb]::before{content:"";display:block;flex:none;width:100%;height:174px;margin:0 0 17px;border-radius:0;background-color:#18264b;background-image:url('/assets/tools/tool-thumbnails.webp'),radial-gradient(circle at 50% 45%,rgba(139,92,246,.32),transparent 54%),linear-gradient(125deg,#18264b,#26345c 55%,#164b5b);background-repeat:no-repeat;background-size:768px 384px,cover,cover}
+.tool.ext[data-thumb] h3{padding:0 20px;margin:0 0 8px;font-size:1.2rem;line-height:1.45;color:#f8f7ff}
+.tool.ext[data-thumb] .d{padding:0 20px;margin:0 0 18px;color:#bdc7df;font-size:.92rem;line-height:1.75;flex:1}
+.tool.ext[data-thumb] .b{align-self:flex-start;margin:0 20px;padding:10px 17px;border-radius:12px;background:linear-gradient(120deg,#8055e8,#d04b9c);box-shadow:0 6px 16px rgba(139,92,246,.2)}
+.tool.ext[data-thumb] .b:hover{filter:brightness(1.12)}
+.tool.ext[data-thumb="0"]::before{background-position:calc(50% + 320px) calc(50% + 128px),center,center}
+.tool.ext[data-thumb="1"]::before{background-position:calc(50% + 192px) calc(50% + 128px),center,center}
+.tool.ext[data-thumb="2"]::before{background-position:calc(50% + 64px) calc(50% + 128px),center,center}
+.tool.ext[data-thumb="3"]::before{background-position:calc(50% + -64px) calc(50% + 128px),center,center}
+.tool.ext[data-thumb="4"]::before{background-position:calc(50% + -192px) calc(50% + 128px),center,center}
+.tool.ext[data-thumb="5"]::before{background-position:calc(50% + -320px) calc(50% + 128px),center,center}
+.tool.ext[data-thumb="6"]::before{background-position:calc(50% + 320px) calc(50% + 0px),center,center}
+.tool.ext[data-thumb="7"]::before{background-position:calc(50% + 192px) calc(50% + 0px),center,center}
+.tool.ext[data-thumb="8"]::before{background-position:calc(50% + 64px) calc(50% + 0px),center,center}
+.tool.ext[data-thumb="9"]::before{background-position:calc(50% + -64px) calc(50% + 0px),center,center}
+.tool.ext[data-thumb="10"]::before{background-position:calc(50% + -192px) calc(50% + 0px),center,center}
+.tool.ext[data-thumb="11"]::before{background-position:calc(50% + -320px) calc(50% + 0px),center,center}
+.tool.ext[data-thumb="12"]::before{background-position:calc(50% + 320px) calc(50% + -128px),center,center}
+.tool.ext[data-thumb="13"]::before{background-position:calc(50% + 192px) calc(50% + -128px),center,center}
+.tool.ext[data-thumb="14"]::before{background-position:calc(50% + 64px) calc(50% + -128px),center,center}
+.tool.ext[data-thumb="15"]::before{background-position:calc(50% + -64px) calc(50% + -128px),center,center}
+.tool.ext[data-thumb="16"]::before{background-position:calc(50% + -192px) calc(50% + -128px),center,center}
+.tool.ext[data-thumb="17"]::before{background-position:calc(50% + -320px) calc(50% + -128px),center,center}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tool.ext[data-thumb]{min-height:340px;border-radius:17px}.tool.ext[data-thumb]::before{height:126px;margin-bottom:12px}.tool.ext[data-thumb] h3{padding:0 12px;font-size:1rem}.tool.ext[data-thumb] .d{padding:0 12px;font-size:.82rem;line-height:1.65}.tool.ext[data-thumb] .b{margin:0 12px;padding:8px 12px;font-size:.82rem}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.tool.ext[data-thumb]{min-height:0}.tool.ext[data-thumb]::before{height:150px}}
 </style>
 
 <link rel="alternate" hreflang="ur" href="https://mansoorkhanacademy.github.io/ur/Tools/">
