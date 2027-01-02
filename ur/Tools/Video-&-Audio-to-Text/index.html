@@ -75,6 +75,7 @@ progress { width: 160px; height: 8px; vertical-align: middle; }
   <div id="lid" hidden></div>
   <video id="player" controls></video>
   <div id="out" contenteditable="true" spellcheck="false"><span class="empty">آپ کا تیار کردہ متن یہاں ظاہر ہوگا۔ ویڈیو یا آڈیو فائل منتخب کریں۔</span></div><div class="exports"><button id="copyText">متن کاپی کریں</button><button id="saveTxt">TXT ڈاؤن لوڈ</button><button id="saveSrt">SRT ڈاؤن لوڈ</button></div>
+<p class="sub" style="margin-top:14px">پشتو کے لیے پرانا براؤزر اسپیچ ریکگنیشن طریقہ: <a href="browser-fallback.html">متبادل ٹول کھولیں</a></p>
 </main>
 
 <script id="threads-src" type="text/plain">
@@ -287,7 +288,7 @@ onmessage = async ev => {
 
 <script>
 const $ = id => document.getElementById(id);
-const status = s => $("status").innerHTML = s;
+const status = s => { let t=String(s); for (const [a,b] of [["Ready","تیار"],["Listening…","سن رہا ہے…"],["Stopped.","روک دیا گیا۔"],["Decoding ","فائل پڑھی جا رہی ہے: "],["Transcribing…","متن تیار ہو رہا ہے…"],["Done (","مکمل ("],["Could not decode the file:","فائل پڑھی نہیں جا سکی: "],["Error:","خرابی: "]]) t=t.replace(a,b); $("status").innerHTML=t; };
 const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 
 // models next to the page (repository root: models/); downloaded on first use. They're stored gzip-compressed
@@ -836,8 +837,8 @@ $("save").onclick = () => {
 async function transcribeFile(f) {
   if (!ready) return;
   const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  const maxBytes = mobile ? 80*1024*1024 : 300*1024*1024;
-  if (f.size > maxBytes) { status("فائل بہت بڑی ہے؛ موبائل پر 80 MB اور کمپیوٹر پر 300 MB تک فائل استعمال کریں۔"); return; }
+  const maxBytes = mobile ? 50*1024*1024 : 200*1024*1024;
+  if (f.size > maxBytes) { status("فائل بہت بڑی ہے؛ موبائل پر 50 MB اور کمپیوٹر پر 200 MB تک فائل استعمال کریں۔"); return; }
   if (recording) stopMic();
   fileMode = true; clearText(); $("save").hidden = true;
   const pl = $("player"); pl.src = URL.createObjectURL(f); pl.style.display = "block"; pl.dataset.p = "0";
@@ -848,6 +849,9 @@ async function transcribeFile(f) {
   try {
     const mi = +$("model").value;
     status(`Decoding ${esc(f.name)}…`);
+    await new Promise((resolve,reject)=>{if(pl.readyState>=1)resolve();else{pl.onloadedmetadata=resolve;pl.onerror=()=>reject(new Error("ویڈیو کی معلومات نہیں پڑھی جا سکیں۔"))}});
+    const maxSeconds = mobile ? 600 : 3600;
+    if (Number.isFinite(pl.duration) && pl.duration > maxSeconds) throw new Error("فائل بہت طویل ہے؛ موبائل پر 10 منٹ اور کمپیوٹر پر 60 منٹ تک محدود رکھیں۔");
     const tmp = new AudioContext(), dec = await tmp.decodeAudioData(await f.arrayBuffer()); tmp.close();
     const off = new OfflineAudioContext(1, Math.ceil(dec.duration * 16000), 16000);
     const s = off.createBufferSource(); s.buffer = dec; s.connect(off.destination); s.start();
