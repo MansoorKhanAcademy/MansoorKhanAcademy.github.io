@@ -75,6 +75,7 @@ progress { width: 160px; height: 8px; vertical-align: middle; }
   <div id="lid" hidden></div>
   <video id="player" controls></video>
   <div id="out" contenteditable="true" spellcheck="false"><span class="empty">Your transcript will appear here. Choose an audio or video file.</span></div><div class="exports"><button id="copyText">Copy text</button><button id="saveTxt">TXT download</button><button id="saveSrt">SRT download</button></div>
+<p class="sub" style="margin-top:14px">For Pashto, use the legacy browser speech recognition method: <a href="browser-fallback.html">Open alternative tool</a></p>
 </main>
 
 <script id="threads-src" type="text/plain">
@@ -835,8 +836,8 @@ $("save").onclick = () => {
 async function transcribeFile(f) {
   if (!ready) return;
   const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  const maxBytes = mobile ? 80*1024*1024 : 300*1024*1024;
-  if (f.size > maxBytes) { status("File too large. Use up to 80 MB on mobile or 300 MB on desktop."); return; }
+  const maxBytes = mobile ? 50*1024*1024 : 200*1024*1024;
+  if (f.size > maxBytes) { status("File too large. Use up to 50 MB on mobile or 200 MB on desktop."); return; }
   if (recording) stopMic();
   fileMode = true; clearText(); $("save").hidden = true;
   const pl = $("player"); pl.src = URL.createObjectURL(f); pl.style.display = "block"; pl.dataset.p = "0";
@@ -847,6 +848,9 @@ async function transcribeFile(f) {
   try {
     const mi = +$("model").value;
     status(`Decoding ${esc(f.name)}…`);
+    await new Promise((resolve,reject)=>{if(pl.readyState>=1)resolve();else{pl.onloadedmetadata=resolve;pl.onerror=()=>reject(new Error("Could not read media metadata."))}});
+    const maxSeconds = mobile ? 600 : 3600;
+    if (Number.isFinite(pl.duration) && pl.duration > maxSeconds) throw new Error("File is too long; limit mobile files to 10 minutes and desktop files to 60 minutes.");
     const tmp = new AudioContext(), dec = await tmp.decodeAudioData(await f.arrayBuffer()); tmp.close();
     const off = new OfflineAudioContext(1, Math.ceil(dec.duration * 16000), 16000);
     const s = off.createBufferSource(); s.buffer = dec; s.connect(off.destination); s.start();
