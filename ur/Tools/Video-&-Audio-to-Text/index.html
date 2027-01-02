@@ -492,7 +492,7 @@ $("lang").addEventListener("change", () => {
 });
 
 const threads = self.crossOriginIsolated && typeof SharedArrayBuffer === "function" ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
-const get = f => fetch("https://dkaraush.github.io/tinyasr/web/" + f).then(r => { if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.arrayBuffer(); });
+const get = f => fetch("https://cdn.jsdelivr.net/gh/dkaraush/tinyasr@main/web/" + f).then(r => { if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.arrayBuffer(); });
 function engineWorker(id) {
   const src = URL.createObjectURL(new Blob([$("threads-src").textContent, $(id).textContent], { type: "text/javascript" }));
   const w = new Worker(src);
