@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="111 110 290 290">
-  <defs><clipPath id="face"><circle cx="256" cy="255" r="145"/></clipPath></defs>
-  <circle cx="256" cy="255" r="145" fill="#fff"/>
-  <image href="/logo-mansoor.png" x="0" y="0" width="512" height="512" preserveAspectRatio="none" clip-path="url(#face)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 95 220 220">
+  <defs>
+    <clipPath id="portrait"><circle cx="240" cy="205" r="110"/></clipPath>
+  </defs>
+  <image href="/img/mansoor-khan.webp" x="0" y="0" width="480" height="480" preserveAspectRatio="none" clip-path="url(#portrait)"/>
 </svg>
