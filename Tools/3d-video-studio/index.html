@@ -56,9 +56,9 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:22px}a{co
 <h2>Create your scene</h2>
 <label for="prompt">Describe what should happen</label>
 <textarea id="prompt" maxlength="500" placeholder="Example: A person walks along a rainy city street at night while a car passes.">A person walks along a city street at sunset.</textarea>
-<p class="hint">English or Urdu instructions can be used. The first prototype recognizes common scene words and combines them with its built-in 3D objects.</p>
+<p class="hint">English and Urdu scene keywords are recognized locally. Choose Auto detect to let the description select a scene, or choose one manually.</p><div class="grid2" style="margin-top:9px"><button class="secondary preset" type="button" data-scene="city" data-prompt="A red car drives along a modern city street at sunset.">City preset</button><button class="secondary preset" type="button" data-scene="forest" data-prompt="A river flows through a green forest in the morning.">Forest preset</button><button class="secondary preset" type="button" data-scene="coast" data-prompt="Waves move along a sunny tropical coastline.">Coast preset</button><button class="secondary preset" type="button" data-scene="space" data-prompt="A planet floats through deep space among stars.">Space preset</button></div>
 <div class="grid2">
-<div><label for="scene">Scene type</label><select id="scene"><option value="city">City street</option><option value="forest">Forest and river</option><option value="coast">Coastline</option><option value="space">Space scene</option></select></div>
+<div><label for="scene">Scene type</label><select id="scene"><option value="auto">Auto detect from description</option><option value="city">City street</option><option value="forest">Forest and river</option><option value="coast">Coastline</option><option value="space">Space scene</option></select></div>
 <div><label for="duration">Video duration</label><select id="duration"><option value="8">8 seconds</option><option value="12" selected>12 seconds</option><option value="20">20 seconds</option></select></div>
 </div>
 <div class="grid2">
@@ -109,17 +109,19 @@ function init(){
   buildScene();window.addEventListener('resize',resize);animate();$('engineState').textContent='3D engine ready';buildBtn.disabled=false;recordBtn.disabled=false;setStatus('Ready. Edit the description and build your scene.');
  }catch(e){$('engineState').textContent='WebGL unavailable';setStatus('This browser or device could not start WebGL. Try a newer browser or a device with graphics acceleration.');console.error(e)}
 }
-function clearScene(){for(const o of actors){scene.remove(o);o.traverse?.(n=>{if(n.geometry)n.geometry.dispose()})}actors=[];person=null;car=null;rain=null}
+function clearScene(){for(const o of actors){scene.remove(o);o.traverse?.(n=>{if(n.geometry)n.geometry.dispose();if(n.material){const ms=Array.isArray(n.material)?n.material:[n.material];ms.forEach(m=>m.dispose())}})}actors=[];person=null;car=null;rain=null}
 function buildScene(){
- clearScene();const prompt=$('prompt').value.toLowerCase(),type=$('scene').value;
- const isRain=/rain|بارش|بارش|بارش میں/.test(prompt),night=/night|dark|رات|اندھیرا/.test(prompt),sunset=/sunset|evening|شام|غروب/.test(prompt),wantsPerson=/person|man|woman|walk|walking|شخص|آدمی|عورت|چل/.test(prompt),wantsCar=/car|vehicle|گاڑی|کار/.test(prompt);
+ clearScene();const prompt=$('prompt').value.toLowerCase();
+ const autoType=/forest|woods|tree|جنگل|درخت|دریا/.test(prompt)?'forest':/coast|beach|ocean|sea|سمندر|ساحل|موج/.test(prompt)?'coast':/space|planet|star|سیارہ|خلاء|ستار/.test(prompt)?'space':'city';
+ const type=$('scene').value==='auto'?autoType:$('scene').value;
+ const isRain=/rain|storm|بارش|موسلا دھار/.test(prompt),night=/night|dark|رات|اندھیرا/.test(prompt),sunset=/sunset|evening|dusk|شام|غروب/.test(prompt),wantsPerson=/person|man|woman|walk|walking|شخص|آدمی|عورت|چل/.test(prompt),wantsCar=/car|vehicle|گاڑی|کار/.test(prompt);
  const sky=night?0x101a35:sunset?0x9d624e:type==='space'?0x080d25:type==='coast'?0x8bb8d2:type==='forest'?0x8aab8a:0x718ca8;
  scene.background=new THREE.Color(sky);scene.fog=new THREE.Fog(sky,18,75);
  const ground=mat(type==='forest'?'#385b3d':type==='coast'?'#b8a477':type==='space'?'#10182c':'#333b49');
  actors.push(box(scene,100,.3,100,ground,0,-.25,0));
  if(type==='city'){
   actors.push(box(scene,9,.08,70,mat('#202733'),0,-.05,0));
-  for(let z=-27;z<34;z+=6){box(scene,.12,.025,1.1,mat('#e9d79b'),0,.01,z)}
+  for(let z=-27;z<34;z+=6){actors.push(box(scene,.12,.025,1.1,mat('#e9d79b'),0,.01,z))}
   for(let side of [-1,1])for(let i=0;i<8;i++){let z=-26+i*7,w=3+seeded(i+side*4)*2,h=5+seeded(i+20+side)*13,x=side*(7+seeded(i+5)*2);let b=new THREE.Group();box(b,w,h,5,mat(['#657184','#7c6b66','#4e6073','#8a7d70'][i%4]),0,h/2,0);for(let yy=1.3;yy<h-.7;yy+=1.8)for(let xx=-w/2+.5;xx<w/2-.3;xx+=.85)box(b,.35,.48,.035,mat(night?'#ffd27a':'#9dc7d8'),xx,yy,2.52);b.position.set(x,0,z);scene.add(b);actors.push(b)}
   for(let z=-20;z<25;z+=10)for(let side of [-1,1]){let l=new THREE.Group();cylinder(l,.045,.06,4,mat('#303b4d'),0,2,0);sphere(l,.22,mat(night?'#ffe4a1':'#dce8ee'),0,4,0);l.position.set(side*5,0,z);scene.add(l);actors.push(l)}
  }else if(type==='forest'){
@@ -132,8 +134,9 @@ function buildScene(){
   scene.background=new THREE.Color('#050819');scene.fog=null;const planet=sphere(scene,5,mat('#5c75a9',.45,.3),0,5,-22);actors.push(planet);for(let i=0;i<170;i++){const star=sphere(scene,.035,mat('#ffffff',.2), (seeded(i)-.5)*60,seeded(i+30)*28-3,-10-seeded(i+50)*45);actors.push(star)}
  }
  if(wantsPerson||type==='city'){person=makePerson();scene.add(person);actors.push(person)}
- if(wantsCar&&type==='city'){car=new THREE.Group();box(car,2.1,.65,3.8,mat('#b33e49',.35,.25),0,.75,0);box(car,1.6,.55,1.7,mat('#9ec6d8',.2,.2),0,1.28,-.1);for(let x of [-.9,.9])for(let z of [-1.15,1.15])cylinder(car,.32,.32,.2,mat('#11151d'),.0,.4,0).rotation.z=Math.PI/2, sphere(car,.08,mat('#eee4c7'),x, .75, z);car.position.set(0,0,-7);scene.add(car);actors.push(car)}
+ if(wantsCar&&type==='city'){car=new THREE.Group();box(car,2.1,.65,3.8,mat('#b33e49',.35,.25),0,.75,0);box(car,1.6,.55,1.7,mat('#9ec6d8',.2,.2),0,1.28,-.1);for(let x of [-.9,.9])for(let z of [-1.15,1.15]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.22,20),mat('#10151d'));wheel.rotation.z=Math.PI/2;wheel.position.set(x,.42,z);car.add(wheel)}for(let x of [-.72,.72]){box(car,.28,.16,.05,mat('#ffe6a3'),x,.78,1.92);box(car,.28,.16,.05,mat('#e84b42'),x,.78,-1.92)}car.position.set(0,0,-7);scene.add(car);actors.push(car)}
  if(isRain){const n=type==='space'?0:650,geo=new THREE.BufferGeometry(),positions=new Float32Array(n*3);for(let i=0;i<n;i++){positions[i*3]=(seeded(i)-.5)*35;positions[i*3+1]=seeded(i+2)*18;positions[i*3+2]=(seeded(i+5)-.5)*45}geo.setAttribute('position',new THREE.BufferAttribute(positions,3));rain=new THREE.Points(geo,new THREE.PointsMaterial({color:0xb7d9ef,size:.055,transparent:true,opacity:.72}));scene.add(rain);actors.push(rain)}
+ if(sunset||night){const orb=sphere(scene,sunset?1.8:1.15,mat(sunset?'#ffbd72':'#dce7ff',.4,.05),-10,sunset?7:10,-30);actors.push(orb)}
  const cam=$('motion').value;camera.position.set(cam==='static'?0:7,6,cam==='orbit'?12:14);camera.lookAt(0,2,-3);
  setStatus('Scene built. Press Record Video to capture the animation.');
 }
@@ -160,6 +163,7 @@ function finishRecording(){if(activeStream){activeStream.getTracks().forEach(t=>
 function stopRecording(){if(recording&&recording.state!=='inactive'){recording.stop()} }
 buildBtn.addEventListener('click',()=>{if(recording)return;buildScene()});recordBtn.addEventListener('click',startRecording);stopBtn.addEventListener('click',stopRecording);
 $('scene').addEventListener('change',()=>{if(!recording)buildScene()});$('motion').addEventListener('change',()=>{if(!recording)buildScene()});
+document.querySelectorAll('.preset').forEach(btn=>btn.addEventListener('click',()=>{$('scene').value=btn.dataset.scene;$('prompt').value=btn.dataset.prompt;buildScene()}));
 init();
 </script>
 </body>
