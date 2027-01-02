@@ -18,7 +18,8 @@
   "Tools/ai-video-prompt-builder/",
   "contact/",
   "privacy-policy/",
-  "terms/"
+  "terms/",
+  "Tools/text-to-speech/"
  ],
  "excludeFromSitemap": [],
  "labels": {
