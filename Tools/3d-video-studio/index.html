@@ -116,17 +116,17 @@ function buildScene(){
  const sky=night?0x101a35:sunset?0x9d624e:type==='space'?0x080d25:type==='coast'?0x8bb8d2:type==='forest'?0x8aab8a:0x718ca8;
  scene.background=new THREE.Color(sky);scene.fog=new THREE.Fog(sky,18,75);
  const ground=mat(type==='forest'?'#385b3d':type==='coast'?'#b8a477':type==='space'?'#10182c':'#333b49');
- box(scene,100,.3,100,ground,0,-.25,0);
+ actors.push(box(scene,100,.3,100,ground,0,-.25,0));
  if(type==='city'){
-  box(scene,9,.08,70,mat('#202733'),0,-.05,0);
+  actors.push(box(scene,9,.08,70,mat('#202733'),0,-.05,0));
   for(let z=-27;z<34;z+=6){box(scene,.12,.025,1.1,mat('#e9d79b'),0,.01,z)}
   for(let side of [-1,1])for(let i=0;i<8;i++){let z=-26+i*7,w=3+seeded(i+side*4)*2,h=5+seeded(i+20+side)*13,x=side*(7+seeded(i+5)*2);let b=new THREE.Group();box(b,w,h,5,mat(['#657184','#7c6b66','#4e6073','#8a7d70'][i%4]),0,h/2,0);for(let yy=1.3;yy<h-.7;yy+=1.8)for(let xx=-w/2+.5;xx<w/2-.3;xx+=.85)box(b,.35,.48,.035,mat(night?'#ffd27a':'#9dc7d8'),xx,yy,2.52);b.position.set(x,0,z);scene.add(b);actors.push(b)}
   for(let z=-20;z<25;z+=10)for(let side of [-1,1]){let l=new THREE.Group();cylinder(l,.045,.06,4,mat('#303b4d'),0,2,0);sphere(l,.22,mat(night?'#ffe4a1':'#dce8ee'),0,4,0);l.position.set(side*5,0,z);scene.add(l);actors.push(l)}
  }else if(type==='forest'){
   const trunk=mat('#5b3e2b'),leaves=mat('#2e714d');for(let i=0;i<55;i++){let x=(seeded(i+2)-.5)*42,z=(seeded(i+90)-.5)*55;if(Math.abs(x)<3)continue;let h=3+seeded(i+12)*4;let t=new THREE.Group();cylinder(t,.18,.25,h*.55,trunk,0,h*.27,0);const crown=new THREE.Mesh(new THREE.ConeGeometry(1.5+seeded(i)*.8,h*.7,7),leaves);crown.position.y=h*.85;t.add(crown);t.position.set(x,0,z);scene.add(t);actors.push(t)}
-  const river=box(scene,4,.06,70,mat('#3c9bb2',.25,.2),0,.02,-2);river.rotation.y=.1;
+  const river=box(scene,4,.06,70,mat('#3c9bb2',.25,.2),0,.02,-2);river.rotation.y=.1;actors.push(river);
  }else if(type==='coast'){
-  box(scene,100,.08,100,mat('#c6ad82'),0,-.08,0);let sea=box(scene,30,.05,100,mat('#267b9d',.25,.25),-18,.02,0);sea.position.x=-17;
+  actors.push(box(scene,100,.08,100,mat('#c6ad82'),0,-.08,0));let sea=box(scene,30,.05,100,mat('#267b9d',.25,.25),-18,.02,0);sea.position.x=-17;actors.push(sea);
   for(let i=0;i<18;i++){let rock=sphere(scene,.35+seeded(i)*.5,mat('#7b7b72'),(seeded(i+8)-.5)*10,0,(seeded(i+40)-.5)*30);actors.push(rock)}
  }else if(type==='space'){
   scene.background=new THREE.Color('#050819');scene.fog=null;const planet=sphere(scene,5,mat('#5c75a9',.45,.3),0,5,-22);actors.push(planet);for(let i=0;i<170;i++){const star=sphere(scene,.035,mat('#ffffff',.2), (seeded(i)-.5)*60,seeded(i+30)*28-3,-10-seeded(i+50)*45);actors.push(star)}
@@ -156,7 +156,7 @@ function startRecording(){
  try{recorded=[];recording=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:q==='high'?6500000:q==='medium'?3500000:1800000});activeStream=stream;recording.ondataavailable=e=>{if(e.data&&e.data.size)recorded.push(e.data)};recording.onerror=()=>{setStatus('Recording failed. Try a lower quality setting.');finishRecording()};recording.onstop=()=>{const blob=new Blob(recorded,{type:mime});const url=URL.createObjectURL(blob);const link=$('download');if(link.dataset.url)URL.revokeObjectURL(link.dataset.url);link.href=url;link.dataset.url=url;link.download='mka-3d-scene.webm';$('formatInfo').textContent='WebM · '+(blob.size/1024/1024).toFixed(1)+' MB';$('output').classList.add('show');finishRecording();setStatus('Video is ready. Download it below.')};recordDuration=Number($('duration').value);recordStart=performance.now();recording.start(500);recordBtn.disabled=true;stopBtn.disabled=false;buildBtn.disabled=true;setStatus('Recording your 3D scene…');}
  catch(e){finishRecording();setStatus('Could not start recording: '+e.message)}
 }
-function finishRecording(){if(activeStream){activeStream.getTracks().forEach(t=>t.stop());activeStream=null}recording=null;recordDuration=0;recordBtn.disabled=false;stopBtn.disabled=true;buildBtn.disabled=false}
+function finishRecording(){if(activeStream){activeStream.getTracks().forEach(t=>t.stop());activeStream=null}if(renderer){renderer.setSize(stage.clientWidth,stage.clientHeight,false);camera.aspect=stage.clientWidth/stage.clientHeight;camera.updateProjectionMatrix()}recording=null;recordDuration=0;bar.style.width='0%';recordBtn.disabled=false;stopBtn.disabled=true;buildBtn.disabled=false}
 function stopRecording(){if(recording&&recording.state!=='inactive'){recording.stop()} }
 buildBtn.addEventListener('click',()=>{if(recording)return;buildScene()});recordBtn.addEventListener('click',startRecording);stopBtn.addEventListener('click',stopRecording);
 $('scene').addEventListener('change',()=>{if(!recording)buildScene()});$('motion').addEventListener('change',()=>{if(!recording)buildScene()});
